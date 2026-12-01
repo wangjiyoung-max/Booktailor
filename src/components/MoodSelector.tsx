@@ -11,7 +11,7 @@ export function MoodSelector({selectedMood, onSelectMood}: MoodSelectorProps) {
   return (
     <section
       aria-labelledby="mood-selector-heading"
-      className="max-w-[1200px] mx-auto px-5 md:px-10 pb-10"
+      className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pb-8 md:pb-10"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
         <h2
@@ -21,14 +21,16 @@ export function MoodSelector({selectedMood, onSelectMood}: MoodSelectorProps) {
           오늘의 무드 셀렉터
         </h2>
         {activeOption && (
-          <p className="text-sm text-[#5c5651]">{activeOption.description}</p>
+          <p className="text-xs sm:text-sm text-[#5c5651]">
+            {activeOption.description}
+          </p>
         )}
       </div>
 
       <div
         role="tablist"
         aria-label="오늘의 독서 무드 선택"
-        className="flex items-center gap-2.5 overflow-x-auto pb-2"
+        className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-2"
       >
         {MOOD_OPTIONS.map((mood) => {
           const isSelected = selectedMood === mood.id;

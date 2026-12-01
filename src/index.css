@@ -30,6 +30,7 @@
       sans-serif;
     word-break: keep-all;
     overflow-wrap: break-word;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
@@ -40,6 +41,7 @@
     background-color: var(--bg-canvas);
     color: var(--text-ink);
     line-height: 1.65;
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -95,4 +97,12 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

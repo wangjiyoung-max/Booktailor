@@ -12,14 +12,12 @@ import {
 } from 'lucide-react';
 import {
   BOOKS,
-  MOOD_OPTIONS,
   PERSONA_PROFILES,
   PREFERRED_GENRE_OPTIONS,
   READING_PACE_OPTIONS,
   type Book,
   type BookshelfEntry,
   type BookshelfStatus,
-  type MoodId,
   type OrderRecord,
   type PersonaId,
   type PreferredGenre,
@@ -29,12 +27,17 @@ import {
 } from '../data/books';
 import {formatLocalDateKey, parseFinishedDateKey} from '../lib/date';
 import {BookImage} from './BookImage';
-import {GhostSuggestionNotes} from './GhostSuggestionNotes';
 import {
   LoadingSuccessButton,
   useLoadingSuccess,
 } from './LoadingSuccessButton';
 import {ReadingCalendar} from './ReadingCalendar';
+import {
+  READING_STATUS_OPTIONS,
+  ReadingStatusDropdown,
+  type ReadingStatusOption,
+} from './ReadingStatusDropdown';
+import {SpringCategoryBar} from './SpringCategoryBar';
 
 export interface ProfileUpdatePayload {
   displayName?: string;
@@ -42,7 +45,6 @@ export interface ProfileUpdatePayload {
   phone?: string;
   defaultAddress?: string;
   preferredGenres?: PreferredGenre[];
-  preferredMood?: MoodId;
   readingPace?: ReadingPacePreference;
   monthlyGoal?: number;
 }
@@ -78,6 +80,11 @@ const STATUS_BADGE_TEXT: Record<BookshelfStatus, string> = {
   completed: '완독',
 };
 
+const BOOK_SELECT_OPTIONS: ReadingStatusOption<string>[] = BOOKS.map((b) => ({
+  value: b.id,
+  label: `${b.title} — ${b.author}`,
+}));
+
 export function LibraryView({
   userProfile,
   authReady,
@@ -110,7 +117,6 @@ export function LibraryView({
 
   // Reading Preferences drafts
   const [genreDraft, setGenreDraft] = useState<PreferredGenre[]>([]);
-  const [moodDraft, setMoodDraft] = useState<MoodId>('all');
   const [paceDraft, setPaceDraft] = useState<ReadingPacePreference>('steady');
   const [goalDraft, setGoalDraft] = useState<number>(2);
 
@@ -138,7 +144,6 @@ export function LibraryView({
     setPhoneInput(userProfile.phone);
     setAddressInput(userProfile.defaultAddress);
     setGenreDraft(userProfile.preferredGenres);
-    setMoodDraft(userProfile.preferredMood);
     setPaceDraft(userProfile.readingPace);
     setGoalDraft(userProfile.monthlyGoal);
   }, [userProfile, isEditingProfile]);
@@ -176,7 +181,6 @@ export function LibraryView({
     setPhoneInput(userProfile.phone);
     setAddressInput(userProfile.defaultAddress);
     setGenreDraft(userProfile.preferredGenres);
-    setMoodDraft(userProfile.preferredMood);
     setPaceDraft(userProfile.readingPace);
     setGoalDraft(userProfile.monthlyGoal);
     setIsEditingProfile(true);
@@ -202,7 +206,6 @@ export function LibraryView({
           phone: phoneInput.trim(),
           defaultAddress: addressInput.trim(),
           preferredGenres: genreDraft,
-          preferredMood: moodDraft,
           readingPace: paceDraft,
           monthlyGoal: Math.min(30, Math.max(0, Math.round(goalDraft))),
         });
@@ -260,18 +263,15 @@ export function LibraryView({
     );
   }
 
-  const preferredMoodLabel =
-    MOOD_OPTIONS.find((m) => m.id === userProfile?.preferredMood)?.label ??
-    '전체 보기';
   const readingPaceOption =
     READING_PACE_OPTIONS.find((p) => p.id === userProfile?.readingPace) ??
     READING_PACE_OPTIONS[1];
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-10 md:py-14 space-y-12">
+    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 md:py-14 space-y-10 md:space-y-12">
       {/* User Profile & Account Section */}
       {!userProfile ? (
-        <section className="bg-white border border-[#e7e1d8] rounded-2xl p-7 sm:p-10 space-y-6">
+        <section className="bg-white border border-[#e7e1d8] rounded-2xl p-5 sm:p-10 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-xl">
               <p className="text-xs font-medium text-[#7c3535] mb-1.5">
@@ -327,7 +327,7 @@ export function LibraryView({
           </div>
         </section>
       ) : (
-        <section className="bg-white border border-[#e7e1d8] rounded-2xl p-6 sm:p-8 space-y-6">
+        <section className="bg-white border border-[#e7e1d8] rounded-2xl p-5 sm:p-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#6f6861]">
@@ -446,7 +446,7 @@ export function LibraryView({
                   </div>
                   <div className="flex justify-between gap-4">
                     <dt className="text-[#6f6861] shrink-0">기본 배송지</dt>
-                    <dd className="text-[#24211f] text-right">
+                    <dd className="text-[#24211f] text-right min-w-0 break-words">
                       {userProfile.defaultAddress || (
                         <span className="text-[#8a8279]">
                           미등록 (주문 시 자동 입력 가능)
@@ -474,18 +474,12 @@ export function LibraryView({
                 <dl className="space-y-2.5 text-sm">
                   <div className="flex justify-between gap-4">
                     <dt className="text-[#6f6861] shrink-0">선호 장르</dt>
-                    <dd className="text-[#24211f] text-right">
+                    <dd className="text-[#24211f] text-right min-w-0 break-words">
                       {userProfile.preferredGenres.length > 0 ? (
                         userProfile.preferredGenres.join(' · ')
                       ) : (
                         <span className="text-[#8a8279]">미선택</span>
                       )}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[#6f6861] shrink-0">자주 찾는 무드</dt>
-                    <dd className="text-[#24211f] font-medium text-right">
-                      {preferredMoodLabel}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
@@ -639,52 +633,29 @@ export function LibraryView({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="edit-profile-mood"
-                        className="block text-xs font-medium text-[#5c5651] mb-1.5"
-                      >
-                        자주 찾는 독서 무드
-                      </label>
-                      <select
-                        id="edit-profile-mood"
-                        value={moodDraft}
-                        onChange={(e) => setMoodDraft(e.target.value as MoodId)}
-                        className="w-full h-10 px-3 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-sm text-[#24211f] focus:outline-none focus:border-[#b54949]"
-                      >
-                        {MOOD_OPTIONS.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="edit-profile-goal"
-                        className="block text-xs font-medium text-[#5c5651] mb-1.5"
-                      >
-                        월간 독서 목표 (0~30권)
-                      </label>
-                      <input
-                        id="edit-profile-goal"
-                        type="number"
-                        min={0}
-                        max={30}
-                        value={goalDraft}
-                        onChange={(e) =>
-                          setGoalDraft(
-                            Math.min(
-                              30,
-                              Math.max(0, Number(e.target.value) || 0),
-                            ),
-                          )
-                        }
-                        className="tabular-nums w-full h-10 px-3.5 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-sm text-[#24211f] focus:outline-none focus:border-[#b54949]"
-                      />
-                    </div>
+                  <div className="max-w-xs">
+                    <label
+                      htmlFor="edit-profile-goal"
+                      className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                    >
+                      월간 독서 목표 (0~30권)
+                    </label>
+                    <input
+                      id="edit-profile-goal"
+                      type="number"
+                      min={0}
+                      max={30}
+                      value={goalDraft}
+                      onChange={(e) =>
+                        setGoalDraft(
+                          Math.min(
+                            30,
+                            Math.max(0, Number(e.target.value) || 0),
+                          ),
+                        )
+                      }
+                      className="tabular-nums w-full h-10 px-3.5 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-sm text-[#24211f] focus:outline-none focus:border-[#b54949]"
+                    />
                   </div>
 
                   <div>
@@ -766,8 +737,11 @@ export function LibraryView({
             </p>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-[#f1ede6] rounded-lg overflow-x-auto">
-            {(
+          <SpringCategoryBar
+            ariaLabel="내 서재 및 독서 기록 필터"
+            value={shelfTab}
+            onChange={(nextTab) => setShelfTab(nextTab)}
+            items={
               [
                 {id: 'all', label: `전체 (${bookshelfEntries.length})`},
                 {
@@ -784,71 +758,57 @@ export function LibraryView({
                 },
                 {id: 'orders', label: `주문 도서 (${purchasedBooks.length})`},
               ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setShelfTab(tab.id)}
-                className={`px-3.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                  shelfTab === tab.id
-                    ? 'bg-white text-[#24211f] shadow-xs'
-                    : 'text-[#5c5651] hover:text-[#24211f]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+            }
+          />
         </div>
 
         {/* Quick Add to Reading History (Available when logged in) */}
         {userProfile && shelfTab !== 'orders' && (
           <form
             onSubmit={handleQuickAddHistory}
-            className="bg-[#f7f4ef] border border-[#e7e1d8] rounded-xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
+            className="bg-[#f7f4ef] border border-[#e7e1d8] rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
           >
-            <div className="sm:col-span-3">
+            <div className="md:col-span-3">
               <label
                 htmlFor="history-book-select"
                 className="block text-xs font-medium text-[#5c5651] mb-1"
               >
                 도서 선택
               </label>
-              <select
+              <ReadingStatusDropdown
                 id="history-book-select"
+                ariaLabel="도서 선택"
+                options={BOOK_SELECT_OPTIONS}
                 value={addBookId}
-                onChange={(e) => setAddBookId(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg bg-white border border-[#d8d0c5] text-sm text-[#24211f] focus:outline-none focus:border-[#b54949]"
-              >
-                {BOOKS.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.title} — {b.author}
-                  </option>
-                ))}
-              </select>
+                onChange={(nextBookId) => setAddBookId(nextBookId)}
+                height={40}
+                rowHeight={38}
+                maxMenuHeight={280}
+                fullWidth
+              />
             </div>
 
-            <div className="sm:col-span-2">
+            <div className="md:col-span-2">
               <label
                 htmlFor="history-status-select"
                 className="block text-xs font-medium text-[#5c5651] mb-1"
               >
                 독서 상태
               </label>
-              <select
+              <ReadingStatusDropdown
                 id="history-status-select"
+                ariaLabel="독서 상태"
+                options={READING_STATUS_OPTIONS}
                 value={addStatus}
-                onChange={(e) => setAddStatus(e.target.value as BookshelfStatus)}
-                className="w-full h-10 px-3 rounded-lg bg-white border border-[#d8d0c5] text-sm text-[#24211f] focus:outline-none focus:border-[#b54949]"
-              >
-                <option value="completed">완독</option>
-                <option value="reading">읽는 중</option>
-                <option value="saved">읽고 싶은 책</option>
-              </select>
+                onChange={(nextStatus) => setAddStatus(nextStatus)}
+                height={40}
+                rowHeight={38}
+                fullWidth
+              />
             </div>
 
             {addStatus === 'completed' && (
-              <div className="sm:col-span-2">
+              <div className="md:col-span-2">
                 <label
                   htmlFor="history-finished-date"
                   className="block text-xs font-medium text-[#5c5651] mb-1"
@@ -867,7 +827,7 @@ export function LibraryView({
 
             <div
               className={
-                addStatus === 'completed' ? 'sm:col-span-3' : 'sm:col-span-5'
+                addStatus === 'completed' ? 'md:col-span-3' : 'md:col-span-5'
               }
             >
               <label
@@ -887,7 +847,7 @@ export function LibraryView({
               />
             </div>
 
-            <div className="sm:col-span-2">
+            <div className="md:col-span-2">
               <LoadingSuccessButton
                 phase={quickAddMotion.phase}
                 idleLabel="서재에 기록"
@@ -987,36 +947,27 @@ export function LibraryView({
                       )}
 
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {(['saved', 'reading', 'completed'] as BookshelfStatus[]).map(
-                            (st) => (
-                              <button
-                                key={st}
-                                type="button"
-                                onClick={() =>
-                                  void onUpdateBookshelf(
-                                    book.id,
-                                    st,
-                                    entry.progressNote,
-                                    st === 'completed'
-                                      ? parseFinishedDateKey(
-                                          entry.finishedAt,
-                                          entry.updatedAtMs,
-                                        ) || formatLocalDateKey(new Date())
-                                      : '',
-                                  )
-                                }
-                                className={`px-2.5 py-1 rounded-md text-[11px] font-medium border cursor-pointer transition-colors ${
-                                  entry.status === st
-                                    ? 'bg-[#24211f] border-[#24211f] text-white'
-                                    : 'bg-white border-[#e0d9ce] text-[#5c5651] hover:border-[#24211f]'
-                                }`}
-                              >
-                                {STATUS_BADGE_TEXT[st]}
-                              </button>
-                            ),
-                          )}
-                        </div>
+                        <ReadingStatusDropdown
+                          ariaLabel={`${book.title} 독서 상태`}
+                          options={READING_STATUS_OPTIONS}
+                          value={entry.status}
+                          onChange={(nextStatus) =>
+                            void onUpdateBookshelf(
+                              book.id,
+                              nextStatus,
+                              entry.progressNote,
+                              nextStatus === 'completed'
+                                ? parseFinishedDateKey(
+                                    entry.finishedAt,
+                                    entry.updatedAtMs,
+                                  ) || formatLocalDateKey(new Date())
+                                : '',
+                            )
+                          }
+                          height={34}
+                          rowHeight={36}
+                          className="w-full sm:w-[154px]"
+                        />
 
                         {entry.status === 'completed' && (
                           <input
@@ -1038,7 +989,7 @@ export function LibraryView({
                                 );
                               }
                             }}
-                            className="tabular-nums h-7 px-2 rounded-md bg-[#fcfbfa] border border-[#e0d9ce] text-[11px] text-[#4a443e] focus:outline-none focus:border-[#b54949]"
+                            className="tabular-nums h-[34px] px-2.5 rounded-xl bg-[#fcfbfa] border border-[#e0d9ce] text-xs text-[#4a443e] focus:outline-none focus:border-[#b54949]"
                           />
                         )}
                       </div>
@@ -1112,18 +1063,17 @@ export function LibraryView({
               >
                 도서 선택
               </label>
-              <select
+              <ReadingStatusDropdown
                 id="note-book-select"
+                ariaLabel="도서 선택"
+                options={BOOK_SELECT_OPTIONS}
                 value={noteBookId}
-                onChange={(e) => setNoteBookId(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg bg-[#fcfbfa] border border-[#e0d9ce] text-sm text-[#24211f] focus:outline-none focus:border-[#b54949]"
-              >
-                {BOOKS.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.title} — {b.author}
-                  </option>
-                ))}
-              </select>
+                onChange={(nextBookId) => setNoteBookId(nextBookId)}
+                height={40}
+                rowHeight={38}
+                maxMenuHeight={280}
+                fullWidth
+              />
             </div>
 
             <div>
@@ -1144,14 +1094,23 @@ export function LibraryView({
               />
             </div>
 
-            <GhostSuggestionNotes
-              id="note-thought-input"
-              value={thought}
-              onChange={setThought}
-              bookTitle={
-                BOOKS.find((b) => b.id === noteBookId)?.title ?? '선택한 도서'
-              }
-            />
+            <div>
+              <label
+                htmlFor="note-thought-input"
+                className="block text-xs font-medium text-[#5c5651] mb-1.5"
+              >
+                오늘의 감상
+              </label>
+              <textarea
+                id="note-thought-input"
+                rows={3}
+                maxLength={1000}
+                value={thought}
+                onChange={(e) => setThought(e.target.value)}
+                placeholder="읽고 난 뒤 떠오른 생각이나 여운을 기록해 두세요."
+                className="w-full p-3 rounded-lg bg-[#fcfbfa] border border-[#e0d9ce] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+              />
+            </div>
 
             <LoadingSuccessButton
               phase={noteSaveMotion.phase}

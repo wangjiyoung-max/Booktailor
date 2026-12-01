@@ -44,7 +44,10 @@ const TAB_ITEMS: TabItemConfig[] = [
     label: '큐레이션',
     renderIcon: () => (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6.5 4.5h11a1 1 0 0 1 1 1v14l-6.5-4-6.5 4v-14a1 1 0 0 1 1-1z" />
+        <path d="M12 7v12" />
+        <path d="M12 7c-2.2-1.9-4.8-2.3-6.9-1.8v11.9c2.1-.5 4.7.1 6.9 1.9" />
+        <path d="M12 7c2.2-1.9 4.8-2.3 6.9-1.8v11.9c-2.1-.5-4.7.1-6.9 1.9" />
+        <path d="M5.1 6.9H4.2a.9.9 0 0 0-.9.9v10.3a.9.9 0 0 0 .9.9h15.6a.9.9 0 0 0 .9-.9V7.8a.9.9 0 0 0-.9-.9h-.9" />
       </svg>
     ),
   },
@@ -275,12 +278,12 @@ export function BottomBar({activeTab, onNavigate}: BottomBarProps) {
         role="tablist"
         aria-label="주요 메뉴"
         style={{transformOrigin: 'center center'}}
-        className="relative inline-flex items-center gap-1 p-1.5 rounded-full bg-[#f3eee6] border border-[#e7e1d8] select-none"
+        className="relative inline-flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-[#f3eee6] border border-[#e7e1d8] select-none"
       >
         <span
           ref={hlRef}
           aria-hidden="true"
-          className="absolute left-0 top-1.5 h-10 rounded-full bg-white shadow-[0_1px_3px_rgba(36,33,31,0.08)] pointer-events-none will-change-[transform,width]"
+          className="absolute left-0 top-1 sm:top-1.5 h-9 sm:h-10 rounded-full bg-white shadow-[0_1px_3px_rgba(36,33,31,0.08)] pointer-events-none will-change-[transform,width]"
         />
 
         {TAB_ITEMS.map((item, idx) => {
@@ -296,7 +299,7 @@ export function BottomBar({activeTab, onNavigate}: BottomBarProps) {
               aria-selected={isSelected}
               aria-label={item.label}
               onClick={() => onNavigate(item.id)}
-              className={`relative z-[1] flex items-center h-10 px-3 rounded-full bg-transparent border-0 cursor-pointer overflow-hidden transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
+              className={`relative z-[1] flex items-center h-9 sm:h-10 px-2.5 sm:px-3 rounded-full bg-transparent border-0 cursor-pointer overflow-hidden transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
                 isSelected
                   ? 'text-[#b54949]'
                   : 'text-[#6f6861] hover:text-[#24211f]'

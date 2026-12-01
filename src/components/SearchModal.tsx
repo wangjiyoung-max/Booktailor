@@ -7,18 +7,24 @@ interface SearchModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectBook: (book: Book) => void;
+  initialQuery?: string;
 }
 
-export function SearchModal({isOpen, onClose, onSelectBook}: SearchModalProps) {
-  const [query, setQuery] = useState('');
+export function SearchModal({
+  isOpen,
+  onClose,
+  onSelectBook,
+  initialQuery = '',
+}: SearchModalProps) {
+  const [query, setQuery] = useState(initialQuery);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isOpen) {
-      setQuery('');
+      setQuery(initialQuery);
       setTimeout(() => inputRef.current?.focus(), 40);
     }
-  }, [isOpen]);
+  }, [isOpen, initialQuery]);
 
   useEffect(() => {
     if (!isOpen) return;

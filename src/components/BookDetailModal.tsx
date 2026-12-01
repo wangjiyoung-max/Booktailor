@@ -23,6 +23,11 @@ import {
   LoadingSuccessButton,
   useLoadingSuccess,
 } from './LoadingSuccessButton';
+import {
+  MODAL_READING_STATUS_OPTIONS,
+  ReadingStatusDropdown,
+  type ModalReadingStatusValue,
+} from './ReadingStatusDropdown';
 import {formatLocalDateKey, parseFinishedDateKey} from '../lib/date';
 
 interface BookDetailModalProps {
@@ -45,12 +50,6 @@ interface BookDetailModalProps {
   likeCount: number;
   onToggleLike: (bookId: string) => void;
 }
-
-const STATUS_LABELS: {id: BookshelfStatus; label: string}[] = [
-  {id: 'saved', label: '읽고 싶은 책'},
-  {id: 'reading', label: '읽는 중'},
-  {id: 'completed', label: '완독'},
-];
 
 export function BookDetailModal({
   book,
@@ -84,6 +83,7 @@ export function BookDetailModal({
   const [hoverRating, setHoverRating] = useState(0);
   const [comment, setComment] = useState('');
   const [reviewError, setReviewError] = useState<string | null>(null);
+  const [guestStatusResetTick, setGuestStatusResetTick] = useState(0);
   const reviewMotion = useLoadingSuccess();
   const resetReviewMotion = reviewMotion.reset;
 
@@ -127,20 +127,23 @@ export function BookDetailModal({
     setTimeout(() => setAddedFeedback(false), 1600);
   };
 
-  const handleShelfAction = async (status: BookshelfStatus) => {
+  const handleShelfAction = async (status: ModalReadingStatusValue) => {
+    if (status === 'none') {
+      if (bookshelfEntry) {
+        await onRemoveBookshelf(book.id);
+      }
+      return;
+    }
     if (!userProfile) {
+      setGuestStatusResetTick((t) => t + 1);
       onRequestAuth();
       return;
     }
-    if (bookshelfEntry?.status === status) {
-      await onRemoveBookshelf(book.id);
-    } else {
-      await onUpdateBookshelf(
-        book.id,
-        status,
-        status === 'completed' ? formatLocalDateKey(new Date()) : '',
-      );
-    }
+    await onUpdateBookshelf(
+      book.id,
+      status,
+      status === 'completed' ? formatLocalDateKey(new Date()) : '',
+    );
   };
 
   const handleReviewSubmit = async (e: React.FormEvent) => {
@@ -171,39 +174,39 @@ export function BookDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1a1715]/50 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1a1715]/50 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdp-book-title"
       onClick={onClose}
     >
       <div
-        className="bg-[#fcfbfa] border border-[#e7e1d8] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl"
+        className="bg-[#fcfbfa] border border-[#e7e1d8] rounded-2xl w-full max-w-4xl max-h-[92dvh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#fcfbfa]/95 backdrop-blur-sm border-b border-[#e7e1d8]">
-          <div className="flex items-center gap-2 text-xs text-[#6f6861]">
-            <span>{book.category}</span>
+        <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 bg-[#fcfbfa]/95 backdrop-blur-sm border-b border-[#e7e1d8]">
+          <div className="flex items-center gap-2 text-xs text-[#6f6861] min-w-0 truncate">
+            <span className="truncate">{book.category}</span>
             <span aria-hidden="true">·</span>
-            <span>{book.publisher}</span>
+            <span className="truncate">{book.publisher}</span>
             <span aria-hidden="true">·</span>
-            <span className="tabular-nums">{book.publishedYear}</span>
+            <span className="tabular-nums shrink-0">{book.publishedYear}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="도서 상세 닫기"
-            className="w-10 h-10 flex items-center justify-center rounded-lg text-[#5c5651] hover:text-[#24211f] hover:bg-[#f4efe9] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949]"
+            className="w-10 h-10 flex items-center justify-center rounded-lg text-[#5c5651] hover:text-[#24211f] hover:bg-[#f4efe9] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949]"
           >
             <X className="w-5 h-5" strokeWidth={1.75} />
           </button>
         </div>
 
-        <div className="p-6 sm:p-8 lg:p-10 space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="p-4 sm:p-8 lg:p-10 space-y-8 sm:space-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
             {/* Left: Cover & Publishing Specs */}
             <div className="md:col-span-5">
-              <div className="aspect-[3/4] rounded-xl overflow-hidden border border-[#e7e1d8] bg-[#f1ede6]">
+              <div className="w-48 sm:w-56 md:w-full mx-auto aspect-[3/4] rounded-xl overflow-hidden border border-[#e7e1d8] bg-[#f1ede6]">
                 <BookImage
                   src={book.coverImage}
                   alt={`${book.title} 표지`}
@@ -289,7 +292,7 @@ export function BookDetailModal({
 
               {/* Editorial Reading Tabs */}
               <div className="mt-6">
-                <div className="flex items-center gap-1 p-1 bg-[#f1ede6] rounded-lg w-fit">
+                <div className="flex items-center gap-1 p-1 bg-[#f1ede6] rounded-lg w-full sm:w-fit max-w-full overflow-x-auto no-scrollbar">
                   <button
                     type="button"
                     onClick={() => setActivePreviewTab('synopsis')}
@@ -401,28 +404,25 @@ export function BookDetailModal({
 
               {/* My Bookshelf & Reading Status Controls */}
               <div className="mt-4 space-y-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-medium text-[#6f6861] inline-flex items-center gap-1 mr-1">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <label
+                    htmlFor="pdp-reading-status"
+                    className="text-xs font-medium text-[#6f6861] inline-flex items-center gap-1"
+                  >
                     <Bookmark className="w-3.5 h-3.5" />
-                    <span>내 서재 기록:</span>
-                  </span>
-                  {STATUS_LABELS.map((item) => {
-                    const active = bookshelfEntry?.status === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => void handleShelfAction(item.id)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
-                          active
-                            ? 'bg-[#b54949] border-[#b54949] text-white'
-                            : 'bg-white border-[#d8d0c5] text-[#433d38] hover:border-[#b54949] hover:text-[#b54949]'
-                        }`}
-                      >
-                        {active ? `${item.label} ✓` : item.label}
-                      </button>
-                    );
-                  })}
+                    <span>독서 상태:</span>
+                  </label>
+                  <ReadingStatusDropdown
+                    key={`${book.id}-${guestStatusResetTick}`}
+                    id="pdp-reading-status"
+                    ariaLabel={`${book.title} 독서 상태`}
+                    options={MODAL_READING_STATUS_OPTIONS}
+                    value={bookshelfEntry?.status ?? 'none'}
+                    onChange={(nextStatus) => void handleShelfAction(nextStatus)}
+                    height={38}
+                    rowHeight={38}
+                    className="w-[186px]"
+                  />
                 </div>
 
                 {bookshelfEntry?.status === 'completed' && (

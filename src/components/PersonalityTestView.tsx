@@ -120,8 +120,8 @@ export function PersonalityTestView({
   if (activePersona) {
     const dims = savedDimensions ?? {narrative: 75, warmth: 80, depth: 82};
     return (
-      <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-10 md:py-14">
-        <div className="max-w-3xl mx-auto bg-white border border-[#e7e1d8] rounded-2xl p-7 sm:p-10 mb-14">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 md:py-14">
+        <div className="max-w-3xl mx-auto bg-white border border-[#e7e1d8] rounded-2xl p-5 sm:p-10 mb-12 md:mb-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#efe9e0]">
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-[#7c3535] mb-2">
@@ -227,7 +227,7 @@ export function PersonalityTestView({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
             {matchedBooks.map((book) => (
               <BookCard
                 key={book.id}
@@ -252,7 +252,7 @@ export function PersonalityTestView({
   );
 
   return (
-    <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-10 md:py-16">
+    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 md:py-16">
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
           <p className="text-xs font-medium text-[#7c3535] mb-2">
@@ -330,12 +330,12 @@ export function PersonalityTestView({
             })}
           </div>
 
-          <div className="mt-8 pt-5 border-t border-[#efe9e0] flex items-center justify-between gap-4">
+          <div className="mt-7 sm:mt-8 pt-5 border-t border-[#efe9e0] flex items-center justify-between gap-2 sm:gap-4">
             <button
               type="button"
               disabled={currentStep === 0}
               onClick={() => setCurrentStep((prev) => Math.max(0, prev - 1))}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-lg text-sm font-medium text-[#5c5651] hover:text-[#24211f] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 min-h-[42px] rounded-lg text-xs sm:text-sm font-medium text-[#5c5651] hover:text-[#24211f] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>이전 질문</span>
@@ -350,7 +350,7 @@ export function PersonalityTestView({
                     Math.min(QUIZ_QUESTIONS.length - 1, prev + 1),
                   )
                 }
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 min-h-[42px] rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap"
               >
                 <span>다음 질문</span>
                 <ArrowRight className="w-4 h-4" />
@@ -360,7 +360,7 @@ export function PersonalityTestView({
                 type="button"
                 disabled={!allAnswered}
                 onClick={handleFinish}
-                className="inline-flex items-center gap-2 px-6 py-2.5 min-h-[42px] rounded-lg bg-[#b54949] hover:bg-[#993939] text-white text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 min-h-[42px] rounded-lg bg-[#b54949] hover:bg-[#993939] text-white text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap"
               >
                 <span>내 독서 성향 결과 보기</span>
                 <ArrowRight className="w-4 h-4" />

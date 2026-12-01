@@ -48,6 +48,11 @@ import {
   upsertBookReview,
   upsertBookshelfItem,
 } from './lib/firebase';
+import {
+  clearPendingEasyPayOrder,
+  readPendingEasyPayOrder,
+  verifyPaymentIfConfigured,
+} from './lib/payments';
 import {formatLocalDateKey, parseFinishedDateKey} from './lib/date';
 import {Header} from './components/Header';
 import {HeroSection} from './components/HeroSection';
@@ -80,6 +85,7 @@ export default function App() {
   const [retakeSessionId, setRetakeSessionId] = useState(0);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchInitialQuery, setSearchInitialQuery] = useState('');
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'signup'>('login');
@@ -122,6 +128,7 @@ export default function App() {
 
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [paymentRedirectDone, setPaymentRedirectDone] = useState(false);
 
   // Persist local guest preferences & cart
   useEffect(() => {
@@ -467,6 +474,65 @@ export default function App() {
     }
   };
 
+  // Handle EasyPay redirect return (?paymentStatus=success / fail)
+  useEffect(() => {
+    if (!authReady || paymentRedirectDone) return;
+    const params = new URLSearchParams(window.location.search);
+    const paymentStatus = params.get('paymentStatus');
+    if (!paymentStatus) return;
+
+    setPaymentRedirectDone(true);
+
+    const cleanUrl = `${window.location.pathname}${window.location.hash}`;
+    const finishClean = () => window.history.replaceState({}, '', cleanUrl);
+
+    if (paymentStatus === 'fail') {
+      const msg = params.get('message') || '결제가 취소되었거나 실패했습니다.';
+      clearPendingEasyPayOrder();
+      finishClean();
+      setToastMessage(msg);
+      return;
+    }
+
+    if (paymentStatus === 'success') {
+      const paymentKey = params.get('paymentKey') ?? '';
+      const orderId = params.get('orderId') ?? '';
+      const amount = Number(params.get('amount') ?? '0');
+      const pending = readPendingEasyPayOrder();
+
+      if (
+        !pending ||
+        pending.orderId !== orderId ||
+        pending.order.totalAmount !== amount
+      ) {
+        clearPendingEasyPayOrder();
+        finishClean();
+        setToastMessage('결제 정보 확인에 실패했습니다.');
+        return;
+      }
+
+      void (async () => {
+        try {
+          await verifyPaymentIfConfigured({paymentKey, orderId, amount});
+          await handleCompleteOrder(pending.order);
+          setToastMessage(
+            `${pending.paymentMethod} 결제가 완료되어 주문(#${pending.order.orderNumber})이 접수되었습니다.`,
+          );
+        } catch (err) {
+          setToastMessage(
+            err instanceof Error
+              ? err.message
+              : '결제 승인 확인 중 오류가 발생했습니다.',
+          );
+        } finally {
+          clearPendingEasyPayOrder();
+          finishClean();
+        }
+      })();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authReady, paymentRedirectDone]);
+
   const handleCompleteTest = async (
     personaId: PersonaId,
     dimensions: {narrative: number; warmth: number; depth: number},
@@ -720,7 +786,11 @@ export default function App() {
       <Header
         activeTab={activeTab}
         onNavigate={handleNavigate}
-        onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenSearch={(q) => {
+          setSearchInitialQuery(q ?? '');
+          setIsSearchOpen(true);
+        }}
+        onSelectBook={(book) => setSelectedBook(book)}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenAuth={() => openAuthModal('login')}
         cartCount={totalCartCount}
@@ -740,7 +810,7 @@ export default function App() {
             {/* Similar-Personality Book Recommendations (Unlocked after Personality Test) */}
             <section
               aria-labelledby="recommended-books-heading"
-              className="max-w-[1200px] mx-auto px-5 md:px-10 pb-14"
+              className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pb-12 md:pb-14"
             >
               {effectivePersona && personaTitle ? (
                 <>
@@ -766,7 +836,7 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
                     {personaMatchedBooks.map((book) => (
                       <BookCard
                         key={book.id}
@@ -817,7 +887,7 @@ export default function App() {
             {/* General Mood & Category Storefront Grid */}
             <section
               aria-labelledby="catalog-books-heading"
-              className="max-w-[1200px] mx-auto px-5 md:px-10 pb-14"
+              className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pb-12 md:pb-14"
             >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
                 <h2
@@ -839,7 +909,7 @@ export default function App() {
               {/* Subdivided 8-Category Filter Strip */}
               <div
                 aria-label="도서 분야 선택"
-                className="flex items-center gap-1 p-1 bg-[#f1ede6] rounded-lg overflow-x-auto max-w-full w-fit mb-7"
+                className="flex items-center gap-1 p-1 bg-[#f1ede6] rounded-lg overflow-x-auto no-scrollbar max-w-full w-full sm:w-fit mb-6 sm:mb-7"
               >
                 {(['전체', ...BOOK_CATEGORIES] as const).map((cat) => (
                   <button
@@ -874,7 +944,7 @@ export default function App() {
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
                   {homeCatalogBooks.map((book) => (
                     <BookCard
                       key={book.id}
@@ -894,7 +964,7 @@ export default function App() {
             {/* Editorial Craftsmanship Philosophy */}
             <section
               aria-labelledby="craft-heading"
-              className="max-w-[1200px] mx-auto px-5 md:px-10 py-12 border-t border-[#e7e1d8]"
+              className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 md:py-12 border-t border-[#e7e1d8]"
             >
               <div className="max-w-xl mb-10">
                 <p className="text-xs font-medium text-[#7c3535] mb-2">
@@ -1024,6 +1094,7 @@ export default function App() {
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
         onSelectBook={(book) => setSelectedBook(book)}
+        initialQuery={searchInitialQuery}
       />
 
       <CartDrawer
@@ -1049,7 +1120,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-3 px-4 py-3 rounded-xl bg-[#24211f] text-white text-sm shadow-lg"
+          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-40 flex items-center justify-between sm:justify-start gap-3 px-4 py-3 rounded-xl bg-[#24211f] text-white text-xs sm:text-sm shadow-lg"
         >
           <span>{toastMessage}</span>
           {toastMessage.includes('장바구니') && (

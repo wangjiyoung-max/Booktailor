@@ -6,8 +6,8 @@ interface FooterProps {
 
 export function Footer({onNavigate}: FooterProps) {
   return (
-    <footer className="border-t border-[#e7e1d8] bg-[#f7f4ef] mt-16">
-      <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-12">
+    <footer className="border-t border-[#e7e1d8] bg-[#f7f4ef] mt-12 md:mt-16">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 md:py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#e7e1d8]">
           <div className="md:col-span-6">
             <span className="font-serif-kr text-lg font-bold tracking-[0.12em] text-[#b54949] uppercase">

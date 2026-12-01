@@ -40,16 +40,18 @@ export function BookCard({
       </button>
 
       {/* Book Info Body */}
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-3.5 sm:p-5 flex flex-col flex-grow">
         {/* Clean Unboxed Metadata */}
-        <div className="flex items-center justify-between gap-2 text-xs text-[#6f6861] mb-1.5">
-          <div className="flex items-center gap-1.5 min-w-0 truncate">
-            <span>{book.category}</span>
-            <span aria-hidden="true">·</span>
-            <span>{book.publisher}</span>
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-[#6f6861] mb-1 sm:mb-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5 min-w-0 truncate">
+            <span className="truncate">{book.category}</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
+            <span className="hidden sm:inline truncate">{book.publisher}</span>
           </div>
           {averageRating !== null && reviewCount > 0 && (
-            <span className="tabular-nums inline-flex items-center gap-1 text-[#5c5651] shrink-0">
+            <span className="tabular-nums inline-flex items-center gap-0.5 sm:gap-1 text-[#5c5651] shrink-0">
               <Star className="w-3 h-3 text-[#c88a2b] fill-[#c88a2b]" />
               <span>{averageRating.toFixed(1)}</span>
               <span className="text-[#8a8279]">({reviewCount})</span>
@@ -62,21 +64,23 @@ export function BookCard({
           onClick={() => onSelectBook(book)}
           className="text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
         >
-          <h3 className="text-base font-semibold text-[#24211f] group-hover:text-[#b54949] transition-colors line-clamp-1 mb-1">
+          <h3 className="text-[14px] sm:text-base font-semibold text-[#24211f] group-hover:text-[#b54949] transition-colors line-clamp-1 mb-0.5 sm:mb-1">
             {book.title}
           </h3>
         </button>
 
-        <p className="text-[13px] text-[#5c5651] mb-2.5">{book.author} 지음</p>
+        <p className="text-[12px] sm:text-[13px] text-[#5c5651] mb-2 sm:mb-2.5 truncate">
+          {book.author} 지음
+        </p>
 
-        <p className="text-[13px] text-[#665f58] leading-relaxed line-clamp-2 mb-5">
+        <p className="text-[12px] sm:text-[13px] text-[#665f58] leading-relaxed line-clamp-2 mb-3.5 sm:mb-5">
           {book.curatorNote}
         </p>
 
         {/* Footer: Price & Add to Cart ONLY (정책 반영: 홈 카드 찜하기 버튼 제외) */}
-        <div className="mt-auto pt-3.5 border-t border-[#f0ebe3] flex items-center justify-between gap-3">
+        <div className="mt-auto pt-3 sm:pt-3.5 border-t border-[#f0ebe3] flex flex-col items-stretch sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
           <div className="flex flex-col">
-            <span className="tabular-nums text-[15px] font-bold text-[#1e1b19]">
+            <span className="tabular-nums text-[14px] sm:text-[15px] font-bold text-[#1e1b19]">
               {formatKRW(book.price)}
             </span>
           </div>
@@ -84,7 +88,7 @@ export function BookCard({
           <button
             type="button"
             onClick={() => onAddToCart(book.id)}
-            className={`inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[40px] rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
+            className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 min-h-[38px] sm:min-h-[40px] rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
               justAdded
                 ? 'bg-[#2c5e43] border border-[#2c5e43] text-white'
                 : 'bg-transparent border border-[#b54949] text-[#b54949] hover:bg-[#b54949] hover:text-white'

@@ -19,6 +19,15 @@ import {
   parseFinishedDateKey,
 } from '../lib/date';
 import {BookImage} from './BookImage';
+import {
+  ReadingStatusDropdown,
+  type ReadingStatusOption,
+} from './ReadingStatusDropdown';
+
+const BOOK_SELECT_OPTIONS: ReadingStatusOption<string>[] = BOOKS.map((b) => ({
+  value: b.id,
+  label: `${b.title} — ${b.author}`,
+}));
 
 interface ReadingCalendarProps {
   userProfile: UserProfile | null;
@@ -174,7 +183,7 @@ export function ReadingCalendar({
   return (
     <section
       aria-labelledby="reading-calendar-heading"
-      className="bg-white border border-[#e7e1d8] rounded-2xl p-6 sm:p-8 space-y-6"
+      className="bg-white border border-[#e7e1d8] rounded-2xl p-4 sm:p-8 space-y-5 sm:space-y-6"
     >
       {/* Header & Month Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -272,7 +281,7 @@ export function ReadingCalendar({
                     ? ` 완독 ${records.length}권 (${records.map((r) => r.book.title).join(', ')})`
                     : ''
                 }`}
-                className={`min-h-[82px] sm:min-h-[106px] p-1.5 sm:p-2.5 flex flex-col items-start justify-between text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b54949] ${
+                className={`min-w-0 min-h-[76px] sm:min-h-[118px] p-1 sm:p-2.5 flex flex-col items-start justify-between text-left overflow-hidden transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b54949] ${
                   isSelected
                     ? 'bg-[#fdf6f5] ring-2 ring-inset ring-[#b54949]'
                     : cell.inCurrentMonth
@@ -303,31 +312,26 @@ export function ReadingCalendar({
                   )}
                 </div>
 
-                {/* Miniature Book Cover Icons on Completed Dates */}
+                {/* Book Titles & Authors on Completed Dates */}
                 {records.length > 0 && (
-                  <div className="mt-1.5 w-full flex items-end justify-center sm:justify-start gap-1">
+                  <div className="mt-1 sm:mt-1.5 w-full min-w-0 flex flex-col gap-0.5 sm:gap-1">
                     {visibleRecords.map(({book}) => (
                       <div
                         key={book.id}
-                        title={book.title}
-                        className="relative w-7 sm:w-9 aspect-[3/4] rounded-[3px] overflow-hidden border border-[#d8d0c5] shadow-xs bg-[#f1ede6] shrink-0"
+                        title={`${book.title} — ${book.author}`}
+                        className="w-full px-1 sm:px-1.5 py-0.5 sm:py-1 rounded-[3px] sm:rounded-[4px] bg-[#f7efe9] border border-[#e8d9cf] text-left leading-tight"
                       >
-                        <BookImage
-                          src={book.coverImage}
-                          alt={book.title}
-                          title={book.title}
-                          tone={book.coverTone}
-                          className="w-full h-full object-cover"
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-y-0 left-0 w-[2px] bg-black/20"
-                        />
+                        <span className="block text-[9px] sm:text-[11px] font-semibold text-[#5c2c2c] truncate">
+                          {book.title}
+                        </span>
+                        <span className="block text-[8px] sm:text-[10px] text-[#7f6058] truncate sm:mt-0.5">
+                          {book.author}
+                        </span>
                       </div>
                     ))}
                     {overflowCount > 0 && (
-                      <span className="tabular-nums text-[10px] font-semibold text-[#7c3535] leading-none pb-0.5">
-                        +{overflowCount}
+                      <span className="tabular-nums text-[9px] sm:text-[10px] font-semibold text-[#7c3535] leading-none px-0.5">
+                        +{overflowCount}권
                       </span>
                     )}
                   </div>
@@ -357,7 +361,7 @@ export function ReadingCalendar({
         {!userProfile ? (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 text-sm text-[#5c5651]">
             <p>
-              로그인 후 도서를 ‘완독’ 상태로 변경하면 해당 날짜에 책 표지 아이콘이 자동으로 기록됩니다.
+              로그인 후 도서를 ‘완독’ 상태로 변경하면 해당 날짜에 완독한 책 제목과 저자가 자동으로 기록됩니다.
             </p>
             <button
               type="button"
@@ -371,14 +375,14 @@ export function ReadingCalendar({
           <>
             {selectedDayRecords.length === 0 ? (
               <p className="text-sm text-[#6f6861]">
-                이 날짜에 완독으로 기록된 책이 없습니다. 도서 상세 또는 아래 양식에서 책을 ‘완독’으로 기록하면 표지 아이콘이 표시됩니다.
+                이 날짜에 완독으로 기록된 책이 없습니다. 도서 상세 또는 아래 양식에서 책을 ‘완독’으로 기록하면 캘린더에 책 제목과 저자가 표시됩니다.
               </p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {selectedDayRecords.map(({book, entry}) => (
                   <div
                     key={book.id}
-                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#fcfbfa] border border-[#ece6dc]"
+                    className="flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-3.5 p-3.5 rounded-xl bg-[#fcfbfa] border border-[#ece6dc]"
                   >
                     <button
                       type="button"
@@ -400,7 +404,7 @@ export function ReadingCalendar({
                       <button
                         type="button"
                         onClick={() => onSelectBook(book)}
-                        className="text-left cursor-pointer"
+                        className="text-left cursor-pointer max-w-full"
                       >
                         <h4 className="text-sm font-semibold text-[#1e1b19] hover:text-[#b54949] truncate">
                           {book.title}
@@ -434,18 +438,17 @@ export function ReadingCalendar({
                 <BookOpenCheck className="w-3.5 h-3.5 text-[#b54949]" />
                 <span>선택한 날짜에 완독 추가:</span>
               </div>
-              <select
-                aria-label="선택한 날짜에 완독할 도서"
+              <ReadingStatusDropdown
+                ariaLabel="선택한 날짜에 완독할 도서"
+                options={BOOK_SELECT_OPTIONS}
                 value={quickBookId}
-                onChange={(e) => setQuickBookId(e.target.value)}
-                className="flex-1 h-9 px-3 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-xs text-[#24211f] focus:outline-none focus:border-[#b54949]"
-              >
-                {BOOKS.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.title} — {b.author}
-                  </option>
-                ))}
-              </select>
+                onChange={(nextBookId) => setQuickBookId(nextBookId)}
+                height={36}
+                rowHeight={36}
+                maxMenuHeight={260}
+                fullWidth
+                className="w-full sm:flex-1 min-w-0"
+              />
               <button
                 type="submit"
                 disabled={isAddingForDate}

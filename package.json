@@ -11,8 +11,10 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@tosspayments/tosspayments-sdk": "^2.10.0",
     "firebase": "^13.4.0",
     "lucide-react": "^0.546.0",
+    "motion": "^14.14.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1"
   },
