@@ -198,8 +198,16 @@ export interface BookReview {
   updatedAtMs: number;
 }
 
-export const HERO_BOOKSTORE_IMAGE =
-  '/src/assets/images/hero_booktailor_nook_1794896289036.jpg';
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const withBaseUrl = (assetPath: string) =>
+  `${BASE_URL}${assetPath.replace(/^\/+/, '')}`;
+
+export const HERO_BOOKSTORE_IMAGE = withBaseUrl(
+  '/src/assets/images/hero_booktailor_nook_1794896289036.jpg',
+);
 
 export const MOOD_OPTIONS: MoodOption[] = [
   {
@@ -246,7 +254,7 @@ export const BOOKS: Book[] = [
     pages: 268,
     binding: '양장본',
     publishedYear: 2023,
-    coverImage: '/src/assets/images/book_cover_almond_1794896289531.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_almond_1794896289531.jpg'),
     coverTone: '#495e52',
     moods: ['cafe', 'evening', 'healing'],
     personaIds: ['warm-storyteller', 'quiet-contemplator'],
@@ -274,7 +282,7 @@ export const BOOKS: Book[] = [
     pages: 288,
     binding: '양장본',
     publishedYear: 2020,
-    coverImage: '/src/assets/images/book_cover_ordinary_words_1794896290875.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_ordinary_words_1794896290875.jpg'),
     coverTone: '#a65c52',
     moods: ['cafe', 'rainy', 'healing'],
     personaIds: ['lyrical-wanderer', 'quiet-contemplator'],
@@ -301,7 +309,7 @@ export const BOOKS: Book[] = [
     pages: 268,
     binding: '무선제본',
     publishedYear: 2021,
-    coverImage: '/src/assets/images/book_cover_convenience_store_1794896290055.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_convenience_store_1794896290055.jpg'),
     coverTone: '#2c3d55',
     moods: ['evening', 'healing', 'cafe'],
     personaIds: ['warm-storyteller'],
@@ -330,7 +338,7 @@ export const BOOKS: Book[] = [
     pages: 304,
     binding: '양장본',
     publishedYear: 2021,
-    coverImage: '/src/assets/images/book_cover_basics_1794896289915.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_basics_1794896289915.jpg'),
     coverTone: '#6b655e',
     moods: ['intellectual', 'cafe'],
     personaIds: ['deep-inquirer', 'quiet-contemplator'],
@@ -357,7 +365,7 @@ export const BOOKS: Book[] = [
     pages: 272,
     binding: '무선제본',
     publishedYear: 2017,
-    coverImage: '/src/assets/images/book_cover_outside_summer_1794896290827.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_outside_summer_1794896290827.jpg'),
     coverTone: '#4d6173',
     moods: ['rainy', 'healing', 'evening'],
     personaIds: ['lyrical-wanderer', 'quiet-contemplator'],
@@ -386,7 +394,7 @@ export const BOOKS: Book[] = [
     pages: 300,
     binding: '양장본',
     publishedYear: 2021,
-    coverImage: '/src/assets/images/book_cover_why_fish_1794896291286.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_why_fish_1794896291286.jpg'),
     coverTone: '#1f535a',
     moods: ['intellectual', 'rainy', 'evening'],
     personaIds: ['deep-inquirer', 'lyrical-wanderer'],
@@ -414,7 +422,7 @@ export const BOOKS: Book[] = [
     pages: 248,
     binding: '양장본',
     publishedYear: 2019,
-    coverImage: '/src/assets/images/book_cover_demian_1794897610329.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_demian_1794897610329.jpg'),
     coverTone: '#5a2b32',
     moods: ['rainy', 'intellectual', 'healing'],
     personaIds: ['quiet-contemplator', 'deep-inquirer'],
@@ -442,7 +450,7 @@ export const BOOKS: Book[] = [
     pages: 176,
     binding: '양장본',
     publishedYear: 2022,
-    coverImage: '/src/assets/images/book_cover_poetry_flower_1794897613360.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_poetry_flower_1794897613360.jpg'),
     coverTone: '#6f7e68',
     moods: ['cafe', 'rainy', 'healing'],
     personaIds: ['lyrical-wanderer', 'warm-storyteller'],
@@ -470,7 +478,7 @@ export const BOOKS: Book[] = [
     pages: 456,
     binding: '양장본',
     publishedYear: 2021,
-    coverImage: '/src/assets/images/book_cover_socrates_1794897612164.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_socrates_1794897612164.jpg'),
     coverTone: '#7a5e3b',
     moods: ['cafe', 'intellectual', 'evening'],
     personaIds: ['deep-inquirer', 'quiet-contemplator'],
@@ -497,7 +505,7 @@ export const BOOKS: Book[] = [
     pages: 720,
     binding: '양장본',
     publishedYear: 2020,
-    coverImage: '/src/assets/images/book_cover_cosmos_1794897613610.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_cosmos_1794897613610.jpg'),
     coverTone: '#233252',
     moods: ['intellectual', 'rainy'],
     personaIds: ['deep-inquirer', 'lyrical-wanderer'],
@@ -524,7 +532,7 @@ export const BOOKS: Book[] = [
     pages: 336,
     binding: '무선제본',
     publishedYear: 2018,
-    coverImage: '/src/assets/images/book_cover_art_museum_1794897611990.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_art_museum_1794897611990.jpg'),
     coverTone: '#3c536e',
     moods: ['cafe', 'evening', 'intellectual'],
     personaIds: ['lyrical-wanderer', 'warm-storyteller'],
@@ -551,7 +559,7 @@ export const BOOKS: Book[] = [
     pages: 360,
     binding: '무선제본',
     publishedYear: 2019,
-    coverImage: '/src/assets/images/book_cover_habits_1794897612780.jpg',
+    coverImage: withBaseUrl('/src/assets/images/book_cover_habits_1794897612780.jpg'),
     coverTone: '#666a6e',
     moods: ['cafe', 'intellectual', 'healing'],
     personaIds: ['deep-inquirer', 'warm-storyteller'],
