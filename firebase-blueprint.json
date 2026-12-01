@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Booktailor user profile containing personal information, reading preferences, and reading persona.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "defaultAddress": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "preferredGenres": {
+          "type": "array",
+          "description": "List of up to 8 preferred reading genres."
+        },
+        "preferredMood": {
+          "type": "string",
+          "enum": ["all", "cafe", "rainy", "evening", "intellectual", "healing"]
+        },
+        "readingPace": {
+          "type": "string",
+          "enum": ["light", "steady", "deep"]
+        },
+        "monthlyGoal": {
+          "type": "number"
+        },
+        "personaId": {
+          "type": "string",
+          "enum": [
+            "none",
+            "quiet-contemplator",
+            "warm-storyteller",
+            "deep-inquirer",
+            "lyrical-wanderer"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "preferredGenres", "personaId", "createdAt", "updatedAt"]
+    },
+    "BookshelfItem": {
+      "title": "BookshelfItem",
+      "description": "A book stored on the user's bookshelf along with reading history status.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["saved", "reading", "completed"]
+        },
+        "progressNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "finishedAt": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "bookId", "status", "progressNote", "finishedAt", "createdAt", "updatedAt"]
+    },
+    "ReadingNote": {
+      "title": "ReadingNote",
+      "description": "A user's personal quote and reflection note for a book.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "thought": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "bookId", "quote", "thought", "createdAtLabel", "createdAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Completed book order record belonging to a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "bookIds": {
+          "type": "array"
+        },
+        "orderedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "orderNumber", "recipientName", "address", "totalAmount", "bookIds", "orderedAt", "createdAt"]
+    },
+    "BookReview": {
+      "title": "BookReview",
+      "description": "Public star rating (1-5) and short review for a book.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "bookId", "authorName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "BookLike": {
+      "title": "BookLike",
+      "description": "Public book like record toggled by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "bookId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile with preferred genres and reading persona."
+    },
+    "/users/{userId}/bookshelf/{bookId}": {
+      "schema": { "$ref": "#/entities/BookshelfItem" },
+      "description": "User bookshelf and reading history entries (saved, reading, completed)."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/ReadingNote" },
+      "description": "Personal reading notes and saved quotes belonging to the user."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Completed order records belonging to the user."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/BookReview" },
+      "description": "Public book star ratings and short reviews authored by authenticated users."
+    },
+    "/bookLikes/{likeId}": {
+      "schema": { "$ref": "#/entities/BookLike" },
+      "description": "Public book likes authored by authenticated users using composite ID bookId_uid."
+    }
+  }
+}

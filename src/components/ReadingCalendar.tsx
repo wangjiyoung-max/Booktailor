@@ -1,0 +1,463 @@
+import {useMemo, useState} from 'react';
+import {
+  BookOpenCheck,
+  Calendar as CalendarIcon,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+} from 'lucide-react';
+import {
+  BOOKS,
+  type Book,
+  type BookshelfEntry,
+  type BookshelfStatus,
+  type UserProfile,
+} from '../data/books';
+import {
+  formatKoreanDateFromKey,
+  formatLocalDateKey,
+  parseFinishedDateKey,
+} from '../lib/date';
+import {BookImage} from './BookImage';
+
+interface ReadingCalendarProps {
+  userProfile: UserProfile | null;
+  bookshelfEntries: BookshelfEntry[];
+  onSelectBook: (book: Book) => void;
+  onUpdateBookshelf: (
+    bookId: string,
+    status: BookshelfStatus,
+    progressNote?: string,
+    finishedAt?: string,
+  ) => Promise<void>;
+  onOpenAuth: (mode: 'login' | 'signup') => void;
+}
+
+interface CompletedBookRecord {
+  book: Book;
+  entry: BookshelfEntry;
+  dateKey: string;
+}
+
+const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'] as const;
+
+export function ReadingCalendar({
+  userProfile,
+  bookshelfEntries,
+  onSelectBook,
+  onUpdateBookshelf,
+  onOpenAuth,
+}: ReadingCalendarProps) {
+  const today = useMemo(() => new Date(), []);
+  const todayKey = useMemo(() => formatLocalDateKey(today), [today]);
+
+  const [viewYear, setViewYear] = useState(today.getFullYear());
+  const [viewMonth, setViewMonth] = useState(today.getMonth()); // 0-indexed
+  const [selectedDateKey, setSelectedDateKey] = useState<string>(todayKey);
+  const [quickBookId, setQuickBookId] = useState(BOOKS[0].id);
+  const [isAddingForDate, setIsAddingForDate] = useState(false);
+
+  // Map YYYY-MM-DD -> completed book records
+  const completedByDate = useMemo(() => {
+    const map = new Map<string, CompletedBookRecord[]>();
+
+    for (const entry of bookshelfEntries) {
+      if (entry.status !== 'completed') continue;
+      const book = BOOKS.find((b) => b.id === entry.bookId);
+      if (!book) continue;
+      const dateKey = parseFinishedDateKey(entry.finishedAt, entry.updatedAtMs);
+      if (!dateKey) continue;
+
+      const list = map.get(dateKey) ?? [];
+      list.push({book, entry, dateKey});
+      map.set(dateKey, list);
+    }
+
+    return map;
+  }, [bookshelfEntries]);
+
+  const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+
+  const monthCompletedCount = useMemo(() => {
+    let count = 0;
+    completedByDate.forEach((records, key) => {
+      if (key.startsWith(monthPrefix)) {
+        count += records.length;
+      }
+    });
+    return count;
+  }, [completedByDate, monthPrefix]);
+
+  const totalCompletedCount = useMemo(() => {
+    let count = 0;
+    completedByDate.forEach((records) => {
+      count += records.length;
+    });
+    return count;
+  }, [completedByDate]);
+
+  // Build 35 or 42 day grid cells for the viewed month
+  const calendarDays = useMemo(() => {
+    const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
+    const startWeekday = firstDayOfMonth.getDay(); // 0=Sun..6=Sat
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const totalCells = startWeekday + daysInMonth > 35 ? 42 : 35;
+
+    const cells: {
+      dateKey: string;
+      dayNumber: number;
+      inCurrentMonth: boolean;
+      weekday: number;
+    }[] = [];
+
+    for (let i = 0; i < totalCells; i += 1) {
+      const cellDate = new Date(viewYear, viewMonth, 1 - startWeekday + i);
+      cells.push({
+        dateKey: formatLocalDateKey(cellDate),
+        dayNumber: cellDate.getDate(),
+        inCurrentMonth:
+          cellDate.getFullYear() === viewYear &&
+          cellDate.getMonth() === viewMonth,
+        weekday: cellDate.getDay(),
+      });
+    }
+
+    return cells;
+  }, [viewYear, viewMonth]);
+
+  const handlePrevMonth = () => {
+    if (viewMonth === 0) {
+      setViewYear((y) => y - 1);
+      setViewMonth(11);
+    } else {
+      setViewMonth((m) => m - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    if (viewMonth === 11) {
+      setViewYear((y) => y + 1);
+      setViewMonth(0);
+    } else {
+      setViewMonth((m) => m + 1);
+    }
+  };
+
+  const handleGoToday = () => {
+    setViewYear(today.getFullYear());
+    setViewMonth(today.getMonth());
+    setSelectedDateKey(todayKey);
+  };
+
+  const selectedDayRecords = completedByDate.get(selectedDateKey) ?? [];
+
+  const handleQuickCompleteOnDate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!userProfile) {
+      onOpenAuth('login');
+      return;
+    }
+    setIsAddingForDate(true);
+    try {
+      const existing = bookshelfEntries.find((b) => b.bookId === quickBookId);
+      await onUpdateBookshelf(
+        quickBookId,
+        'completed',
+        existing?.progressNote ?? '',
+        selectedDateKey,
+      );
+    } finally {
+      setIsAddingForDate(false);
+    }
+  };
+
+  return (
+    <section
+      aria-labelledby="reading-calendar-heading"
+      className="bg-white border border-[#e7e1d8] rounded-2xl p-6 sm:p-8 space-y-6"
+    >
+      {/* Header & Month Controls */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-medium text-[#7c3535] mb-1">
+            Reading Calendar · 완독 기록
+          </p>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2
+              id="reading-calendar-heading"
+              className="font-serif-kr text-xl sm:text-2xl font-bold text-[#1e1b19] tabular-nums"
+            >
+              {viewYear}년 {viewMonth + 1}월
+            </h2>
+            <p className="text-xs text-[#6f6861] tabular-nums">
+              이번 달 완독 {monthCompletedCount}권
+              <span aria-hidden="true" className="mx-1.5">
+                ·
+              </span>
+              누적 완독 {totalCompletedCount}권
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={handlePrevMonth}
+            aria-label="이전 달"
+            className="w-10 h-10 flex items-center justify-center rounded-lg border border-[#d8d0c5] text-[#433d38] hover:border-[#b54949] hover:text-[#b54949] transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={handleGoToday}
+            className="h-10 px-3.5 rounded-lg border border-[#d8d0c5] text-xs font-semibold text-[#24211f] hover:border-[#b54949] hover:text-[#b54949] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            오늘
+          </button>
+          <button
+            type="button"
+            onClick={handleNextMonth}
+            aria-label="다음 달"
+            className="w-10 h-10 flex items-center justify-center rounded-lg border border-[#d8d0c5] text-[#433d38] hover:border-[#b54949] hover:text-[#b54949] transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Calendar Grid */}
+      <div className="border border-[#e7e1d8] rounded-xl overflow-hidden bg-[#e7e1d8]">
+        {/* Weekday Labels */}
+        <div className="grid grid-cols-7 gap-px bg-[#e7e1d8] border-b border-[#e7e1d8]">
+          {WEEKDAY_LABELS.map((day, idx) => (
+            <div
+              key={day}
+              className={`bg-[#f8f5f0] py-2.5 text-center text-xs font-semibold ${
+                idx === 0
+                  ? 'text-[#a34848]'
+                  : idx === 6
+                    ? 'text-[#4e5d73]'
+                    : 'text-[#5c5651]'
+              }`}
+            >
+              {day}
+            </div>
+          ))}
+        </div>
+
+        {/* Day Cells */}
+        <div className="grid grid-cols-7 gap-px bg-[#e7e1d8]">
+          {calendarDays.map((cell) => {
+            const records = completedByDate.get(cell.dateKey) ?? [];
+            const isToday = cell.dateKey === todayKey;
+            const isSelected = cell.dateKey === selectedDateKey;
+            const visibleRecords = records.slice(0, 2);
+            const overflowCount = Math.max(0, records.length - 2);
+
+            return (
+              <button
+                key={cell.dateKey}
+                type="button"
+                onClick={() => {
+                  setSelectedDateKey(cell.dateKey);
+                  if (!cell.inCurrentMonth) {
+                    const [y, m] = cell.dateKey.split('-').map(Number);
+                    setViewYear(y);
+                    setViewMonth(m - 1);
+                  }
+                }}
+                aria-label={`${formatKoreanDateFromKey(cell.dateKey)}${
+                  records.length > 0
+                    ? ` 완독 ${records.length}권 (${records.map((r) => r.book.title).join(', ')})`
+                    : ''
+                }`}
+                className={`min-h-[82px] sm:min-h-[106px] p-1.5 sm:p-2.5 flex flex-col items-start justify-between text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b54949] ${
+                  isSelected
+                    ? 'bg-[#fdf6f5] ring-2 ring-inset ring-[#b54949]'
+                    : cell.inCurrentMonth
+                      ? 'bg-white hover:bg-[#faf7f2]'
+                      : 'bg-[#f8f6f2] text-[#a89f96] hover:bg-[#f3efe8]'
+                }`}
+              >
+                <div className="w-full flex items-center justify-between gap-1">
+                  <span
+                    className={`tabular-nums text-xs leading-none ${
+                      isToday
+                        ? 'font-bold text-[#b54949] underline underline-offset-4'
+                        : !cell.inCurrentMonth
+                          ? 'text-[#b2a89d]'
+                          : cell.weekday === 0
+                            ? 'font-medium text-[#a34848]'
+                            : cell.weekday === 6
+                              ? 'font-medium text-[#4e5d73]'
+                              : 'font-medium text-[#3d3834]'
+                    }`}
+                  >
+                    {cell.dayNumber}
+                  </span>
+                  {records.length > 0 && (
+                    <span className="tabular-nums text-[10px] font-semibold text-[#7c3535] hidden sm:inline">
+                      {records.length}권
+                    </span>
+                  )}
+                </div>
+
+                {/* Miniature Book Cover Icons on Completed Dates */}
+                {records.length > 0 && (
+                  <div className="mt-1.5 w-full flex items-end justify-center sm:justify-start gap-1">
+                    {visibleRecords.map(({book}) => (
+                      <div
+                        key={book.id}
+                        title={book.title}
+                        className="relative w-7 sm:w-9 aspect-[3/4] rounded-[3px] overflow-hidden border border-[#d8d0c5] shadow-xs bg-[#f1ede6] shrink-0"
+                      >
+                        <BookImage
+                          src={book.coverImage}
+                          alt={book.title}
+                          title={book.title}
+                          tone={book.coverTone}
+                          className="w-full h-full object-cover"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-0 left-0 w-[2px] bg-black/20"
+                        />
+                      </div>
+                    ))}
+                    {overflowCount > 0 && (
+                      <span className="tabular-nums text-[10px] font-semibold text-[#7c3535] leading-none pb-0.5">
+                        +{overflowCount}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Selected Day Detail Panel */}
+      <div className="pt-5 border-t border-[#efe9e0] space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <CalendarIcon className="w-4 h-4 text-[#b54949]" />
+            <h3 className="text-sm font-semibold text-[#1e1b19] tabular-nums">
+              {formatKoreanDateFromKey(selectedDateKey)} 완독 도서
+            </h3>
+          </div>
+          {selectedDayRecords.length > 0 && (
+            <span className="tabular-nums text-xs text-[#6f6861]">
+              총 {selectedDayRecords.length}권 완독
+            </span>
+          )}
+        </div>
+
+        {!userProfile ? (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 text-sm text-[#5c5651]">
+            <p>
+              로그인 후 도서를 ‘완독’ 상태로 변경하면 해당 날짜에 책 표지 아이콘이 자동으로 기록됩니다.
+            </p>
+            <button
+              type="button"
+              onClick={() => onOpenAuth('login')}
+              className="px-4 py-2 rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              로그인하고 기록 시작하기
+            </button>
+          </div>
+        ) : (
+          <>
+            {selectedDayRecords.length === 0 ? (
+              <p className="text-sm text-[#6f6861]">
+                이 날짜에 완독으로 기록된 책이 없습니다. 도서 상세 또는 아래 양식에서 책을 ‘완독’으로 기록하면 표지 아이콘이 표시됩니다.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {selectedDayRecords.map(({book, entry}) => (
+                  <div
+                    key={book.id}
+                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#fcfbfa] border border-[#ece6dc]"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onSelectBook(book)}
+                      className="w-12 aspect-[3/4] rounded-[4px] overflow-hidden border border-[#d8d0c5] bg-[#f1ede6] shrink-0 cursor-pointer"
+                    >
+                      <BookImage
+                        src={book.coverImage}
+                        alt={book.title}
+                        title={book.title}
+                        tone={book.coverTone}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[11px] text-[#6f6861]">
+                        {book.category} · 완독
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => onSelectBook(book)}
+                        className="text-left cursor-pointer"
+                      >
+                        <h4 className="text-sm font-semibold text-[#1e1b19] hover:text-[#b54949] truncate">
+                          {book.title}
+                        </h4>
+                      </button>
+                      <p className="text-xs text-[#5c5651]">{book.author}</p>
+                      {entry.progressNote && (
+                        <p className="mt-1.5 text-xs text-[#4a443e] line-clamp-2">
+                          {entry.progressNote}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onSelectBook(book)}
+                      className="px-3 py-1.5 rounded-lg border border-[#d8d0c5] text-xs font-medium text-[#24211f] hover:border-[#b54949] hover:text-[#b54949] whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      도서 보기
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Quick Complete on Selected Date */}
+            <form
+              onSubmit={handleQuickCompleteOnDate}
+              className="pt-2 flex flex-col sm:flex-row sm:items-center gap-2.5"
+            >
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5c5651] shrink-0">
+                <BookOpenCheck className="w-3.5 h-3.5 text-[#b54949]" />
+                <span>선택한 날짜에 완독 추가:</span>
+              </div>
+              <select
+                aria-label="선택한 날짜에 완독할 도서"
+                value={quickBookId}
+                onChange={(e) => setQuickBookId(e.target.value)}
+                className="flex-1 h-9 px-3 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-xs text-[#24211f] focus:outline-none focus:border-[#b54949]"
+              >
+                {BOOKS.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.title} — {b.author}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="submit"
+                disabled={isAddingForDate}
+                className="h-9 px-3.5 rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>{isAddingForDate ? '기록 중...' : '완독으로 기록'}</span>
+              </button>
+            </form>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
