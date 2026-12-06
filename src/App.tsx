@@ -1,5 +1,6 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {ArrowRight} from 'lucide-react';
+import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {onAuthStateChanged} from 'firebase/auth';
 import {
   collection,
@@ -28,6 +29,7 @@ import {
 } from './data/books';
 import {
   auth,
+  createBookReview,
   createOrderRecordDoc,
   createReadingNoteDoc,
   db,
@@ -44,8 +46,8 @@ import {
   sanitizeReadingPace,
   setBookLike,
   signOutUser,
+  updateBookReview,
   updateUserProfileDocument,
-  upsertBookReview,
   upsertBookshelfItem,
 } from './lib/firebase';
 import {
@@ -66,6 +68,13 @@ import {SearchModal} from './components/SearchModal';
 import {CartDrawer} from './components/CartDrawer';
 import {AuthModal} from './components/AuthModal';
 import {Footer} from './components/Footer';
+import {SpringCategoryBar} from './components/SpringCategoryBar';
+
+const HOME_CATEGORY_ITEMS: readonly {id: '전체' | BookCategory; label: string}[] =
+  (['전체', ...BOOK_CATEGORIES] as const).map((cat) => ({
+    id: cat,
+    label: cat,
+  }));
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -127,6 +136,8 @@ export default function App() {
   >({});
 
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
+  const justAddedTimerRef = useRef<number | null>(null);
+  const reduceMotion = useReducedMotion();
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [paymentRedirectDone, setPaymentRedirectDone] = useState(false);
 
@@ -438,8 +449,12 @@ export default function App() {
     if (book) {
       setToastMessage(`‘${book.title}’을 장바구니에 담았습니다.`);
     }
-    setTimeout(() => {
+    if (justAddedTimerRef.current !== null) {
+      window.clearTimeout(justAddedTimerRef.current);
+    }
+    justAddedTimerRef.current = window.setTimeout(() => {
       setJustAddedId((curr) => (curr === bookId ? null : curr));
+      justAddedTimerRef.current = null;
     }, 1400);
   };
 
@@ -628,7 +643,7 @@ export default function App() {
     }
   };
 
-  const handleSubmitReview = async (
+  const handleCreateReview = async (
     bookId: string,
     rating: number,
     comment: string,
@@ -637,19 +652,37 @@ export default function App() {
       openAuthModal('login');
       return;
     }
-    await upsertBookReview({
+    await createBookReview({
       uid: userProfile.uid,
       bookId,
       authorName: userProfile.displayName,
       rating,
       comment,
     });
-    setToastMessage('도서 리뷰가 등록되었습니다.');
+    setToastMessage('새 리뷰가 등록되었습니다.');
   };
 
-  const handleDeleteReview = async (bookId: string) => {
+  const handleUpdateReview = async (
+    reviewId: string,
+    rating: number,
+    comment: string,
+  ) => {
+    if (!userProfile) {
+      openAuthModal('login');
+      return;
+    }
+    await updateBookReview({
+      reviewId,
+      authorName: userProfile.displayName,
+      rating,
+      comment,
+    });
+    setToastMessage('리뷰가 수정되었습니다.');
+  };
+
+  const handleDeleteReview = async (reviewId: string) => {
     if (!userProfile) return;
-    await deleteBookReview(userProfile.uid, bookId);
+    await deleteBookReview(reviewId);
     setToastMessage('리뷰가 삭제되었습니다.');
   };
 
@@ -906,26 +939,14 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Subdivided 8-Category Filter Strip */}
-              <div
-                aria-label="도서 분야 선택"
-                className="flex items-center gap-1 p-1 bg-[#f1ede6] rounded-lg overflow-x-auto no-scrollbar max-w-full w-full sm:w-fit mb-6 sm:mb-7"
-              >
-                {(['전체', ...BOOK_CATEGORIES] as const).map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedHomeCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                      selectedHomeCategory === cat
-                        ? 'bg-white text-[#24211f] shadow-xs'
-                        : 'text-[#5c5651] hover:text-[#24211f]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
+              {/* Subdivided 8-Category Filter Strip with Spring Motion */}
+              <SpringCategoryBar
+                ariaLabel="도서 분야 선택"
+                items={HOME_CATEGORY_ITEMS}
+                value={selectedHomeCategory}
+                onChange={(nextCat) => setSelectedHomeCategory(nextCat)}
+                className="mb-6 sm:mb-7"
+              />
 
               {homeCatalogBooks.length === 0 ? (
                 <div className="bg-white border border-[#e7e1d8] rounded-2xl p-10 text-center">
@@ -1083,7 +1104,8 @@ export default function App() {
         userProfile={userProfile}
         onRequestAuth={() => openAuthModal('login')}
         reviews={selectedBookReviews}
-        onSubmitReview={handleSubmitReview}
+        onCreateReview={handleCreateReview}
+        onUpdateReview={handleUpdateReview}
         onDeleteReview={handleDeleteReview}
         isLiked={selectedBookLikeState.isLiked}
         likeCount={selectedBookLikeState.count}
@@ -1116,27 +1138,38 @@ export default function App() {
       />
 
       {/* Cart & Action Toast */}
-      {toastMessage && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-40 flex items-center justify-between sm:justify-start gap-3 px-4 py-3 rounded-xl bg-[#24211f] text-white text-xs sm:text-sm shadow-lg"
-        >
-          <span>{toastMessage}</span>
-          {toastMessage.includes('장바구니') && (
-            <button
-              type="button"
-              onClick={() => {
-                setToastMessage(null);
-                setIsCartOpen(true);
-              }}
-              className="text-xs font-semibold text-[#f3b6b6] hover:text-white underline whitespace-nowrap cursor-pointer"
-            >
-              장바구니 보기
-            </button>
-          )}
-        </div>
-      )}
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            key={toastMessage}
+            role="status"
+            aria-live="polite"
+            initial={
+              reduceMotion ? {opacity: 0} : {opacity: 0, y: 18, scale: 0.96}
+            }
+            animate={{opacity: 1, y: 0, scale: 1}}
+            exit={
+              reduceMotion ? {opacity: 0} : {opacity: 0, y: 12, scale: 0.96}
+            }
+            transition={{type: 'spring', stiffness: 460, damping: 28}}
+            className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-40 flex items-center justify-between sm:justify-start gap-3 px-4 py-3 rounded-xl bg-[#24211f] text-white text-xs sm:text-sm shadow-lg"
+          >
+            <span>{toastMessage}</span>
+            {toastMessage.includes('장바구니') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setToastMessage(null);
+                  setIsCartOpen(true);
+                }}
+                className="text-xs font-semibold text-[#f3b6b6] hover:text-white underline whitespace-nowrap cursor-pointer"
+              >
+                장바구니 보기
+              </button>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

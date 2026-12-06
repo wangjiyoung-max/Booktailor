@@ -1,4 +1,5 @@
-import {Check, Star} from 'lucide-react';
+import {Star} from 'lucide-react';
+import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {formatKRW, type Book} from '../data/books';
 import {BookImage} from './BookImage';
 
@@ -21,6 +22,8 @@ export function BookCard({
   averageRating = null,
   reviewCount = 0,
 }: BookCardProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <article className="group bg-[#ffffff] border border-[#e7e1d8] rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(36,33,31,0.06)]">
       {/* Uniform 3:4 Book Cover Photography */}
@@ -85,26 +88,94 @@ export function BookCard({
             </span>
           </div>
 
-          <button
+          <motion.button
             type="button"
+            layout
             onClick={() => onAddToCart(book.id)}
-            className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 min-h-[38px] sm:min-h-[40px] rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
+            whileTap={reduceMotion ? undefined : {scale: 0.93}}
+            animate={
+              reduceMotion
+                ? undefined
+                : justAdded
+                  ? {scale: [0.92, 1]}
+                  : {scale: 1}
+            }
+            transition={{
+              scale: {type: 'spring', stiffness: 520, damping: 14, mass: 0.65},
+              layout: {type: 'spring', stiffness: 460, damping: 32},
+            }}
+            className={`w-full sm:w-auto sm:min-w-[88px] inline-flex items-center justify-center overflow-hidden px-3 sm:px-3.5 min-h-[38px] sm:min-h-[40px] rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
               justAdded
-                ? 'bg-[#2c5e43] border border-[#2c5e43] text-white'
+                ? 'bg-[#2c5e43] border border-[#2c5e43] text-white shadow-[0_3px_10px_rgba(44,94,67,0.22)]'
                 : 'bg-transparent border border-[#b54949] text-[#b54949] hover:bg-[#b54949] hover:text-white'
             }`}
           >
-            {justAdded ? (
-              <>
-                <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
-                <span>담김</span>
-              </>
-            ) : (
-              <span>
-                {inCartQuantity > 0 ? `장바구니 (${inCartQuantity})` : '장바구니'}
-              </span>
-            )}
-          </button>
+            <AnimatePresence mode="popLayout" initial={false}>
+              {justAdded ? (
+                <motion.span
+                  key="added"
+                  initial={
+                    reduceMotion
+                      ? {opacity: 0}
+                      : {opacity: 0, y: 10, scale: 0.84}
+                  }
+                  animate={{opacity: 1, y: 0, scale: 1}}
+                  exit={
+                    reduceMotion
+                      ? {opacity: 0}
+                      : {opacity: 0, y: -10, scale: 0.88}
+                  }
+                  transition={{type: 'spring', stiffness: 520, damping: 24}}
+                  className="inline-flex items-center gap-1.5"
+                >
+                  <motion.svg
+                    viewBox="0 0 16 16"
+                    className="w-3.5 h-3.5 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.3}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <motion.path
+                      d="M3.2 8.5 6.4 11.6 12.8 4.8"
+                      initial={reduceMotion ? {pathLength: 1} : {pathLength: 0}}
+                      animate={{pathLength: 1}}
+                      transition={{
+                        type: 'spring',
+                        stiffness: 420,
+                        damping: 26,
+                        delay: 0.04,
+                      }}
+                    />
+                  </motion.svg>
+                  <span>담김</span>
+                </motion.span>
+              ) : (
+                <motion.span
+                  key={`idle-${inCartQuantity}`}
+                  initial={
+                    reduceMotion
+                      ? {opacity: 0}
+                      : {opacity: 0, y: 10, scale: 0.92}
+                  }
+                  animate={{opacity: 1, y: 0, scale: 1}}
+                  exit={
+                    reduceMotion
+                      ? {opacity: 0}
+                      : {opacity: 0, y: -10, scale: 0.92}
+                  }
+                  transition={{type: 'spring', stiffness: 460, damping: 26}}
+                  className="tabular-nums"
+                >
+                  {inCartQuantity > 0
+                    ? `장바구니 (${inCartQuantity})`
+                    : '장바구니'}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </motion.button>
         </div>
       </div>
     </article>

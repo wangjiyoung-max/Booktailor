@@ -121,13 +121,12 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
-    function isValidBookReview(data, reviewId) {
+    function isValidBookReview(data) {
       return data.keys().hasAll(['uid', 'bookId', 'authorName', 'rating', 'comment', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['uid', 'bookId', 'authorName', 'rating', 'comment', 'createdAt', 'updatedAt'])
         && data.uid == request.auth.uid
         && isValidId(data.uid)
         && isValidId(data.bookId)
-        && reviewId == data.bookId + '_' + request.auth.uid
         && data.authorName is string
         && data.authorName.size() >= 1
         && data.authorName.size() <= 40
@@ -233,13 +232,13 @@ service cloud.firestore {
       allow get, list: if true;
       allow create: if isValidId(reviewId)
         && isVerifiedUser()
-        && isValidBookReview(incoming(), reviewId)
+        && isValidBookReview(incoming())
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(reviewId)
         && isVerifiedUser()
         && existing().uid == request.auth.uid
-        && isValidBookReview(incoming(), reviewId)
+        && isValidBookReview(incoming())
         && incoming().uid == existing().uid
         && incoming().bookId == existing().bookId
         && incoming().createdAt == existing().createdAt

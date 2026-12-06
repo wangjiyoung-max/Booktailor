@@ -1,9 +1,16 @@
+import {AnimatePresence, motion} from 'motion/react';
 import {MOOD_OPTIONS, type MoodId} from '../data/books';
+import {SpringCategoryBar} from './SpringCategoryBar';
 
 interface MoodSelectorProps {
   selectedMood: MoodId;
   onSelectMood: (mood: MoodId) => void;
 }
+
+const MOOD_ITEMS = MOOD_OPTIONS.map((mood) => ({
+  id: mood.id,
+  label: mood.label,
+}));
 
 export function MoodSelector({selectedMood, onSelectMood}: MoodSelectorProps) {
   const activeOption = MOOD_OPTIONS.find((m) => m.id === selectedMood);
@@ -21,37 +28,28 @@ export function MoodSelector({selectedMood, onSelectMood}: MoodSelectorProps) {
           오늘의 무드 셀렉터
         </h2>
         {activeOption && (
-          <p className="text-xs sm:text-sm text-[#5c5651]">
-            {activeOption.description}
-          </p>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p
+              key={activeOption.id}
+              initial={{opacity: 0, y: 4}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0, y: -4}}
+              transition={{type: 'spring', stiffness: 420, damping: 32}}
+              className="text-xs sm:text-sm text-[#5c5651]"
+            >
+              {activeOption.description}
+            </motion.p>
+          </AnimatePresence>
         )}
       </div>
 
-      <div
-        role="tablist"
-        aria-label="오늘의 독서 무드 선택"
-        className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-2"
-      >
-        {MOOD_OPTIONS.map((mood) => {
-          const isSelected = selectedMood === mood.id;
-          return (
-            <button
-              key={mood.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => onSelectMood(mood.id)}
-              className={`px-4 py-2.5 min-h-[42px] rounded-full text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] focus-visible:ring-offset-2 ${
-                isSelected
-                  ? 'bg-[#b54949] text-white border border-[#b54949]'
-                  : 'bg-[#ffffff] text-[#3d3834] border border-[#e7e1d8] hover:border-[#b54949] hover:text-[#b54949]'
-              }`}
-            >
-              {mood.label}
-            </button>
-          );
-        })}
-      </div>
+      <SpringCategoryBar
+        variant="mood"
+        ariaLabel="오늘의 독서 무드 선택"
+        items={MOOD_ITEMS}
+        value={selectedMood}
+        onChange={onSelectMood}
+      />
     </section>
   );
 }

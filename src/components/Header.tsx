@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {ShoppingBag} from 'lucide-react';
+import {motion, useReducedMotion} from 'motion/react';
 import {
   BOOKS,
   formatKRW,
@@ -32,6 +33,7 @@ export function Header({
   cartCount,
   userProfile,
 }: HeaderProps) {
+  const reduceMotion = useReducedMotion();
   const [isSearchExpanded, setIsSearchExpanded] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth : 1024,
@@ -165,7 +167,11 @@ export function Header({
           >
             <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.75} />
             <span className="hidden lg:inline text-sm font-medium">장바구니</span>
-            <span
+            <motion.span
+              key={cartCount}
+              initial={reduceMotion ? false : {scale: 0.65}}
+              animate={{scale: 1}}
+              transition={{type: 'spring', stiffness: 580, damping: 16, mass: 0.6}}
               className={`tabular-nums text-xs font-semibold min-w-[20px] h-5 px-1.5 inline-flex items-center justify-center rounded-full transition-colors ${
                 cartCount > 0
                   ? 'bg-[#b54949] text-white'
@@ -173,7 +179,7 @@ export function Header({
               }`}
             >
               {cartCount}
-            </span>
+            </motion.span>
           </button>
 
           {!userProfile && (

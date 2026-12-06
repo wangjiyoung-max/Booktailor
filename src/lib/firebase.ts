@@ -428,14 +428,14 @@ export async function createOrderRecordDoc(uid: string, order: OrderRecord) {
   }
 }
 
-export async function upsertBookReview(params: {
+export async function createBookReview(params: {
   uid: string;
   bookId: string;
   authorName: string;
   rating: number;
   comment: string;
 }) {
-  const reviewId = `${params.bookId}_${params.uid}`;
+  const reviewId = `rev_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
   const path = `reviews/${reviewId}`;
   const ref = doc(collection(db, 'reviews'), reviewId);
 
@@ -450,32 +450,52 @@ export async function upsertBookReview(params: {
   }
 
   try {
-    const snap = await getDoc(ref);
-    if (snap.exists()) {
-      await updateDoc(ref, {
-        authorName: safeAuthor,
-        rating: safeRating,
-        comment: safeComment,
-        updatedAt: serverTimestamp(),
-      });
-    } else {
-      await setDoc(ref, {
-        uid: params.uid,
-        bookId: params.bookId,
-        authorName: safeAuthor,
-        rating: safeRating,
-        comment: safeComment,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
+    await setDoc(ref, {
+      uid: params.uid,
+      bookId: params.bookId,
+      authorName: safeAuthor,
+      rating: safeRating,
+      comment: safeComment,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
   } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, path);
+    handleFirestoreError(error, OperationType.CREATE, path);
   }
 }
 
-export async function deleteBookReview(uid: string, bookId: string) {
-  const reviewId = `${bookId}_${uid}`;
+export async function updateBookReview(params: {
+  reviewId: string;
+  authorName: string;
+  rating: number;
+  comment: string;
+}) {
+  const path = `reviews/${params.reviewId}`;
+  const ref = doc(db, 'reviews', params.reviewId);
+
+  const safeAuthor = sanitizeDisplayName(params.authorName);
+  const safeRating = Math.min(5, Math.max(1, Math.round(params.rating)));
+  const safeComment = params.comment
+    .trim()
+    .slice(0, SCHEMA_LIMITS.REVIEW_COMMENT_MAX);
+
+  if (safeComment.length < SCHEMA_LIMITS.REVIEW_COMMENT_MIN) {
+    throw new Error('리뷰는 최소 2자 이상 입력해 주세요.');
+  }
+
+  try {
+    await updateDoc(ref, {
+      authorName: safeAuthor,
+      rating: safeRating,
+      comment: safeComment,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteBookReview(reviewId: string) {
   const path = `reviews/${reviewId}`;
   try {
     await deleteDoc(doc(db, 'reviews', reviewId));

@@ -5,11 +5,15 @@ export interface SpringCategoryItem<T extends string = string> {
   label: string;
 }
 
+type SpringCategoryVariant = 'default' | 'mood';
+
 interface SpringCategoryBarProps<T extends string> {
   items: readonly SpringCategoryItem<T>[];
   value: T;
   onChange: (nextValue: T) => void;
   ariaLabel?: string;
+  variant?: SpringCategoryVariant;
+  className?: string;
 }
 
 interface SpringVal {
@@ -64,11 +68,15 @@ export function SpringCategoryBar<T extends string>({
   value,
   onChange,
   ariaLabel = '카테고리 필터',
+  variant = 'default',
+  className = '',
 }: SpringCategoryBarProps<T>) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const activePillRef = useRef<HTMLSpanElement | null>(null);
   const hoverPillRef = useRef<HTMLSpanElement | null>(null);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const isMood = variant === 'mood';
 
   const reduceMotion = useMemo(
     () =>
@@ -88,6 +96,7 @@ export function SpringCategoryBar<T extends string>({
   const springsRef = useRef<{
     AL: SpringVal;
     AR: SpringVal;
+    AS: SpringVal;
     HL: SpringVal;
     HR: SpringVal;
     HO: SpringVal;
@@ -95,10 +104,11 @@ export function SpringCategoryBar<T extends string>({
 
   if (!springsRef.current) {
     springsRef.current = {
-      AL: createSpring(4, 620, 36, reduceMotion),
-      AR: createSpring(64, 620, 36, reduceMotion),
-      HL: createSpring(4, 620, 36, reduceMotion),
-      HR: createSpring(64, 620, 36, reduceMotion),
+      AL: createSpring(4, 620, 34, reduceMotion),
+      AR: createSpring(64, 620, 34, reduceMotion),
+      AS: createSpring(1, 520, 22, reduceMotion),
+      HL: createSpring(4, 620, 34, reduceMotion),
+      HR: createSpring(64, 620, 34, reduceMotion),
       HO: createSpring(0, 400, 32, reduceMotion),
     };
   }
@@ -113,7 +123,7 @@ export function SpringCategoryBar<T extends string>({
     if (activePillRef.current) {
       const left = Math.min(sp.AL.x, sp.AR.x - 12);
       const right = Math.max(sp.AR.x, left + 12);
-      activePillRef.current.style.transform = `translateX(${left.toFixed(2)}px)`;
+      activePillRef.current.style.transform = `translateX(${left.toFixed(2)}px) scale(${sp.AS.x.toFixed(4)})`;
       activePillRef.current.style.width = `${Math.max(0, right - left).toFixed(2)}px`;
     }
 
@@ -144,6 +154,7 @@ export function SpringCategoryBar<T extends string>({
       for (let i = 0; i < sub; i++) {
         stepSpring(sp.AL, subDt);
         stepSpring(sp.AR, subDt);
+        stepSpring(sp.AS, subDt);
         stepSpring(sp.HL, subDt);
         stepSpring(sp.HR, subDt);
         stepSpring(sp.HO, subDt);
@@ -154,6 +165,7 @@ export function SpringCategoryBar<T extends string>({
       const settled =
         isSpringSettled(sp.AL) &&
         isSpringSettled(sp.AR) &&
+        isSpringSettled(sp.AS, 0.002) &&
         isSpringSettled(sp.HL) &&
         isSpringSettled(sp.HR) &&
         isSpringSettled(sp.HO, 0.002);
@@ -163,6 +175,8 @@ export function SpringCategoryBar<T extends string>({
         sp.AL.v = 0;
         sp.AR.x = sp.AR.t;
         sp.AR.v = 0;
+        sp.AS.x = sp.AS.t;
+        sp.AS.v = 0;
         sp.HL.x = sp.HL.t;
         sp.HL.v = 0;
         sp.HR.x = sp.HR.t;
@@ -201,17 +215,24 @@ export function SpringCategoryBar<T extends string>({
         sp.AR.x = sp.AR.t = right;
         sp.AL.v = 0;
         sp.AR.v = 0;
+        sp.AS.x = sp.AS.t = 1;
+        sp.AS.v = 0;
         renderFrame();
         return;
       }
 
       if (directional) {
         const rightMove = left >= sp.AL.t;
-        tuneSpring(rightMove ? sp.AR : sp.AL, 620, 36, reduceMotion);
-        tuneSpring(rightMove ? sp.AL : sp.AR, 200, 20, reduceMotion);
+        tuneSpring(rightMove ? sp.AR : sp.AL, 620, 32, reduceMotion);
+        tuneSpring(rightMove ? sp.AL : sp.AR, 200, 19, reduceMotion);
+        if (!reduceMotion) {
+          sp.AS.x = 0.94;
+          sp.AS.v = 2.2;
+          sp.AS.t = 1;
+        }
       } else {
-        tuneSpring(sp.AL, 620, 36, reduceMotion);
-        tuneSpring(sp.AR, 620, 36, reduceMotion);
+        tuneSpring(sp.AL, 620, 34, reduceMotion);
+        tuneSpring(sp.AR, 620, 34, reduceMotion);
       }
 
       sp.AL.t = left;
@@ -237,8 +258,8 @@ export function SpringCategoryBar<T extends string>({
         sp.HR.v = 0;
       } else {
         const rightMove = idx > hovIdxRef.current;
-        tuneSpring(rightMove ? sp.HR : sp.HL, 620, 36, reduceMotion);
-        tuneSpring(rightMove ? sp.HL : sp.HR, 200, 20, reduceMotion);
+        tuneSpring(rightMove ? sp.HR : sp.HL, 620, 34, reduceMotion);
+        tuneSpring(rightMove ? sp.HL : sp.HR, 200, 19, reduceMotion);
         sp.HL.t = left;
         sp.HR.t = right;
       }
@@ -257,6 +278,16 @@ export function SpringCategoryBar<T extends string>({
     sp.HO.t = 0;
     wake();
   }, [wake]);
+
+  const pulsePress = useCallback(
+    (down: boolean) => {
+      const sp = springsRef.current;
+      if (!sp || reduceMotion) return;
+      sp.AS.t = down ? 0.95 : 1;
+      wake();
+    },
+    [reduceMotion, wake],
+  );
 
   useLayoutEffect(() => {
     const changedTab = prevIdxRef.current !== activeIdx;
@@ -314,13 +345,21 @@ export function SpringCategoryBar<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       onPointerLeave={clearHover}
-      className="relative flex items-center gap-1 p-1 bg-[#f1ede6] rounded-xl overflow-x-auto no-scrollbar max-w-full w-full md:w-auto select-none"
+      className={`relative flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full w-fit select-none ${
+        isMood
+          ? 'p-1.5 bg-[#f4efe9] border border-[#e7e1d8] rounded-full'
+          : 'p-1 bg-[#f1ede6] rounded-xl'
+      } ${className}`}
     >
       {/* Directional stretchy hover pill */}
       <span
         ref={hoverPillRef}
         aria-hidden="true"
-        className="absolute left-0 top-1 bottom-1 rounded-lg bg-white/55 pointer-events-none"
+        className={`absolute left-0 pointer-events-none ${
+          isMood
+            ? 'top-1.5 bottom-1.5 rounded-full bg-white/80'
+            : 'top-1 bottom-1 rounded-lg bg-white/55'
+        }`}
         style={{opacity: 0, willChange: 'transform, width, opacity'}}
       />
 
@@ -328,7 +367,11 @@ export function SpringCategoryBar<T extends string>({
       <span
         ref={activePillRef}
         aria-hidden="true"
-        className="absolute left-0 top-1 bottom-1 rounded-lg bg-white shadow-[0_1px_3px_rgba(36,33,31,0.08)] pointer-events-none"
+        className={`absolute left-0 pointer-events-none ${
+          isMood
+            ? 'top-1.5 bottom-1.5 rounded-full bg-[#b54949] shadow-[0_2px_8px_rgba(181,73,73,0.22)]'
+            : 'top-1 bottom-1 rounded-lg bg-white shadow-[0_1px_3px_rgba(36,33,31,0.08)]'
+        }`}
         style={{willChange: 'transform, width'}}
       />
 
@@ -343,8 +386,17 @@ export function SpringCategoryBar<T extends string>({
             type="button"
             role="tab"
             aria-selected={isActive}
-            onPointerEnter={() => hoverTab(idx)}
-            onPointerMove={() => hoverTab(idx)}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') hoverTab(idx);
+            }}
+            onPointerMove={(e) => {
+              if (e.pointerType !== 'touch') hoverTab(idx);
+            }}
+            onPointerDown={() => {
+              if (isActive) pulsePress(true);
+            }}
+            onPointerUp={() => pulsePress(false)}
+            onPointerCancel={() => pulsePress(false)}
             onClick={() => {
               onChange(tab.id);
               btnRefs.current[idx]?.scrollIntoView({
@@ -354,10 +406,18 @@ export function SpringCategoryBar<T extends string>({
               });
             }}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`relative z-10 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
-              isActive
-                ? 'text-[#24211f] font-semibold'
-                : 'text-[#5c5651] hover:text-[#24211f]'
+            className={`relative z-10 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
+              isMood
+                ? `px-4 py-2 min-h-[38px] rounded-full text-sm font-medium ${
+                    isActive
+                      ? 'text-white font-semibold'
+                      : 'text-[#3d3834] hover:text-[#24211f]'
+                  }`
+                : `px-3.5 py-1.5 rounded-lg text-xs font-medium ${
+                    isActive
+                      ? 'text-[#24211f] font-semibold'
+                      : 'text-[#5c5651] hover:text-[#24211f]'
+                  }`
             }`}
           >
             {tab.label}

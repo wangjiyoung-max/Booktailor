@@ -1,14 +1,15 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {
   Bookmark,
-  Check,
   Minus,
+  Pencil,
   Plus,
   ShoppingBag,
   Star,
   Trash2,
   X,
 } from 'lucide-react';
+import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {
   formatKRW,
   type Book,
@@ -28,7 +29,16 @@ import {
   ReadingStatusDropdown,
   type ModalReadingStatusValue,
 } from './ReadingStatusDropdown';
+import {SpringCategoryBar} from './SpringCategoryBar';
 import {formatLocalDateKey, parseFinishedDateKey} from '../lib/date';
+
+type PreviewTabId = 'synopsis' | 'excerpt' | 'toc';
+
+const PREVIEW_TAB_ITEMS: readonly {id: PreviewTabId; label: string}[] = [
+  {id: 'synopsis', label: '책 소개'},
+  {id: 'excerpt', label: '본문 한 문장'},
+  {id: 'toc', label: '목차 미리보기'},
+];
 
 interface BookDetailModalProps {
   book: Book | null;
@@ -44,8 +54,9 @@ interface BookDetailModalProps {
   userProfile: UserProfile | null;
   onRequestAuth: () => void;
   reviews: BookReview[];
-  onSubmitReview: (bookId: string, rating: number, comment: string) => Promise<void>;
-  onDeleteReview: (bookId: string) => Promise<void>;
+  onCreateReview: (bookId: string, rating: number, comment: string) => Promise<void>;
+  onUpdateReview: (reviewId: string, rating: number, comment: string) => Promise<void>;
+  onDeleteReview: (reviewId: string) => Promise<void>;
   isLiked: boolean;
   likeCount: number;
   onToggleLike: (bookId: string) => void;
@@ -61,49 +72,67 @@ export function BookDetailModal({
   userProfile,
   onRequestAuth,
   reviews,
-  onSubmitReview,
+  onCreateReview,
+  onUpdateReview,
   onDeleteReview,
   isLiked,
   likeCount,
   onToggleLike,
 }: BookDetailModalProps) {
   const [quantity, setQuantity] = useState(1);
-  const [activePreviewTab, setActivePreviewTab] = useState<
-    'synopsis' | 'excerpt' | 'toc'
-  >('synopsis');
+  const [activePreviewTab, setActivePreviewTab] =
+    useState<PreviewTabId>('synopsis');
+  const [tabDirection, setTabDirection] = useState<1 | -1>(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
-  // Review composer state
-  const existingUserReview = useMemo(() => {
-    if (!userProfile || !book) return null;
-    return reviews.find((r) => r.uid === userProfile.uid) ?? null;
-  }, [reviews, userProfile, book]);
-
+  // New review composer state (always ready for registering a new review)
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
   const [comment, setComment] = useState('');
   const [reviewError, setReviewError] = useState<string | null>(null);
+
+  // Per-review inline edit & delete state
+  const [editingReviewId, setEditingReviewId] = useState<string | null>(null);
+  const [inlineRating, setInlineRating] = useState(5);
+  const [inlineHoverRating, setInlineHoverRating] = useState(0);
+  const [inlineComment, setInlineComment] = useState('');
+  const [inlineError, setInlineError] = useState<string | null>(null);
+  const [isSavingInline, setIsSavingInline] = useState(false);
+  const [deletingReviewId, setDeletingReviewId] = useState<string | null>(null);
+
   const [guestStatusResetTick, setGuestStatusResetTick] = useState(0);
+  const addedTimerRef = useRef<number | null>(null);
+  const reduceMotion = useReducedMotion();
   const reviewMotion = useLoadingSuccess();
   const resetReviewMotion = reviewMotion.reset;
 
   useEffect(() => {
     setQuantity(1);
     setActivePreviewTab('synopsis');
+    setTabDirection(1);
     setAddedFeedback(false);
+    setRating(5);
+    setHoverRating(0);
+    setComment('');
     setReviewError(null);
+    setEditingReviewId(null);
+    setInlineError(null);
+    setIsSavingInline(false);
+    setDeletingReviewId(null);
     resetReviewMotion();
+    if (addedTimerRef.current !== null) {
+      window.clearTimeout(addedTimerRef.current);
+      addedTimerRef.current = null;
+    }
   }, [book?.id, resetReviewMotion]);
 
   useEffect(() => {
-    if (existingUserReview) {
-      setRating(existingUserReview.rating);
-      setComment(existingUserReview.comment);
-    } else {
-      setRating(5);
-      setComment('');
-    }
-  }, [existingUserReview, book?.id]);
+    return () => {
+      if (addedTimerRef.current !== null) {
+        window.clearTimeout(addedTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!book) return;
@@ -124,7 +153,13 @@ export function BookDetailModal({
   const handleAdd = () => {
     onAddToCart(book.id, quantity);
     setAddedFeedback(true);
-    setTimeout(() => setAddedFeedback(false), 1600);
+    if (addedTimerRef.current !== null) {
+      window.clearTimeout(addedTimerRef.current);
+    }
+    addedTimerRef.current = window.setTimeout(() => {
+      setAddedFeedback(false);
+      addedTimerRef.current = null;
+    }, 1600);
   };
 
   const handleShelfAction = async (status: ModalReadingStatusValue) => {
@@ -146,6 +181,16 @@ export function BookDetailModal({
     );
   };
 
+  const handlePreviewTabChange = (nextTab: PreviewTabId) => {
+    if (nextTab === activePreviewTab) return;
+    const currentIdx = PREVIEW_TAB_ITEMS.findIndex(
+      (item) => item.id === activePreviewTab,
+    );
+    const nextIdx = PREVIEW_TAB_ITEMS.findIndex((item) => item.id === nextTab);
+    setTabDirection(nextIdx >= currentIdx ? 1 : -1);
+    setActivePreviewTab(nextTab);
+  };
+
   const handleReviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userProfile) {
@@ -161,14 +206,62 @@ export function BookDetailModal({
     try {
       await reviewMotion.run(
         async () => {
-          await onSubmitReview(book.id, rating, comment.trim());
+          await onCreateReview(book.id, rating, comment.trim());
         },
         {minLoadMs: 650, doneHoldMs: 1550},
       );
+      setComment('');
+      setRating(5);
+      setHoverRating(0);
     } catch (err) {
       setReviewError(
         err instanceof Error ? err.message : '리뷰 저장 중 오류가 발생했습니다.',
       );
+    }
+  };
+
+  const startInlineEdit = (rev: BookReview) => {
+    setInlineRating(rev.rating);
+    setInlineHoverRating(0);
+    setInlineComment(rev.comment);
+    setInlineError(null);
+    setEditingReviewId(rev.id);
+  };
+
+  const handleInlineSave = async (e: React.FormEvent, reviewId: string) => {
+    e.preventDefault();
+    if (!userProfile) {
+      onRequestAuth();
+      return;
+    }
+    if (inlineComment.trim().length < 2) {
+      setInlineError('리뷰 내용을 2자 이상 작성해 주세요.');
+      return;
+    }
+    setInlineError(null);
+    setIsSavingInline(true);
+    try {
+      await onUpdateReview(reviewId, inlineRating, inlineComment.trim());
+      setEditingReviewId(null);
+    } catch (err) {
+      setInlineError(
+        err instanceof Error ? err.message : '리뷰 수정 중 오류가 발생했습니다.',
+      );
+    } finally {
+      setIsSavingInline(false);
+    }
+  };
+
+  const handleDeleteReviewById = async (reviewId: string) => {
+    if (deletingReviewId) return;
+    setDeletingReviewId(reviewId);
+    try {
+      await onDeleteReview(reviewId);
+      if (editingReviewId === reviewId) {
+        setEditingReviewId(null);
+      }
+    } finally {
+      setDeletingReviewId(null);
     }
   };
 
@@ -290,66 +383,116 @@ export function BookDetailModal({
                 </p>
               </div>
 
-              {/* Editorial Reading Tabs */}
+              {/* Editorial Reading Tabs with Spring Motion */}
               <div className="mt-6">
-                <div className="flex items-center gap-1 p-1 bg-[#f1ede6] rounded-lg w-full sm:w-fit max-w-full overflow-x-auto no-scrollbar">
-                  <button
-                    type="button"
-                    onClick={() => setActivePreviewTab('synopsis')}
-                    className={`px-3.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      activePreviewTab === 'synopsis'
-                        ? 'bg-white text-[#24211f] shadow-xs'
-                        : 'text-[#5c5651] hover:text-[#24211f]'
-                    }`}
-                  >
-                    책 소개
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActivePreviewTab('excerpt')}
-                    className={`px-3.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      activePreviewTab === 'excerpt'
-                        ? 'bg-white text-[#24211f] shadow-xs'
-                        : 'text-[#5c5651] hover:text-[#24211f]'
-                    }`}
-                  >
-                    본문 한 문장
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActivePreviewTab('toc')}
-                    className={`px-3.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      activePreviewTab === 'toc'
-                        ? 'bg-white text-[#24211f] shadow-xs'
-                        : 'text-[#5c5651] hover:text-[#24211f]'
-                    }`}
-                  >
-                    목차 미리보기
-                  </button>
-                </div>
+                <SpringCategoryBar
+                  ariaLabel="도서 미리보기 탭"
+                  items={PREVIEW_TAB_ITEMS}
+                  value={activePreviewTab}
+                  onChange={handlePreviewTabChange}
+                />
 
-                <div className="mt-4 min-h-[96px] text-sm text-[#433d38] leading-relaxed">
-                  {activePreviewTab === 'synopsis' && <p>{book.synopsis}</p>}
-                  {activePreviewTab === 'excerpt' && (
-                    <blockquote className="font-serif-kr italic text-[15px] text-[#24211f] p-4 rounded-xl bg-white border border-[#e7e1d8] leading-relaxed">
-                      “{book.excerpt}”
-                    </blockquote>
-                  )}
-                  {activePreviewTab === 'toc' && (
-                    <ul className="space-y-1.5 text-sm text-[#433d38]">
-                      {book.toc.map((chapter, idx) => (
-                        <li
-                          key={chapter}
-                          className="flex items-center gap-2.5 py-1 border-b border-[#f0ebe3] last:border-none"
-                        >
-                          <span className="tabular-nums text-xs text-[#8a8279] w-5">
-                            0{idx + 1}
-                          </span>
-                          <span>{chapter}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                <div className="mt-4 min-h-[104px] text-sm text-[#433d38] leading-relaxed overflow-hidden">
+                  <AnimatePresence mode="wait" initial={false}>
+                    {activePreviewTab === 'synopsis' && (
+                      <motion.div
+                        key={`synopsis-${book.id}`}
+                        initial={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, x: tabDirection * 18}
+                        }
+                        animate={{opacity: 1, x: 0}}
+                        exit={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, x: -tabDirection * 14}
+                        }
+                        transition={{
+                          type: 'spring',
+                          stiffness: 440,
+                          damping: 30,
+                          mass: 0.7,
+                        }}
+                      >
+                        <p>{book.synopsis}</p>
+                      </motion.div>
+                    )}
+
+                    {activePreviewTab === 'excerpt' && (
+                      <motion.div
+                        key={`excerpt-${book.id}`}
+                        initial={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, x: tabDirection * 18, scale: 0.98}
+                        }
+                        animate={{opacity: 1, x: 0, scale: 1}}
+                        exit={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, x: -tabDirection * 14, scale: 0.98}
+                        }
+                        transition={{
+                          type: 'spring',
+                          stiffness: 440,
+                          damping: 30,
+                          mass: 0.7,
+                        }}
+                      >
+                        <blockquote className="font-serif-kr italic text-[15px] text-[#24211f] p-4 rounded-xl bg-white border border-[#e7e1d8] leading-relaxed">
+                          “{book.excerpt}”
+                        </blockquote>
+                      </motion.div>
+                    )}
+
+                    {activePreviewTab === 'toc' && (
+                      <motion.div
+                        key={`toc-${book.id}`}
+                        initial={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, x: tabDirection * 18}
+                        }
+                        animate={{opacity: 1, x: 0}}
+                        exit={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, x: -tabDirection * 14}
+                        }
+                        transition={{
+                          type: 'spring',
+                          stiffness: 440,
+                          damping: 30,
+                          mass: 0.7,
+                        }}
+                      >
+                        <ul className="space-y-1.5 text-sm text-[#433d38]">
+                          {book.toc.map((chapter, idx) => (
+                            <motion.li
+                              key={chapter}
+                              initial={
+                                reduceMotion ? false : {opacity: 0, y: 6}
+                              }
+                              animate={{opacity: 1, y: 0}}
+                              transition={{
+                                type: 'spring',
+                                stiffness: 460,
+                                damping: 28,
+                                delay: reduceMotion ? 0 : idx * 0.03,
+                              }}
+                              className="flex items-center gap-2.5 py-1 border-b border-[#f0ebe3] last:border-none"
+                            >
+                              <span className="tabular-nums text-xs text-[#8a8279] w-5">
+                                0{idx + 1}
+                              </span>
+                              <span>{chapter}</span>
+                            </motion.li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
 
@@ -377,29 +520,95 @@ export function BookDetailModal({
                   </button>
                 </div>
 
-                <button
+                <motion.button
                   type="button"
                   onClick={handleAdd}
-                  className={`flex-1 min-w-[160px] h-11 px-5 rounded-lg inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] focus-visible:ring-offset-2 ${
+                  whileTap={reduceMotion ? undefined : {scale: 0.96}}
+                  animate={
+                    reduceMotion
+                      ? undefined
+                      : addedFeedback
+                        ? {scale: [0.94, 1]}
+                        : {scale: 1}
+                  }
+                  transition={{
+                    scale: {type: 'spring', stiffness: 500, damping: 14, mass: 0.65},
+                  }}
+                  className={`flex-1 min-w-[160px] h-11 px-5 rounded-lg inline-flex items-center justify-center overflow-hidden text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] focus-visible:ring-offset-2 ${
                     addedFeedback
-                      ? 'bg-[#2c5e43] text-white'
+                      ? 'bg-[#2c5e43] text-white shadow-[0_4px_12px_rgba(44,94,67,0.22)]'
                       : 'bg-[#b54949] hover:bg-[#993939] text-white'
                   }`}
                 >
-                  {addedFeedback ? (
-                    <>
-                      <Check className="w-4 h-4" />
-                      <span>장바구니에 담겼습니다</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingBag className="w-4 h-4" />
-                      <span>
-                        장바구니 담기 · {formatKRW(book.price * quantity)}
-                      </span>
-                    </>
-                  )}
-                </button>
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    {addedFeedback ? (
+                      <motion.span
+                        key="modal-added"
+                        initial={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, y: 12, scale: 0.88}
+                        }
+                        animate={{opacity: 1, y: 0, scale: 1}}
+                        exit={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, y: -12, scale: 0.88}
+                        }
+                        transition={{type: 'spring', stiffness: 520, damping: 24}}
+                        className="inline-flex items-center gap-2"
+                      >
+                        <motion.svg
+                          viewBox="0 0 16 16"
+                          className="w-4 h-4 shrink-0"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={2.2}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <motion.path
+                            d="M3.2 8.5 6.4 11.6 12.8 4.8"
+                            initial={
+                              reduceMotion ? {pathLength: 1} : {pathLength: 0}
+                            }
+                            animate={{pathLength: 1}}
+                            transition={{
+                              type: 'spring',
+                              stiffness: 420,
+                              damping: 26,
+                              delay: 0.04,
+                            }}
+                          />
+                        </motion.svg>
+                        <span>장바구니에 담겼습니다</span>
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="modal-idle"
+                        initial={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, y: 12, scale: 0.92}
+                        }
+                        animate={{opacity: 1, y: 0, scale: 1}}
+                        exit={
+                          reduceMotion
+                            ? {opacity: 0}
+                            : {opacity: 0, y: -12, scale: 0.92}
+                        }
+                        transition={{type: 'spring', stiffness: 460, damping: 26}}
+                        className="inline-flex items-center gap-2"
+                      >
+                        <ShoppingBag className="w-4 h-4" />
+                        <span>
+                          장바구니 담기 · {formatKRW(book.price * quantity)}
+                        </span>
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
               </div>
 
               {/* My Bookshelf & Reading Status Controls */}
@@ -487,7 +696,7 @@ export function BookDetailModal({
                   <form onSubmit={handleReviewSubmit} className="space-y-4">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-[#24211f]">
-                        {existingUserReview ? '내 리뷰 수정하기' : '별점 남기기'}
+                        새 리뷰 작성하기
                       </span>
                       <span className="text-xs text-[#6f6861]">
                         {userProfile.displayName}
@@ -548,29 +757,15 @@ export function BookDetailModal({
                       <p className="text-xs text-[#9b2c2c]">{reviewError}</p>
                     )}
 
-                    <div className="flex items-center gap-2">
-                      <LoadingSuccessButton
-                        phase={reviewMotion.phase}
-                        idleLabel={existingUserReview ? '리뷰 수정' : '리뷰 등록'}
-                        doneLabel={existingUserReview ? '수정 완료' : '등록 완료'}
-                        loadingAriaLabel="리뷰 저장 중"
-                        variant="dark"
-                        height={40}
-                        fullWidth
-                        className="flex-1"
-                      />
-                      {existingUserReview && (
-                        <button
-                          type="button"
-                          disabled={reviewMotion.phase !== 'idle'}
-                          onClick={() => void onDeleteReview(book.id)}
-                          aria-label="내 리뷰 삭제"
-                          className="w-10 h-10 flex items-center justify-center rounded-full border border-[#d8d0c5] text-[#6f6861] hover:text-[#b54949] hover:border-[#b54949] cursor-pointer disabled:opacity-40"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      )}
-                    </div>
+                    <LoadingSuccessButton
+                      phase={reviewMotion.phase}
+                      idleLabel="리뷰 등록"
+                      doneLabel="등록 완료"
+                      loadingAriaLabel="리뷰 저장 중"
+                      variant="dark"
+                      height={40}
+                      fullWidth
+                    />
                   </form>
                 ) : (
                   <div className="py-4 text-center space-y-3">
@@ -598,44 +793,208 @@ export function BookDetailModal({
                     아직 등록된 독자 리뷰가 없습니다. 첫 번째 문장을 남겨주세요.
                   </div>
                 ) : (
-                  reviews.map((rev) => (
-                    <article
-                      key={rev.id}
-                      className="bg-white border border-[#e7e1d8] rounded-xl p-4"
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold text-[#24211f]">
-                            {rev.authorName}
-                          </span>
-                          <span aria-hidden="true" className="text-[#c5bdb3]">
-                            ·
-                          </span>
-                          <span className="tabular-nums text-xs text-[#6f6861]">
-                            {rev.updatedAtLabel}
-                          </span>
-                        </div>
-                        <div
-                          className="flex items-center gap-0.5"
-                          aria-label={`평점 ${rev.rating}점`}
+                  <AnimatePresence initial={false}>
+                    {reviews.map((rev) => {
+                      const isMine = Boolean(
+                        userProfile && rev.uid === userProfile.uid,
+                      );
+                      const isEditingThis = isMine && editingReviewId === rev.id;
+                      const isDeletingThis = deletingReviewId === rev.id;
+
+                      return (
+                        <motion.article
+                          key={rev.id}
+                          layout
+                          initial={
+                            reduceMotion
+                              ? {opacity: 0}
+                              : {opacity: 0, y: 10, scale: 0.98}
+                          }
+                          animate={{opacity: 1, y: 0, scale: 1}}
+                          exit={
+                            reduceMotion
+                              ? {opacity: 0}
+                              : {opacity: 0, y: -8, scale: 0.96}
+                          }
+                          transition={{
+                            type: 'spring',
+                            stiffness: 420,
+                            damping: 30,
+                          }}
+                          className={`bg-white border rounded-xl p-4 transition-colors ${
+                            isEditingThis
+                              ? 'border-[#b54949] shadow-[0_4px_14px_rgba(181,73,73,0.08)]'
+                              : isMine
+                                ? 'border-[#dfd5c8]'
+                                : 'border-[#e7e1d8]'
+                          }`}
                         >
-                          {[1, 2, 3, 4, 5].map((n) => (
-                            <Star
-                              key={n}
-                              className={`w-3.5 h-3.5 ${
-                                n <= rev.rating
-                                  ? 'text-[#c88a2b] fill-[#c88a2b]'
-                                  : 'text-[#e2dbd0]'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                      <p className="text-sm text-[#3d3834] leading-relaxed">
-                        {rev.comment}
-                      </p>
-                    </article>
-                  ))
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="text-xs font-semibold text-[#24211f] truncate">
+                                {rev.authorName}
+                              </span>
+                              {isMine && (
+                                <span className="px-1.5 py-0.5 rounded bg-[#f4efe9] text-[10px] font-semibold text-[#7c3535] shrink-0">
+                                  내 리뷰
+                                </span>
+                              )}
+                              <span aria-hidden="true" className="text-[#c5bdb3]">
+                                ·
+                              </span>
+                              <span className="tabular-nums text-xs text-[#6f6861] shrink-0">
+                                {rev.updatedAtLabel}
+                              </span>
+                            </div>
+
+                            <div className="flex items-center gap-2.5">
+                              {!isEditingThis && (
+                                <div
+                                  className="flex items-center gap-0.5"
+                                  aria-label={`평점 ${rev.rating}점`}
+                                >
+                                  {[1, 2, 3, 4, 5].map((n) => (
+                                    <Star
+                                      key={n}
+                                      className={`w-3.5 h-3.5 ${
+                                        n <= rev.rating
+                                          ? 'text-[#c88a2b] fill-[#c88a2b]'
+                                          : 'text-[#e2dbd0]'
+                                      }`}
+                                    />
+                                  ))}
+                                </div>
+                              )}
+
+                              {isMine && (
+                                <div className="flex items-center gap-1">
+                                  <button
+                                    type="button"
+                                    disabled={isDeletingThis || isSavingInline}
+                                    onClick={() =>
+                                      isEditingThis
+                                        ? setEditingReviewId(null)
+                                        : startInlineEdit(rev)
+                                    }
+                                    aria-label={
+                                      isEditingThis
+                                        ? '리뷰 수정 취소'
+                                        : '내 리뷰 수정'
+                                    }
+                                    title={isEditingThis ? '수정 취소' : '수정'}
+                                    className={`w-7 h-7 inline-flex items-center justify-center rounded-md border transition-colors cursor-pointer disabled:opacity-40 ${
+                                      isEditingThis
+                                        ? 'border-[#b54949] bg-[#b54949]/10 text-[#b54949]'
+                                        : 'border-[#e7e1d8] text-[#6f6861] hover:text-[#24211f] hover:border-[#c8bfb3] hover:bg-[#f4efe9]/70'
+                                    }`}
+                                  >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={isDeletingThis || isSavingInline}
+                                    onClick={() =>
+                                      void handleDeleteReviewById(rev.id)
+                                    }
+                                    aria-label="내 리뷰 삭제"
+                                    title="삭제"
+                                    className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-[#e7e1d8] text-[#6f6861] hover:text-[#b54949] hover:border-[#b54949]/60 hover:bg-[#fdf4f4] transition-colors cursor-pointer disabled:opacity-40"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {isEditingThis ? (
+                            <form
+                              onSubmit={(e) => void handleInlineSave(e, rev.id)}
+                              className="mt-2 space-y-3"
+                            >
+                              <div
+                                className="flex items-center gap-1"
+                                role="radiogroup"
+                                aria-label="수정할 별점 선택"
+                              >
+                                {[1, 2, 3, 4, 5].map((starValue) => {
+                                  const active =
+                                    (inlineHoverRating || inlineRating) >=
+                                    starValue;
+                                  return (
+                                    <button
+                                      key={starValue}
+                                      type="button"
+                                      role="radio"
+                                      aria-checked={inlineRating === starValue}
+                                      aria-label={`${starValue}점`}
+                                      onMouseEnter={() =>
+                                        setInlineHoverRating(starValue)
+                                      }
+                                      onMouseLeave={() => setInlineHoverRating(0)}
+                                      onClick={() => setInlineRating(starValue)}
+                                      className="p-0.5 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949]"
+                                    >
+                                      <Star
+                                        className={`w-5 h-5 transition-colors ${
+                                          active
+                                            ? 'text-[#c88a2b] fill-[#c88a2b]'
+                                            : 'text-[#d8d0c5]'
+                                        }`}
+                                      />
+                                    </button>
+                                  );
+                                })}
+                                <span className="ml-1.5 tabular-nums text-xs font-semibold text-[#24211f]">
+                                  {inlineRating}.0
+                                </span>
+                              </div>
+
+                              <textarea
+                                rows={3}
+                                maxLength={400}
+                                value={inlineComment}
+                                onChange={(e) => setInlineComment(e.target.value)}
+                                placeholder="리뷰 내용을 수정해 주세요. (2~400자)"
+                                className="w-full p-2.5 rounded-lg bg-[#fcfbfa] border border-[#e0d9ce] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+                              />
+
+                              {inlineError && (
+                                <p className="text-xs text-[#9b2c2c]">
+                                  {inlineError}
+                                </p>
+                              )}
+
+                              <div className="flex items-center justify-end gap-2">
+                                <button
+                                  type="button"
+                                  disabled={isSavingInline}
+                                  onClick={() => {
+                                    setEditingReviewId(null);
+                                    setInlineError(null);
+                                  }}
+                                  className="px-3 py-1.5 rounded-lg border border-[#d8d0c5] text-xs font-medium text-[#5c5651] hover:text-[#24211f] cursor-pointer disabled:opacity-40"
+                                >
+                                  취소
+                                </button>
+                                <button
+                                  type="submit"
+                                  disabled={isSavingInline}
+                                  className="px-3.5 py-1.5 rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                                >
+                                  {isSavingInline ? '저장 중...' : '수정 저장'}
+                                </button>
+                              </div>
+                            </form>
+                          ) : (
+                            <p className="text-sm text-[#3d3834] leading-relaxed">
+                              {rev.comment}
+                            </p>
+                          )}
+                        </motion.article>
+                      );
+                    })}
+                  </AnimatePresence>
                 )}
               </div>
             </div>
