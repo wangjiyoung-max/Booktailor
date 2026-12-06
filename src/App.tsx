@@ -36,11 +36,13 @@ import {
   deleteBookReview,
   deleteReadingNoteDoc,
   ensureUserProfileDocument,
+  formatGoogleAuthError,
   formatTimestampLabel,
   handleFirestoreError,
   OperationType,
   removeBookshelfItem,
   removeBookLike,
+  resolveGoogleRedirectResult,
   sanitizeMonthlyGoal,
   sanitizeMood,
   sanitizeReadingPace,
@@ -225,8 +227,19 @@ export default function App() {
     return () => unsubscribe();
   }, []);
 
-  // 2. Firebase Authentication State Listener
+  // 2. Firebase Authentication State Listener & Redirect Result Handler
   useEffect(() => {
+    void resolveGoogleRedirectResult()
+      .then((result) => {
+        if (result?.user) {
+          setToastMessage('Google 계정으로 로그인되었습니다.');
+        }
+      })
+      .catch((error) => {
+        console.error('Google redirect result error:', error);
+        setToastMessage(formatGoogleAuthError(error));
+      });
+
     let unsubProfile: (() => void) | null = null;
     let unsubShelf: (() => void) | null = null;
     let unsubNotes: (() => void) | null = null;

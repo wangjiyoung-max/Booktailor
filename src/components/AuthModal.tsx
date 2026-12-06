@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {Check, LogIn, X} from 'lucide-react';
+import {Check, Copy, LogIn, X} from 'lucide-react';
 import {
   MOOD_OPTIONS,
   PREFERRED_GENRE_OPTIONS,
@@ -10,6 +10,8 @@ import {
   type UserProfile,
 } from '../data/books';
 import {
+  formatGoogleAuthError,
+  getAuthErrorCode,
   signInWithGooglePopup,
   updateUserProfileDocument,
 } from '../lib/firebase';
@@ -37,6 +39,8 @@ export function AuthModal({
   const [isLoading, setIsLoading] = useState(false);
   const [pendingLoginClose, setPendingLoginClose] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [unauthorizedHost, setUnauthorizedHost] = useState<string | null>(null);
+  const [copiedHost, setCopiedHost] = useState(false);
 
   // Onboarding / Profile setup state once signed in
   const [displayName, setDisplayName] = useState('');
@@ -50,6 +54,8 @@ export function AuthModal({
   useEffect(() => {
     setMode(initialMode);
     setErrorMsg(null);
+    setUnauthorizedHost(null);
+    setCopiedHost(false);
     setPendingLoginClose(false);
     resetProfileMotion();
   }, [initialMode, isOpen, resetProfileMotion]);
@@ -87,15 +93,38 @@ export function AuthModal({
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
     setErrorMsg(null);
+    setUnauthorizedHost(null);
+    setCopiedHost(false);
     setPendingLoginClose(mode === 'login');
     try {
-      await signInWithGooglePopup();
+      const result = await signInWithGooglePopup();
+      if (result === null) {
+        // Redirect fallback initiated on standalone window
+        return;
+      }
     } catch (err) {
       console.error('Google sign-in error:', err);
       setPendingLoginClose(false);
-      setErrorMsg('로그인 창이 닫혔거나 인증에 실패했습니다. 다시 시도해 주세요.');
+      if (
+        getAuthErrorCode(err) === 'auth/unauthorized-domain' &&
+        typeof window !== 'undefined'
+      ) {
+        setUnauthorizedHost(window.location.hostname);
+      }
+      setErrorMsg(formatGoogleAuthError(err));
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleCopyHost = async () => {
+    if (!unauthorizedHost || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(unauthorizedHost);
+      setCopiedHost(true);
+      window.setTimeout(() => setCopiedHost(false), 1800);
+    } catch {
+      // Ignore clipboard write errors
     }
   };
 
@@ -217,9 +246,24 @@ export function AuthModal({
               </p>
 
               {errorMsg && (
-                <p className="mb-4 p-3 rounded-lg bg-[#fdf2f2] border border-[#f3c6c6] text-xs text-[#9b2c2c]">
-                  {errorMsg}
-                </p>
+                <div className="mb-4 p-3 rounded-lg bg-[#fdf2f2] border border-[#f3c6c6] text-xs text-[#9b2c2c] space-y-2">
+                  <p className="leading-relaxed">{errorMsg}</p>
+                  {unauthorizedHost && (
+                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#f3c6c6]/70">
+                      <code className="px-2 py-1 rounded bg-white border border-[#f0d0d0] text-[11px] font-mono text-[#7c2323] truncate">
+                        {unauthorizedHost}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => void handleCopyHost()}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-[#e6baba] text-[11px] font-semibold text-[#9b2c2c] hover:bg-[#fff7f7] shrink-0 cursor-pointer"
+                      >
+                        <Copy className="w-3 h-3" />
+                        <span>{copiedHost ? '복사됨' : '도메인 복사'}</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
               )}
 
               <button

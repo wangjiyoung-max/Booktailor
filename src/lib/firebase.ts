@@ -1,8 +1,10 @@
 import {initializeApp} from 'firebase/app';
 import {
   getAuth,
+  getRedirectResult,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
 } from 'firebase/auth';
 import {
@@ -178,8 +180,69 @@ export function sanitizeMonthlyGoal(raw: unknown): number {
   );
 }
 
+const REDIRECT_FALLBACK_AUTH_CODES = new Set([
+  'auth/popup-blocked',
+  'auth/operation-not-supported-in-this-environment',
+]);
+
+export function getAuthErrorCode(error: unknown): string {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    return String((error as {code?: unknown}).code ?? '');
+  }
+  return '';
+}
+
+export function isStandaloneWindow(): boolean {
+  try {
+    return window.self === window.top;
+  } catch {
+    return false;
+  }
+}
+
+export function formatGoogleAuthError(error: unknown): string {
+  const code = getAuthErrorCode(error);
+  const currentHost =
+    typeof window !== 'undefined' ? window.location.hostname : '';
+
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return currentHost
+        ? `현재 배포 도메인(${currentHost})이 Firebase 승인된 도메인에 등록되지 않았습니다. Firebase Console → Authentication → Settings → 승인된 도메인에 '${currentHost}'을(를) 추가해 주세요.`
+        : '현재 도메인이 Firebase 승인된 도메인에 등록되지 않았습니다. Firebase Console에서 승인된 도메인을 추가해 주세요.';
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+      return 'Google 로그인 창이 닫혔습니다. 다시 시도해 주세요.';
+    case 'auth/popup-blocked':
+      return '브라우저에서 로그인 팝업이 차단되었습니다. 팝업 차단을 허용한 뒤 다시 시도해 주세요.';
+    case 'auth/operation-not-allowed':
+      return 'Firebase Authentication에서 Google 로그인 제공업체가 활성화되어 있지 않습니다.';
+    case 'auth/network-request-failed':
+      return '네트워크 연결이 불안정합니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+    case 'auth/too-many-requests':
+      return '로그인 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+    default:
+      return code
+        ? `Google 로그인에 실패했습니다. (${code})`
+        : '로그인 창이 닫혔거나 인증에 실패했습니다. 다시 시도해 주세요.';
+  }
+}
+
 export async function signInWithGooglePopup() {
-  return signInWithPopup(auth, googleProvider);
+  try {
+    return await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    const code = getAuthErrorCode(error);
+    if (REDIRECT_FALLBACK_AUTH_CODES.has(code) && isStandaloneWindow()) {
+      await signInWithRedirect(auth, googleProvider);
+      return null;
+    }
+    throw error;
+  }
+}
+
+export async function resolveGoogleRedirectResult() {
+  return getRedirectResult(auth);
 }
 
 export async function signOutUser() {
