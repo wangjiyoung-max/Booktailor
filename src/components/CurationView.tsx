@@ -9,6 +9,10 @@ import {
   type MoodId,
 } from '../data/books';
 import {BookCard} from './BookCard';
+import {
+  SpringCategoryBar,
+  type SpringCategoryItem,
+} from './SpringCategoryBar';
 
 interface CurationViewProps {
   onSelectBook: (book: Book) => void;
@@ -20,6 +24,11 @@ interface CurationViewProps {
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc';
 const CATEGORIES: ('전체' | BookCategory)[] = ['전체', ...BOOK_CATEGORIES];
+const CATEGORY_ITEMS: SpringCategoryItem<'전체' | BookCategory>[] =
+  CATEGORIES.map((cat) => ({
+    id: cat,
+    label: cat,
+  }));
 
 export function CurationView({
   onSelectBook,
@@ -55,12 +64,12 @@ export function CurationView({
       {/* Editorial Curation Letters */}
       <section aria-labelledby="curation-letters-heading">
         <div className="mb-6">
-          <p className="text-xs font-medium text-[#7c3535] mb-1.5">
+          <p className="inline-block px-2 py-0.5 rounded bg-[#435a86]/12 text-xs font-semibold text-[#435a86] mb-1.5">
             북테이어 에디토리얼
           </p>
           <h1
             id="curation-letters-heading"
-            className="font-serif-kr text-2xl sm:text-3xl font-bold text-[#1e1b19]"
+            className="font-serif-kr text-2xl sm:text-3xl font-bold text-[#23324f]"
           >
             큐레이터의 테마 서가
           </h1>
@@ -70,21 +79,21 @@ export function CurationView({
           {CURATION_COLLECTIONS.map((col) => (
             <div
               key={col.id}
-              className="bg-white border border-[#e7e1d8] rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+              className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
             >
               <div>
-                <h2 className="font-serif-kr text-xl font-bold text-[#1e1b19] text-balance">
+                <h2 className="font-serif-kr text-xl font-bold text-[#23324f] text-balance">
                   {col.title}
                 </h2>
-                <p className="mt-1.5 text-sm font-medium text-[#7c3535]">
+                <p className="mt-1.5 text-sm font-medium text-[#b84f27]">
                   {col.subtitle}
                 </p>
-                <p className="mt-4 text-sm text-[#4a443e] leading-relaxed">
+                <p className="mt-4 text-sm text-[#4a5a78] leading-relaxed">
                   {col.curatorLetter}
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-[#f0ebe3] flex items-center justify-between gap-4">
-                <span className="tabular-nums text-xs text-[#6f6861]">
+              <div className="mt-6 pt-4 border-t border-[#d3c4a7] flex items-center justify-between gap-4">
+                <span className="tabular-nums text-xs text-[#667591]">
                   수록 도서 {col.bookIds.length}권
                 </span>
                 <button
@@ -93,7 +102,7 @@ export function CurationView({
                     setSelectedMood(col.moodId);
                     setSelectedCategory('전체');
                   }}
-                  className="text-sm font-semibold text-[#b54949] hover:underline cursor-pointer"
+                  className="text-sm font-semibold text-[#b84f27] hover:underline cursor-pointer"
                 >
                   이 무드 도서만 모아보기 →
                 </button>
@@ -108,7 +117,7 @@ export function CurationView({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <h2
             id="catalog-browse-heading"
-            className="font-serif-kr text-xl sm:text-2xl font-bold text-[#1e1b19]"
+            className="font-serif-kr text-xl sm:text-2xl font-bold text-[#23324f]"
           >
             전체 큐레이션 도서 ({filteredBooks.length})
           </h2>
@@ -118,7 +127,7 @@ export function CurationView({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               aria-label="도서 정렬 기준"
-              className="h-10 px-3 rounded-lg bg-white border border-[#e0d9ce] text-sm text-[#24211f] focus:outline-none focus:border-[#b54949] cursor-pointer"
+              className="h-10 px-3 rounded-lg bg-[#fcf9f2] border border-[#c4b393] text-sm text-[#23324f] focus:outline-none focus:border-[#d66f45] cursor-pointer"
             >
               <option value="featured">큐레이션 추천순</option>
               <option value="price-asc">낮은 가격순</option>
@@ -128,23 +137,13 @@ export function CurationView({
         </div>
 
         {/* Category + Mood Filters */}
-        <div className="flex flex-col gap-3 pb-6 mb-7 md:mb-8 border-b border-[#e7e1d8]">
-          <div className="flex items-center gap-1 p-1 bg-[#f1ede6] rounded-lg overflow-x-auto no-scrollbar max-w-full w-full sm:w-fit">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  selectedCategory === cat
-                    ? 'bg-white text-[#24211f] shadow-xs'
-                    : 'text-[#5c5651] hover:text-[#24211f]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-col gap-3 pb-6 mb-7 md:mb-8 border-b border-[#c4b393]">
+          <SpringCategoryBar
+            ariaLabel="큐레이션 도서 분야 선택"
+            items={CATEGORY_ITEMS}
+            value={selectedCategory}
+            onChange={(nextCat) => setSelectedCategory(nextCat)}
+          />
 
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             {MOOD_OPTIONS.map((mood) => (
@@ -154,8 +153,8 @@ export function CurationView({
                 onClick={() => setSelectedMood(mood.id)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   selectedMood === mood.id
-                    ? 'bg-[#b54949] text-white'
-                    : 'bg-white border border-[#e7e1d8] text-[#5c5651] hover:border-[#b54949]'
+                    ? 'bg-[#d66f45] border border-[#d66f45] text-[#fcf9f2] font-semibold'
+                    : 'bg-[#dce3ef]/75 border border-[#9aa9c7] text-[#23324f] hover:border-[#d66f45] hover:text-[#b84f27]'
                 }`}
               >
                 {mood.label}
@@ -165,11 +164,11 @@ export function CurationView({
         </div>
 
         {filteredBooks.length === 0 ? (
-          <div className="bg-white border border-[#e7e1d8] rounded-2xl p-12 text-center">
-            <p className="text-base font-medium text-[#24211f]">
+          <div className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-12 text-center">
+            <p className="text-base font-medium text-[#23324f]">
               조건에 맞는 도서가 아직 없습니다.
             </p>
-            <p className="mt-1.5 text-sm text-[#5c5651]">
+            <p className="mt-1.5 text-sm text-[#4a5a78]">
               필터를 초기화해 다른 큐레이션 도서를 만나보세요.
             </p>
             <button
@@ -178,7 +177,7 @@ export function CurationView({
                 setSelectedCategory('전체');
                 setSelectedMood('all');
               }}
-              className="mt-5 px-5 py-2.5 rounded-lg bg-[#b54949] text-white text-sm font-semibold cursor-pointer"
+              className="mt-5 px-5 py-2.5 rounded-lg bg-[#d66f45] hover:bg-[#b84f27] text-[#fcf9f2] text-sm font-semibold cursor-pointer transition-colors"
             >
               필터 초기화
             </button>

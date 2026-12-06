@@ -1,21 +1,47 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans:
+    'Gowun Batang',
+    'Pretendard Variable',
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    Roboto,
+    'Helvetica Neue',
+    'Segoe UI',
+    'Apple SD Gothic Neo',
+    'Noto Sans KR',
+    'Malgun Gothic',
+    serif;
+  --font-serif:
+    'Gowun Batang',
+    'Pretendard Variable',
+    Pretendard,
+    'Noto Sans KR',
+    serif;
+}
+
 @layer base {
   :root {
-    --bg-canvas: #fcfbfa;
-    --bg-surface: #ffffff;
-    --bg-subtle: #f4efe9;
-    --text-ink: #24211f;
-    --text-muted: #5c5651;
-    --border-hairline: #e7e1d8;
-    --accent-primary: #b54949;
-    --accent-hover: #993939;
+    --bg-canvas: #f3ecdd;
+    --bg-surface: #fcf9f2;
+    --bg-subtle: #e2d5bb;
+    --bg-cobalt-mist: #dce3ef;
+    --bg-cobalt-dust: #435a86;
+    --text-ink: #23324f;
+    --text-muted: #4a5a78;
+    --border-hairline: #c4b393;
+    --accent-primary: #d66f45;
+    --accent-hover: #b84f27;
   }
 
   html {
     background-color: var(--bg-canvas);
     color: var(--text-ink);
     font-family:
+      'Gowun Batang',
       'Pretendard Variable',
       Pretendard,
       -apple-system,
@@ -27,7 +53,7 @@
       'Apple SD Gothic Neo',
       'Noto Sans KR',
       'Malgun Gothic',
-      sans-serif;
+      serif;
     word-break: keep-all;
     overflow-wrap: break-word;
     overflow-x: clip;
@@ -40,6 +66,20 @@
     margin: 0;
     background-color: var(--bg-canvas);
     color: var(--text-ink);
+    font-family:
+      'Gowun Batang',
+      'Pretendard Variable',
+      Pretendard,
+      -apple-system,
+      BlinkMacSystemFont,
+      system-ui,
+      Roboto,
+      'Helvetica Neue',
+      'Segoe UI',
+      'Apple SD Gothic Neo',
+      'Noto Sans KR',
+      'Malgun Gothic',
+      serif;
     line-height: 1.65;
     overflow-x: clip;
   }
@@ -60,6 +100,7 @@
 
 .font-serif-kr {
   font-family:
+    'Gowun Batang',
     'Pretendard Variable',
     Pretendard,
     -apple-system,
@@ -71,12 +112,13 @@
     'Apple SD Gothic Neo',
     'Noto Sans KR',
     'Malgun Gothic',
-    sans-serif;
+    serif;
   letter-spacing: -0.02em;
 }
 
 .font-sans-kr {
   font-family:
+    'Gowun Batang',
     'Pretendard Variable',
     Pretendard,
     -apple-system,
@@ -88,7 +130,7 @@
     'Apple SD Gothic Neo',
     'Noto Sans KR',
     'Malgun Gothic',
-    sans-serif;
+    serif;
 }
 
 .tabular-nums {

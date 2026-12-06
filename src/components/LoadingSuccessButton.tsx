@@ -53,13 +53,13 @@ function lerpColor(hexA: string, hexB: string, t: number): string {
 
 const VARIANT_COLORS = {
   dark: {
-    idle: '#24211f',
-    hover: '#3a3531',
+    idle: '#435a86',
+    hover: '#33476d',
     done: '#267349',
   },
   accent: {
-    idle: '#b54949',
-    hover: '#993939',
+    idle: '#d66f45',
+    hover: '#b84f27',
     done: '#267349',
   },
 } as const;
@@ -415,7 +415,7 @@ export function LoadingSuccessButton({
           height: `${height}px`,
           width: `${measuredWidths.idle}px`,
         }}
-        className={`relative inline-flex items-center justify-center rounded-full overflow-hidden text-white text-sm font-semibold select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] focus-visible:ring-offset-2 transition-opacity duration-150 ${
+        className={`relative inline-flex items-center justify-center rounded-full overflow-hidden text-white text-sm font-semibold select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45] focus-visible:ring-offset-2 transition-opacity duration-150 ${
           showDimmed
             ? 'opacity-40 cursor-not-allowed'
             : phase !== 'idle'

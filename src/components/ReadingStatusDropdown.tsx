@@ -8,19 +8,19 @@ export interface ReadingStatusOption<T extends string = string> {
 }
 
 export const READING_STATUS_OPTIONS: ReadingStatusOption<BookshelfStatus>[] = [
-  {value: 'saved', label: '읽고 싶은 책', color: '#8a8279'},
-  {value: 'reading', label: '읽는 중', color: '#e69112'},
-  {value: 'completed', label: '완독', color: '#2ca866'},
+  {value: 'saved', label: '읽고 싶은 책', color: '#667591'},
+  {value: 'reading', label: '읽는 중', color: '#c88a2b'},
+  {value: 'completed', label: '완독', color: '#2c5e43'},
 ];
 
 export type ModalReadingStatusValue = BookshelfStatus | 'none';
 
 export const MODAL_READING_STATUS_OPTIONS: ReadingStatusOption<ModalReadingStatusValue>[] =
   [
-    {value: 'none', label: '미기록 (상태 선택)', color: '#c4bbb0'},
-    {value: 'saved', label: '읽고 싶은 책', color: '#8a8279'},
-    {value: 'reading', label: '읽는 중', color: '#e69112'},
-    {value: 'completed', label: '완독', color: '#2ca866'},
+    {value: 'none', label: '미기록 (상태 선택)', color: '#c4b393'},
+    {value: 'saved', label: '읽고 싶은 책', color: '#667591'},
+    {value: 'reading', label: '읽는 중', color: '#c88a2b'},
+    {value: 'completed', label: '완독', color: '#2c5e43'},
   ];
 
 interface SpringVal {
@@ -678,7 +678,7 @@ export function ReadingStatusDropdown<T extends string>({
           setOpen(!openRef.current);
         }}
         onKeyDown={handleTriggerKeyDown}
-        className="w-full h-full flex items-center gap-2.5 pl-3 pr-2.5 rounded-xl bg-white border border-[#d8d0c5] hover:border-[#b5aba0] text-[#24211f] shadow-[0_1px_2px_rgba(36,33,31,0.04)] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949]"
+        className="w-full h-full flex items-center gap-2.5 pl-3 pr-2.5 rounded-xl bg-[#fcf9f2] border border-[#c4b393] hover:border-[#4a5a78] text-[#23324f] shadow-[0_1px_2px_rgba(35,50,79,0.06)] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45]"
         style={{willChange: 'transform'}}
       >
         <span
@@ -696,12 +696,12 @@ export function ReadingStatusDropdown<T extends string>({
               className="w-2.5 h-2.5 rounded-full shrink-0"
               style={{
                 display: initialOpt?.color ? 'block' : 'none',
-                backgroundColor: initialOpt?.color ?? '#8a8279',
+                backgroundColor: initialOpt?.color ?? '#667591',
               }}
             />
             <span
               ref={slotATextRef}
-              className="text-[13px] font-medium tracking-[-0.01em] text-[#24211f] whitespace-nowrap truncate"
+              className="text-[13px] font-medium tracking-[-0.01em] text-[#23324f] whitespace-nowrap truncate"
             >
               {initialOpt?.label ?? ''}
             </span>
@@ -723,7 +723,7 @@ export function ReadingStatusDropdown<T extends string>({
             />
             <span
               ref={slotBTextRef}
-              className="text-[13px] font-medium tracking-[-0.01em] text-[#24211f] whitespace-nowrap truncate"
+              className="text-[13px] font-medium tracking-[-0.01em] text-[#23324f] whitespace-nowrap truncate"
             />
           </span>
         </span>
@@ -737,7 +737,7 @@ export function ReadingStatusDropdown<T extends string>({
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="w-4 h-4 text-[#8a8279] shrink-0"
+          className="w-4 h-4 text-[#4a5a78] shrink-0"
           style={{willChange: 'transform'}}
         >
           <path d="m6 9 6 6 6-6" />
@@ -749,7 +749,7 @@ export function ReadingStatusDropdown<T extends string>({
         id={menuId}
         role="listbox"
         aria-label={ariaLabel}
-        className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} w-full rounded-2xl bg-white border border-[#e7e1d8] shadow-[0_14px_34px_rgba(36,33,31,0.14)]`}
+        className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} w-full rounded-2xl bg-[#fcf9f2] border border-[#c4b393] shadow-[0_14px_34px_rgba(35,50,79,0.14)]`}
         style={{
           top: height + GAP,
           height: 0,
@@ -764,7 +764,7 @@ export function ReadingStatusDropdown<T extends string>({
         <div
           ref={hlRef}
           aria-hidden="true"
-          className="absolute rounded-[11px] bg-[#f4efe9] pointer-events-none"
+          className="absolute rounded-[11px] bg-[#e2d5bb] pointer-events-none"
           style={{
             left: PAD,
             right: PAD,
@@ -795,7 +795,7 @@ export function ReadingStatusDropdown<T extends string>({
               onClick={() => {
                 if (openRef.current) selectOption(idx);
               }}
-              className="relative z-10 flex items-center gap-2.5 px-2.5 rounded-[11px] text-[#24211f] cursor-pointer"
+              className="relative z-10 flex items-center gap-2.5 px-2.5 rounded-[11px] text-[#23324f] cursor-pointer"
               style={{
                 height: rowHeight,
                 opacity: 0,
@@ -820,7 +820,7 @@ export function ReadingStatusDropdown<T extends string>({
                 strokeWidth={2.2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="w-4 h-4 text-[#24211f] shrink-0"
+                className="w-4 h-4 text-[#d66f45] shrink-0"
               >
                 <path
                   ref={(el) => {

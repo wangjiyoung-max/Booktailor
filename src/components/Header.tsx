@@ -51,13 +51,13 @@ export function Header({
     : 248;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#ffffff]/95 backdrop-blur-sm border-b border-[#e7e1d8]">
+    <header className="sticky top-0 z-40 bg-[#f3ecdd]/95 backdrop-blur-sm border-b border-[#c4b393]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-2 md:py-0 md:h-[76px] flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2 gap-x-3">
         {/* Zone 1: Single-element Brand Wordmark */}
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className={`order-1 font-serif-kr text-lg sm:text-xl md:text-[22px] font-bold tracking-[0.08em] sm:tracking-[0.12em] text-[#b54949] uppercase whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] focus-visible:ring-offset-2 rounded-sm ${
+          className={`order-1 font-serif-kr text-lg sm:text-xl md:text-[22px] font-bold tracking-[0.08em] sm:tracking-[0.12em] text-[#b84f27] uppercase whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45] focus-visible:ring-offset-2 rounded-sm ${
             isSmallScreen && isSearchExpanded ? 'hidden' : ''
           }`}
         >
@@ -95,14 +95,14 @@ export function Header({
               );
 
               return (
-                <div className="fixed left-4 right-4 top-[56px] sm:absolute sm:left-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[320px] rounded-2xl bg-white border border-[#e7e1d8] shadow-[0_16px_36px_rgba(36,33,31,0.14)] overflow-hidden z-50">
+                <div className="fixed left-4 right-4 top-[56px] sm:absolute sm:left-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[320px] rounded-2xl bg-[#fcf9f2] border border-[#c4b393] shadow-[0_16px_36px_rgba(35,50,79,0.14)] overflow-hidden z-50">
                   {matches.length === 0 ? (
-                    <div className="px-4 py-5 text-center text-xs text-[#6f6861]">
+                    <div className="px-4 py-5 text-center text-xs text-[#4a5a78]">
                       ‘{query.trim()}’에 해당하는 도서가 없습니다.
                     </div>
                   ) : (
                     <>
-                      <div className="max-h-[272px] overflow-y-auto divide-y divide-[#f2ece3]">
+                      <div className="max-h-[272px] overflow-y-auto divide-y divide-[#d3c4a7]">
                         {matches.slice(0, 5).map((book) => (
                           <button
                             key={book.id}
@@ -112,9 +112,9 @@ export function Header({
                               onSelectBook(book);
                               close();
                             }}
-                            className="w-full px-3.5 py-2.5 flex items-center gap-3 text-left hover:bg-[#f4efe9]/75 transition-colors cursor-pointer"
+                            className="w-full px-3.5 py-2.5 flex items-center gap-3 text-left hover:bg-[#e2d5bb]/85 transition-colors cursor-pointer"
                           >
-                            <div className="w-9 aspect-[3/4] rounded overflow-hidden bg-[#f1ede6] border border-[#e7e1d8] shrink-0">
+                            <div className="w-9 aspect-[3/4] rounded overflow-hidden bg-[#e2d5bb] border border-[#c4b393] shrink-0">
                               <BookImage
                                 src={book.coverImage}
                                 alt={book.title}
@@ -124,14 +124,14 @@ export function Header({
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="text-[13px] font-semibold text-[#24211f] truncate">
+                              <p className="text-[13px] font-semibold text-[#23324f] truncate">
                                 {book.title}
                               </p>
-                              <p className="text-[11px] text-[#6f6861] truncate">
+                              <p className="text-[11px] text-[#4a5a78] truncate">
                                 {book.author} · {book.category}
                               </p>
                             </div>
-                            <span className="tabular-nums text-xs font-semibold text-[#1e1b19] shrink-0">
+                            <span className="tabular-nums text-xs font-semibold text-[#23324f] shrink-0">
                               {formatKRW(book.price)}
                             </span>
                           </button>
@@ -144,7 +144,7 @@ export function Header({
                           onOpenSearch(query.trim());
                           close();
                         }}
-                        className="w-full px-3.5 py-2.5 text-center text-xs font-semibold text-[#b54949] bg-[#fcfbfa] hover:bg-[#f4efe9] border-t border-[#e7e1d8] transition-colors cursor-pointer"
+                        className="w-full px-3.5 py-2.5 text-center text-xs font-semibold text-[#b84f27] bg-[#f3ecdd] hover:bg-[#e2d5bb] border-t border-[#c4b393] transition-colors cursor-pointer"
                       >
                         전체 검색 결과 보기 ({matches.length}권) →
                       </button>
@@ -161,7 +161,7 @@ export function Header({
             type="button"
             onClick={onOpenCart}
             aria-label={`장바구니 열기 (담긴 도서 ${cartCount}권)`}
-            className={`relative h-10 px-2 sm:px-3 items-center gap-1.5 rounded-lg text-[#24211f] hover:text-[#b54949] hover:bg-[#f4efe9]/70 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
+            className={`relative h-10 px-2 sm:px-3 items-center gap-1.5 rounded-lg text-[#23324f] hover:text-[#b84f27] hover:bg-[#e2d5bb]/80 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45] ${
               isSmallScreen && isSearchExpanded ? 'hidden' : 'flex'
             }`}
           >
@@ -174,8 +174,8 @@ export function Header({
               transition={{type: 'spring', stiffness: 580, damping: 16, mass: 0.6}}
               className={`tabular-nums text-xs font-semibold min-w-[20px] h-5 px-1.5 inline-flex items-center justify-center rounded-full transition-colors ${
                 cartCount > 0
-                  ? 'bg-[#b54949] text-white'
-                  : 'bg-[#ede7de] text-[#5c5651]'
+                  ? 'bg-[#d66f45] text-[#fcf9f2]'
+                  : 'bg-[#435a86]/18 text-[#23324f]'
               }`}
             >
               {cartCount}
@@ -186,7 +186,7 @@ export function Header({
             <button
               type="button"
               onClick={onOpenAuth}
-              className={`h-10 px-3 sm:px-3.5 items-center justify-center rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+              className={`h-10 px-3 sm:px-3.5 items-center justify-center rounded-lg bg-[#435a86] hover:bg-[#33476d] text-[#fcf9f2] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 isSmallScreen && isSearchExpanded ? 'hidden' : 'inline-flex'
               }`}
             >

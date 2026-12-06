@@ -18,14 +18,14 @@ import {
 } from 'motion/react';
 
 const THEME = {
-  '--cb-bg': '#f4efe9',
-  '--cb-bg-hover': '#ebe3d8',
-  '--cb-text': '#3d3834',
-  '--cb-strong': '#1e1b19',
-  '--cb-placeholder': '#8a8279',
-  '--cb-muted': '#6f6861',
-  '--cb-key': 'rgba(36, 33, 31, 0.08)',
-  '--cb-key-on': 'rgba(181, 73, 73, 0.2)',
+  '--cb-bg': '#dce3ef',
+  '--cb-bg-hover': '#cfd9ea',
+  '--cb-text': '#23324f',
+  '--cb-strong': '#23324f',
+  '--cb-placeholder': '#667591',
+  '--cb-muted': '#4a5a78',
+  '--cb-key': 'rgba(35, 50, 79, 0.08)',
+  '--cb-key-on': 'rgba(214, 111, 69, 0.22)',
 } as CSSProperties;
 
 const PRESS = {stiffness: 520, damping: 34, mass: 0.6};

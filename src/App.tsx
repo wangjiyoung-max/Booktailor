@@ -828,7 +828,7 @@ export default function App() {
     : {isLiked: false, count: 0};
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fcfbfa] text-[#24211f]">
+    <div className="min-h-screen flex flex-col bg-[#f3ecdd] text-[#23324f]">
       <Header
         activeTab={activeTab}
         onNavigate={handleNavigate}
@@ -862,12 +862,12 @@ export default function App() {
                 <>
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
                     <div>
-                      <p className="text-xs font-medium text-[#7c3535] mb-1">
+                      <p className="inline-block px-2 py-0.5 rounded bg-[#435a86]/12 text-xs font-semibold text-[#435a86] mb-1.5">
                         {PERSONA_PROFILES[effectivePersona].subtitle} · 성향 맞춤 추천
                       </p>
                       <h2
                         id="recommended-books-heading"
-                        className="font-serif-kr text-xl md:text-2xl font-bold text-[#1e1b19] text-balance"
+                        className="font-serif-kr text-xl md:text-2xl font-bold text-[#23324f] text-balance"
                       >
                         {personaTitle}님과 닮은 독자들이 많이 담았어요
                       </h2>
@@ -876,7 +876,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleNavigate('test')}
-                      className="text-sm font-medium text-[#5c5651] hover:text-[#b54949] transition-colors self-start sm:self-auto whitespace-nowrap cursor-pointer"
+                      className="text-sm font-medium text-[#4a5a78] hover:text-[#b84f27] transition-colors self-start sm:self-auto whitespace-nowrap cursor-pointer"
                     >
                       내 성향 리포트 보기 →
                     </button>
@@ -898,25 +898,25 @@ export default function App() {
                   </div>
                 </>
               ) : (
-                <div className="bg-white border border-[#e7e1d8] rounded-2xl p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="max-w-xl">
-                    <p className="text-xs font-medium text-[#7c3535] mb-1.5">
+                    <p className="inline-block px-2 py-0.5 rounded bg-[#435a86]/12 text-xs font-semibold text-[#435a86] mb-2">
                       성향 기반 도서 추천
                     </p>
                     <h2
                       id="recommended-books-heading"
-                      className="font-serif-kr text-xl md:text-2xl font-bold text-[#1e1b19] text-balance"
+                      className="font-serif-kr text-xl md:text-2xl font-bold text-[#23324f] text-balance"
                     >
                       나와 비슷한 성향의 유저들이 많이 담았어요
                     </h2>
-                    <p className="mt-2 text-sm text-[#5c5651] leading-relaxed">
+                    <p className="mt-2 text-sm text-[#4a5a78] leading-relaxed">
                       아직 독서 성향 테스트를 완료하지 않으셨습니다. 1분 성향 테스트를 진행하시면, 나와 닮은 독서 성향의 유저들이 가장 많이 담은 책을 추천해 드려요.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleNavigate('test')}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] rounded-lg border border-[#b54949] bg-white text-[#b54949] hover:bg-[#b54949] hover:text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] rounded-lg border border-[#d66f45] bg-[#fcf9f2] text-[#b84f27] hover:bg-[#d66f45] hover:text-[#fcf9f2] text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>성향 테스트 시작하기</span>
                     <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -938,7 +938,7 @@ export default function App() {
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
                 <h2
                   id="catalog-books-heading"
-                  className="font-serif-kr text-xl md:text-2xl font-bold text-[#1e1b19] text-balance"
+                  className="font-serif-kr text-xl md:text-2xl font-bold text-[#23324f] text-balance"
                 >
                   오늘의 무드 · 분야별 도서 둘러보기
                 </h2>
@@ -946,7 +946,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleNavigate('curation')}
-                  className="text-sm font-medium text-[#5c5651] hover:text-[#b54949] transition-colors self-start sm:self-auto whitespace-nowrap cursor-pointer"
+                  className="text-sm font-medium text-[#4a5a78] hover:text-[#b84f27] transition-colors self-start sm:self-auto whitespace-nowrap cursor-pointer"
                 >
                   전체 도서 보기 →
                 </button>
@@ -962,8 +962,8 @@ export default function App() {
               />
 
               {homeCatalogBooks.length === 0 ? (
-                <div className="bg-white border border-[#e7e1d8] rounded-2xl p-10 text-center">
-                  <p className="text-base font-medium text-[#24211f]">
+                <div className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-10 text-center">
+                  <p className="text-base font-medium text-[#23324f]">
                     선택하신 무드와 분야에 해당하는 도서가 없습니다.
                   </p>
                   <button
@@ -972,7 +972,7 @@ export default function App() {
                       setSelectedMood('all');
                       setSelectedHomeCategory('전체');
                     }}
-                    className="mt-4 px-5 py-2.5 rounded-lg bg-[#b54949] text-white text-sm font-semibold cursor-pointer"
+                    className="mt-4 px-5 py-2.5 rounded-lg bg-[#d66f45] hover:bg-[#b84f27] text-[#fcf9f2] text-sm font-semibold cursor-pointer"
                   >
                     전체 도서 보기
                   </button>
@@ -998,15 +998,15 @@ export default function App() {
             {/* Editorial Craftsmanship Philosophy */}
             <section
               aria-labelledby="craft-heading"
-              className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 md:py-12 border-t border-[#e7e1d8]"
+              className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 md:py-12 border-t border-[#c4b393]"
             >
               <div className="max-w-xl mb-10">
-                <p className="text-xs font-medium text-[#7c3535] mb-2">
+                <p className="inline-block px-2 py-0.5 rounded bg-[#435a86]/12 text-xs font-semibold text-[#435a86] mb-2">
                   Booktailor Curation Standard
                 </p>
                 <h2
                   id="craft-heading"
-                  className="font-serif-kr text-xl md:text-2xl font-bold text-[#1e1b19] text-balance"
+                  className="font-serif-kr text-xl md:text-2xl font-bold text-[#23324f] text-balance"
                 >
                   북테이어가 한 권을 고르는 세 가지 기준
                 </h2>
@@ -1014,37 +1014,37 @@ export default function App() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
                 <div>
-                  <p className="tabular-nums text-xs font-semibold text-[#8a8279] mb-2">
+                  <p className="tabular-nums text-xs font-semibold text-[#435a86] mb-2">
                     01. 문장의 온도
                   </p>
-                  <h3 className="text-base font-semibold text-[#24211f] mb-2">
+                  <h3 className="text-base font-semibold text-[#23324f] mb-2">
                     오늘의 감정에 닿는 어조
                   </h3>
-                  <p className="text-sm text-[#5c5651] leading-relaxed">
+                  <p className="text-sm text-[#4a5a78] leading-relaxed">
                     유행하는 신간이라는 이유보다, 지금 독자가 감당할 수 있는 다정함과 서늘함의 균형을 먼저 살핍니다.
                   </p>
                 </div>
 
                 <div>
-                  <p className="tabular-nums text-xs font-semibold text-[#8a8279] mb-2">
+                  <p className="tabular-nums text-xs font-semibold text-[#435a86] mb-2">
                     02. 독서의 호흡
                   </p>
-                  <h3 className="text-base font-semibold text-[#24211f] mb-2">
+                  <h3 className="text-base font-semibold text-[#23324f] mb-2">
                     부담 없이 이어지는 리듬
                   </h3>
-                  <p className="text-sm text-[#5c5651] leading-relaxed">
+                  <p className="text-sm text-[#4a5a78] leading-relaxed">
                     퇴근길 지하철에서 단숨에 읽히는 서사부터, 주말 아침 천천히 밑줄 긋는 사유서까지 호흡별로 구분합니다.
                   </p>
                 </div>
 
                 <div>
-                  <p className="tabular-nums text-xs font-semibold text-[#8a8279] mb-2">
+                  <p className="tabular-nums text-xs font-semibold text-[#435a86] mb-2">
                     03. 오래 남는 여운
                   </p>
-                  <h3 className="text-base font-semibold text-[#24211f] mb-2">
+                  <h3 className="text-base font-semibold text-[#23324f] mb-2">
                     덮은 뒤에 시작되는 질문
                   </h3>
-                  <p className="text-sm text-[#5c5651] leading-relaxed">
+                  <p className="text-sm text-[#4a5a78] leading-relaxed">
                     마지막 페이지를 넘긴 뒤에도 내 서재의 독서 노트에 한 문장쯤은 옮겨 적고 싶어지는 책만 소개합니다.
                   </p>
                 </div>
@@ -1165,7 +1165,7 @@ export default function App() {
               reduceMotion ? {opacity: 0} : {opacity: 0, y: 12, scale: 0.96}
             }
             transition={{type: 'spring', stiffness: 460, damping: 28}}
-            className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-40 flex items-center justify-between sm:justify-start gap-3 px-4 py-3 rounded-xl bg-[#24211f] text-white text-xs sm:text-sm shadow-lg"
+            className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-40 flex items-center justify-between sm:justify-start gap-3 px-4 py-3 rounded-xl bg-[#435a86] text-[#fcf9f2] text-xs sm:text-sm shadow-lg border border-[#c4b393]/45"
           >
             <span>{toastMessage}</span>
             {toastMessage.includes('장바구니') && (
@@ -1175,7 +1175,7 @@ export default function App() {
                   setToastMessage(null);
                   setIsCartOpen(true);
                 }}
-                className="text-xs font-semibold text-[#f3b6b6] hover:text-white underline whitespace-nowrap cursor-pointer"
+                className="text-xs font-semibold text-[#f3ecdd] hover:text-white underline whitespace-nowrap cursor-pointer"
               >
                 장바구니 보기
               </button>

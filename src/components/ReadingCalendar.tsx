@@ -183,22 +183,22 @@ export function ReadingCalendar({
   return (
     <section
       aria-labelledby="reading-calendar-heading"
-      className="bg-white border border-[#e7e1d8] rounded-2xl p-4 sm:p-8 space-y-5 sm:space-y-6"
+      className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-4 sm:p-8 space-y-5 sm:space-y-6"
     >
       {/* Header & Month Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-[#7c3535] mb-1">
+          <p className="inline-block px-2 py-0.5 rounded bg-[#435a86]/12 text-xs font-semibold text-[#435a86] mb-1.5">
             Reading Calendar · 완독 기록
           </p>
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h2
               id="reading-calendar-heading"
-              className="font-serif-kr text-xl sm:text-2xl font-bold text-[#1e1b19] tabular-nums"
+              className="font-serif-kr text-xl sm:text-2xl font-bold text-[#23324f] tabular-nums"
             >
               {viewYear}년 {viewMonth + 1}월
             </h2>
-            <p className="text-xs text-[#6f6861] tabular-nums">
+            <p className="text-xs text-[#4a5a78] tabular-nums">
               이번 달 완독 {monthCompletedCount}권
               <span aria-hidden="true" className="mx-1.5">
                 ·
@@ -213,14 +213,14 @@ export function ReadingCalendar({
             type="button"
             onClick={handlePrevMonth}
             aria-label="이전 달"
-            className="w-10 h-10 flex items-center justify-center rounded-lg border border-[#d8d0c5] text-[#433d38] hover:border-[#b54949] hover:text-[#b54949] transition-colors cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center rounded-lg border border-[#c4b393] text-[#23324f] hover:border-[#d66f45] hover:text-[#b84f27] transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={handleGoToday}
-            className="h-10 px-3.5 rounded-lg border border-[#d8d0c5] text-xs font-semibold text-[#24211f] hover:border-[#b54949] hover:text-[#b54949] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="h-10 px-3.5 rounded-lg border border-[#c4b393] text-xs font-semibold text-[#23324f] hover:border-[#d66f45] hover:text-[#b84f27] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             오늘
           </button>
@@ -228,7 +228,7 @@ export function ReadingCalendar({
             type="button"
             onClick={handleNextMonth}
             aria-label="다음 달"
-            className="w-10 h-10 flex items-center justify-center rounded-lg border border-[#d8d0c5] text-[#433d38] hover:border-[#b54949] hover:text-[#b54949] transition-colors cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center rounded-lg border border-[#c4b393] text-[#23324f] hover:border-[#d66f45] hover:text-[#b84f27] transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -236,18 +236,18 @@ export function ReadingCalendar({
       </div>
 
       {/* Calendar Grid */}
-      <div className="border border-[#e7e1d8] rounded-xl overflow-hidden bg-[#e7e1d8]">
+      <div className="border border-[#c4b393] rounded-xl overflow-hidden bg-[#c4b393]">
         {/* Weekday Labels */}
-        <div className="grid grid-cols-7 gap-px bg-[#e7e1d8] border-b border-[#e7e1d8]">
+        <div className="grid grid-cols-7 gap-px bg-[#c4b393] border-b border-[#c4b393]">
           {WEEKDAY_LABELS.map((day, idx) => (
             <div
               key={day}
-              className={`bg-[#f8f5f0] py-2.5 text-center text-xs font-semibold ${
+              className={`bg-[#e2d5bb] py-2.5 text-center text-xs font-semibold ${
                 idx === 0
-                  ? 'text-[#a34848]'
+                  ? 'text-[#b84f27]'
                   : idx === 6
-                    ? 'text-[#4e5d73]'
-                    : 'text-[#5c5651]'
+                    ? 'text-[#435a86]'
+                    : 'text-[#23324f]'
               }`}
             >
               {day}
@@ -256,7 +256,7 @@ export function ReadingCalendar({
         </div>
 
         {/* Day Cells */}
-        <div className="grid grid-cols-7 gap-px bg-[#e7e1d8]">
+        <div className="grid grid-cols-7 gap-px bg-[#c4b393]">
           {calendarDays.map((cell) => {
             const records = completedByDate.get(cell.dateKey) ?? [];
             const isToday = cell.dateKey === todayKey;
@@ -281,32 +281,32 @@ export function ReadingCalendar({
                     ? ` 완독 ${records.length}권 (${records.map((r) => r.book.title).join(', ')})`
                     : ''
                 }`}
-                className={`min-w-0 min-h-[76px] sm:min-h-[118px] p-1 sm:p-2.5 flex flex-col items-start justify-between text-left overflow-hidden transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b54949] ${
+                className={`min-w-0 min-h-[76px] sm:min-h-[118px] p-1 sm:p-2.5 flex flex-col items-start justify-between text-left overflow-hidden transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d66f45] ${
                   isSelected
-                    ? 'bg-[#fdf6f5] ring-2 ring-inset ring-[#b54949]'
+                    ? 'bg-[#e8edf5] ring-2 ring-inset ring-[#d66f45]'
                     : cell.inCurrentMonth
-                      ? 'bg-white hover:bg-[#faf7f2]'
-                      : 'bg-[#f8f6f2] text-[#a89f96] hover:bg-[#f3efe8]'
+                      ? 'bg-[#fcf9f2] hover:bg-[#f3ecdd]'
+                      : 'bg-[#f3ecdd]/85 text-[#667591]/75 hover:bg-[#e2d5bb]/70'
                 }`}
               >
                 <div className="w-full flex items-center justify-between gap-1">
                   <span
                     className={`tabular-nums text-xs leading-none ${
                       isToday
-                        ? 'font-bold text-[#b54949] underline underline-offset-4'
+                        ? 'font-bold text-[#b84f27] underline underline-offset-4'
                         : !cell.inCurrentMonth
-                          ? 'text-[#b2a89d]'
+                          ? 'text-[#667591]/75'
                           : cell.weekday === 0
-                            ? 'font-medium text-[#a34848]'
+                            ? 'font-medium text-[#b84f27]'
                             : cell.weekday === 6
-                              ? 'font-medium text-[#4e5d73]'
-                              : 'font-medium text-[#3d3834]'
+                              ? 'font-medium text-[#435a86]'
+                              : 'font-medium text-[#23324f]'
                     }`}
                   >
                     {cell.dayNumber}
                   </span>
                   {records.length > 0 && (
-                    <span className="tabular-nums text-[10px] font-semibold text-[#7c3535] hidden sm:inline">
+                    <span className="tabular-nums text-[10px] font-semibold text-[#b84f27] hidden sm:inline">
                       {records.length}권
                     </span>
                   )}
@@ -319,18 +319,18 @@ export function ReadingCalendar({
                       <div
                         key={book.id}
                         title={`${book.title} — ${book.author}`}
-                        className="w-full px-1 sm:px-1.5 py-0.5 sm:py-1 rounded-[3px] sm:rounded-[4px] bg-[#f7efe9] border border-[#e8d9cf] text-left leading-tight"
+                        className="w-full px-1 sm:px-1.5 py-0.5 sm:py-1 rounded-[3px] sm:rounded-[4px] bg-[#dce3ef] border border-[#9aa9c7] text-left leading-tight"
                       >
-                        <span className="block text-[9px] sm:text-[11px] font-semibold text-[#5c2c2c] truncate">
+                        <span className="block text-[9px] sm:text-[11px] font-semibold text-[#23324f] truncate">
                           {book.title}
                         </span>
-                        <span className="block text-[8px] sm:text-[10px] text-[#7f6058] truncate sm:mt-0.5">
+                        <span className="block text-[8px] sm:text-[10px] text-[#4a5a78] truncate sm:mt-0.5">
                           {book.author}
                         </span>
                       </div>
                     ))}
                     {overflowCount > 0 && (
-                      <span className="tabular-nums text-[9px] sm:text-[10px] font-semibold text-[#7c3535] leading-none px-0.5">
+                      <span className="tabular-nums text-[9px] sm:text-[10px] font-semibold text-[#b84f27] leading-none px-0.5">
                         +{overflowCount}권
                       </span>
                     )}
@@ -343,30 +343,30 @@ export function ReadingCalendar({
       </div>
 
       {/* Selected Day Detail Panel */}
-      <div className="pt-5 border-t border-[#efe9e0] space-y-4">
+      <div className="pt-5 border-t border-[#d3c4a7] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <CalendarIcon className="w-4 h-4 text-[#b54949]" />
-            <h3 className="text-sm font-semibold text-[#1e1b19] tabular-nums">
+            <CalendarIcon className="w-4 h-4 text-[#d66f45]" />
+            <h3 className="text-sm font-semibold text-[#23324f] tabular-nums">
               {formatKoreanDateFromKey(selectedDateKey)} 완독 도서
             </h3>
           </div>
           {selectedDayRecords.length > 0 && (
-            <span className="tabular-nums text-xs text-[#6f6861]">
+            <span className="tabular-nums text-xs text-[#4a5a78]">
               총 {selectedDayRecords.length}권 완독
             </span>
           )}
         </div>
 
         {!userProfile ? (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 text-sm text-[#5c5651]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 text-sm text-[#4a5a78]">
             <p>
               로그인 후 도서를 ‘완독’ 상태로 변경하면 해당 날짜에 완독한 책 제목과 저자가 자동으로 기록됩니다.
             </p>
             <button
               type="button"
               onClick={() => onOpenAuth('login')}
-              className="px-4 py-2 rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#435a86] hover:bg-[#33476d] text-[#fcf9f2] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               로그인하고 기록 시작하기
             </button>
@@ -374,7 +374,7 @@ export function ReadingCalendar({
         ) : (
           <>
             {selectedDayRecords.length === 0 ? (
-              <p className="text-sm text-[#6f6861]">
+              <p className="text-sm text-[#4a5a78]">
                 이 날짜에 완독으로 기록된 책이 없습니다. 도서 상세 또는 아래 양식에서 책을 ‘완독’으로 기록하면 캘린더에 책 제목과 저자가 표시됩니다.
               </p>
             ) : (
@@ -382,12 +382,12 @@ export function ReadingCalendar({
                 {selectedDayRecords.map(({book, entry}) => (
                   <div
                     key={book.id}
-                    className="flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-3.5 p-3.5 rounded-xl bg-[#fcfbfa] border border-[#ece6dc]"
+                    className="flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-3.5 p-3.5 rounded-xl bg-[#f3ecdd]/85 border border-[#c4b393]"
                   >
                     <button
                       type="button"
                       onClick={() => onSelectBook(book)}
-                      className="w-12 aspect-[3/4] rounded-[4px] overflow-hidden border border-[#d8d0c5] bg-[#f1ede6] shrink-0 cursor-pointer"
+                      className="w-12 aspect-[3/4] rounded-[4px] overflow-hidden border border-[#c4b393] bg-[#e2d5bb] shrink-0 cursor-pointer"
                     >
                       <BookImage
                         src={book.coverImage}
@@ -398,7 +398,7 @@ export function ReadingCalendar({
                       />
                     </button>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[11px] text-[#6f6861]">
+                      <p className="text-[11px] font-medium text-[#435a86]">
                         {book.category} · 완독
                       </p>
                       <button
@@ -406,13 +406,13 @@ export function ReadingCalendar({
                         onClick={() => onSelectBook(book)}
                         className="text-left cursor-pointer max-w-full"
                       >
-                        <h4 className="text-sm font-semibold text-[#1e1b19] hover:text-[#b54949] truncate">
+                        <h4 className="text-sm font-semibold text-[#23324f] hover:text-[#b84f27] truncate">
                           {book.title}
                         </h4>
                       </button>
-                      <p className="text-xs text-[#5c5651]">{book.author}</p>
+                      <p className="text-xs text-[#4a5a78]">{book.author}</p>
                       {entry.progressNote && (
-                        <p className="mt-1.5 text-xs text-[#4a443e] line-clamp-2">
+                        <p className="mt-1.5 text-xs text-[#4a5a78] line-clamp-2">
                           {entry.progressNote}
                         </p>
                       )}
@@ -420,7 +420,7 @@ export function ReadingCalendar({
                     <button
                       type="button"
                       onClick={() => onSelectBook(book)}
-                      className="px-3 py-1.5 rounded-lg border border-[#d8d0c5] text-xs font-medium text-[#24211f] hover:border-[#b54949] hover:text-[#b54949] whitespace-nowrap shrink-0 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg border border-[#c4b393] text-xs font-medium text-[#23324f] hover:border-[#d66f45] hover:text-[#b84f27] whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       도서 보기
                     </button>
@@ -434,8 +434,8 @@ export function ReadingCalendar({
               onSubmit={handleQuickCompleteOnDate}
               className="pt-2 flex flex-col sm:flex-row sm:items-center gap-2.5"
             >
-              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5c5651] shrink-0">
-                <BookOpenCheck className="w-3.5 h-3.5 text-[#b54949]" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4a5a78] shrink-0">
+                <BookOpenCheck className="w-3.5 h-3.5 text-[#d66f45]" />
                 <span>선택한 날짜에 완독 추가:</span>
               </div>
               <ReadingStatusDropdown
@@ -452,7 +452,7 @@ export function ReadingCalendar({
               <button
                 type="submit"
                 disabled={isAddingForDate}
-                className="h-9 px-3.5 rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                className="h-9 px-3.5 rounded-lg bg-[#435a86] hover:bg-[#33476d] text-[#fcf9f2] text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{isAddingForDate ? '기록 중...' : '완독으로 기록'}</span>

@@ -267,19 +267,19 @@ export function BookDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1a1715]/50 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#23324f]/50 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdp-book-title"
       onClick={onClose}
     >
       <div
-        className="bg-[#fcfbfa] border border-[#e7e1d8] rounded-2xl w-full max-w-4xl max-h-[92dvh] overflow-y-auto shadow-2xl"
+        className="bg-[#f3ecdd] border border-[#c4b393] rounded-2xl w-full max-w-4xl max-h-[92dvh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 bg-[#fcfbfa]/95 backdrop-blur-sm border-b border-[#e7e1d8]">
-          <div className="flex items-center gap-2 text-xs text-[#6f6861] min-w-0 truncate">
-            <span className="truncate">{book.category}</span>
+        <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 bg-[#f3ecdd]/95 backdrop-blur-sm border-b border-[#c4b393]">
+          <div className="flex items-center gap-2 text-xs text-[#4a5a78] min-w-0 truncate">
+            <span className="truncate font-semibold text-[#b84f27]">{book.category}</span>
             <span aria-hidden="true">·</span>
             <span className="truncate">{book.publisher}</span>
             <span aria-hidden="true">·</span>
@@ -289,7 +289,7 @@ export function BookDetailModal({
             type="button"
             onClick={onClose}
             aria-label="도서 상세 닫기"
-            className="w-10 h-10 flex items-center justify-center rounded-lg text-[#5c5651] hover:text-[#24211f] hover:bg-[#f4efe9] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949]"
+            className="w-10 h-10 flex items-center justify-center rounded-lg text-[#4a5a78] hover:text-[#23324f] hover:bg-[#e2d5bb] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45]"
           >
             <X className="w-5 h-5" strokeWidth={1.75} />
           </button>
@@ -299,7 +299,7 @@ export function BookDetailModal({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
             {/* Left: Cover & Publishing Specs */}
             <div className="md:col-span-5">
-              <div className="w-48 sm:w-56 md:w-full mx-auto aspect-[3/4] rounded-xl overflow-hidden border border-[#e7e1d8] bg-[#f1ede6]">
+              <div className="w-48 sm:w-56 md:w-full mx-auto aspect-[3/4] rounded-xl overflow-hidden border border-[#c4b393] bg-[#e2d5bb]">
                 <BookImage
                   src={book.coverImage}
                   alt={`${book.title} 표지`}
@@ -309,22 +309,22 @@ export function BookDetailModal({
                 />
               </div>
 
-              <dl className="mt-5 grid grid-cols-3 gap-2 py-3.5 px-4 rounded-xl bg-[#f4efe9]/70 border border-[#e7e1d8] text-center">
+              <dl className="mt-5 grid grid-cols-3 gap-2 py-3.5 px-4 rounded-xl bg-[#e2d5bb] border border-[#c4b393] text-center">
                 <div>
-                  <dt className="text-[11px] text-[#6f6861]">분량</dt>
-                  <dd className="tabular-nums text-xs font-semibold text-[#24211f] mt-0.5">
+                  <dt className="text-[11px] text-[#4a5a78]">분량</dt>
+                  <dd className="tabular-nums text-xs font-semibold text-[#23324f] mt-0.5">
                     {book.pages}쪽
                   </dd>
                 </div>
-                <div className="border-x border-[#e1d9cd]">
-                  <dt className="text-[11px] text-[#6f6861]">제본</dt>
-                  <dd className="text-xs font-semibold text-[#24211f] mt-0.5">
+                <div className="border-x border-[#c4b393]">
+                  <dt className="text-[11px] text-[#4a5a78]">제본</dt>
+                  <dd className="text-xs font-semibold text-[#23324f] mt-0.5">
                     {book.binding}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-[#6f6861]">출판사</dt>
-                  <dd className="text-xs font-semibold text-[#24211f] mt-0.5 truncate px-1">
+                  <dt className="text-[11px] text-[#4a5a78]">출판사</dt>
+                  <dd className="text-xs font-semibold text-[#23324f] mt-0.5 truncate px-1">
                     {book.publisher}
                   </dd>
                 </div>
@@ -336,31 +336,31 @@ export function BookDetailModal({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2
                   id="pdp-book-title"
-                  className="font-serif-kr text-2xl sm:text-3xl font-bold text-[#1e1b19] text-balance"
+                  className="font-serif-kr text-2xl sm:text-3xl font-bold text-[#23324f] text-balance"
                 >
                   {book.title}
                 </h2>
                 {averageRating !== null ? (
-                  <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#24211f]">
-                    <Star className="w-4 h-4 text-[#c88a2b] fill-[#c88a2b]" />
+                  <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#23324f]">
+                    <Star className="w-4 h-4 text-[#b87a28] fill-[#b87a28]" />
                     <span className="tabular-nums">{averageRating.toFixed(1)}</span>
-                    <span className="tabular-nums text-xs font-normal text-[#6f6861]">
+                    <span className="tabular-nums text-xs font-normal text-[#4a5a78]">
                       ({reviews.length}개의 리뷰)
                     </span>
                   </div>
                 ) : (
-                  <span className="text-xs text-[#8a8279]">아직 리뷰가 없습니다</span>
+                  <span className="text-xs text-[#667591]">아직 리뷰가 없습니다</span>
                 )}
               </div>
 
-              <p className="mt-1.5 text-sm text-[#5c5651]">{book.author} 지음</p>
+              <p className="mt-1.5 text-sm text-[#4a5a78]">{book.author} 지음</p>
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="tabular-nums text-2xl font-bold text-[#1e1b19]">
+                  <span className="tabular-nums text-2xl font-bold text-[#23324f]">
                     {formatKRW(book.price)}
                   </span>
-                  <span className="tabular-nums text-sm text-[#8a8279] line-through">
+                  <span className="tabular-nums text-sm text-[#667591] line-through">
                     {formatKRW(book.originalPrice)}
                   </span>
                 </div>
@@ -374,11 +374,11 @@ export function BookDetailModal({
               </div>
 
               {/* Curator Note */}
-              <div className="mt-5 p-4 rounded-xl bg-[#f4efe9] border border-[#e7e1d8]">
-                <p className="text-xs font-semibold text-[#7c3535] mb-1">
+              <div className="mt-5 p-4 rounded-xl bg-[#dce3ef] border border-[#9aa9c7]">
+                <p className="text-xs font-semibold text-[#435a86] mb-1">
                   북테이어 큐레이터 노트
                 </p>
-                <p className="text-sm text-[#3d3834] leading-relaxed">
+                <p className="text-sm text-[#23324f] leading-relaxed">
                   {book.curatorNote}
                 </p>
               </div>
@@ -392,7 +392,7 @@ export function BookDetailModal({
                   onChange={handlePreviewTabChange}
                 />
 
-                <div className="mt-4 min-h-[104px] text-sm text-[#433d38] leading-relaxed overflow-hidden">
+                <div className="mt-4 min-h-[104px] text-sm text-[#23324f] leading-relaxed overflow-hidden">
                   <AnimatePresence mode="wait" initial={false}>
                     {activePreviewTab === 'synopsis' && (
                       <motion.div
@@ -440,7 +440,7 @@ export function BookDetailModal({
                           mass: 0.7,
                         }}
                       >
-                        <blockquote className="font-serif-kr italic text-[15px] text-[#24211f] p-4 rounded-xl bg-white border border-[#e7e1d8] leading-relaxed">
+                        <blockquote className="font-serif-kr italic text-[15px] text-[#23324f] p-4 rounded-xl bg-[#fcf9f2] border border-[#c4b393] leading-relaxed">
                           “{book.excerpt}”
                         </blockquote>
                       </motion.div>
@@ -467,7 +467,7 @@ export function BookDetailModal({
                           mass: 0.7,
                         }}
                       >
-                        <ul className="space-y-1.5 text-sm text-[#433d38]">
+                        <ul className="space-y-1.5 text-sm text-[#23324f]">
                           {book.toc.map((chapter, idx) => (
                             <motion.li
                               key={chapter}
@@ -481,9 +481,9 @@ export function BookDetailModal({
                                 damping: 28,
                                 delay: reduceMotion ? 0 : idx * 0.03,
                               }}
-                              className="flex items-center gap-2.5 py-1 border-b border-[#f0ebe3] last:border-none"
+                              className="flex items-center gap-2.5 py-1 border-b border-[#d3c4a7] last:border-none"
                             >
-                              <span className="tabular-nums text-xs text-[#8a8279] w-5">
+                              <span className="tabular-nums text-xs font-semibold text-[#435a86] w-5">
                                 0{idx + 1}
                               </span>
                               <span>{chapter}</span>
@@ -497,24 +497,24 @@ export function BookDetailModal({
               </div>
 
               {/* Purchase Controls */}
-              <div className="mt-6 pt-5 border-t border-[#e7e1d8] flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center border border-[#d8d0c5] rounded-lg bg-white h-11">
+              <div className="mt-6 pt-5 border-t border-[#c4b393] flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center border border-[#c4b393] rounded-lg bg-[#fcf9f2] h-11">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="수량 줄이기"
-                    className="w-10 h-full flex items-center justify-center text-[#5c5651] hover:text-[#24211f] cursor-pointer"
+                    className="w-10 h-full flex items-center justify-center text-[#4a5a78] hover:text-[#23324f] cursor-pointer"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="tabular-nums w-9 text-center text-sm font-semibold text-[#24211f]">
+                  <span className="tabular-nums w-9 text-center text-sm font-semibold text-[#23324f]">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                     aria-label="수량 늘리기"
-                    className="w-10 h-full flex items-center justify-center text-[#5c5651] hover:text-[#24211f] cursor-pointer"
+                    className="w-10 h-full flex items-center justify-center text-[#4a5a78] hover:text-[#23324f] cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -534,10 +534,10 @@ export function BookDetailModal({
                   transition={{
                     scale: {type: 'spring', stiffness: 500, damping: 14, mass: 0.65},
                   }}
-                  className={`flex-1 min-w-[160px] h-11 px-5 rounded-lg inline-flex items-center justify-center overflow-hidden text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] focus-visible:ring-offset-2 ${
+                  className={`flex-1 min-w-[160px] h-11 px-5 rounded-lg inline-flex items-center justify-center overflow-hidden text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45] focus-visible:ring-offset-2 ${
                     addedFeedback
-                      ? 'bg-[#2c5e43] text-white shadow-[0_4px_12px_rgba(44,94,67,0.22)]'
-                      : 'bg-[#b54949] hover:bg-[#993939] text-white'
+                      ? 'bg-[#2c5e43] text-[#fcf9f2] shadow-[0_4px_12px_rgba(44,94,67,0.22)]'
+                      : 'bg-[#d66f45] hover:bg-[#b84f27] text-[#fcf9f2]'
                   }`}
                 >
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -616,7 +616,7 @@ export function BookDetailModal({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <label
                     htmlFor="pdp-reading-status"
-                    className="text-xs font-medium text-[#6f6861] inline-flex items-center gap-1"
+                    className="text-xs font-medium text-[#4a5a78] inline-flex items-center gap-1"
                   >
                     <Bookmark className="w-3.5 h-3.5" />
                     <span>독서 상태:</span>
@@ -635,10 +635,10 @@ export function BookDetailModal({
                 </div>
 
                 {bookshelfEntry?.status === 'completed' && (
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#5c5651]">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#4a5a78]">
                     <label
                       htmlFor="pdp-finished-date"
-                      className="font-medium text-[#6f6861]"
+                      className="font-medium text-[#4a5a78]"
                     >
                       완독일 (독서 달력 반영):
                     </label>
@@ -660,7 +660,7 @@ export function BookDetailModal({
                           );
                         }
                       }}
-                      className="tabular-nums h-8 px-2.5 rounded-lg bg-white border border-[#d8d0c5] text-xs text-[#24211f] focus:outline-none focus:border-[#b54949]"
+                      className="tabular-nums h-8 px-2.5 rounded-lg bg-[#fcf9f2] border border-[#c4b393] text-xs text-[#23324f] focus:outline-none focus:border-[#d66f45]"
                     />
                   </div>
                 )}
@@ -671,17 +671,17 @@ export function BookDetailModal({
           {/* Book Reviews & Rating Section */}
           <section
             aria-labelledby="pdp-reviews-heading"
-            className="pt-8 border-t border-[#e7e1d8]"
+            className="pt-8 border-t border-[#c4b393]"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
               <div>
                 <h3
                   id="pdp-reviews-heading"
-                  className="font-serif-kr text-lg sm:text-xl font-bold text-[#1e1b19]"
+                  className="font-serif-kr text-lg sm:text-xl font-bold text-[#23324f]"
                 >
                   독자 별점 및 한 줄 리뷰
                 </h3>
-                <p className="text-xs text-[#6f6861] mt-0.5">
+                <p className="text-xs text-[#4a5a78] mt-0.5">
                   {averageRating !== null
                     ? `평균 평점 ${averageRating.toFixed(1)} / 5.0 · 총 ${reviews.length}개의 리뷰`
                     : '이 책의 첫 번째 독자 리뷰를 남겨보세요.'}
@@ -691,14 +691,14 @@ export function BookDetailModal({
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
               {/* Left: Review Submission Form */}
-              <div className="md:col-span-5 bg-white border border-[#e7e1d8] rounded-xl p-5">
+              <div className="md:col-span-5 bg-[#fcf9f2] border border-[#c4b393] rounded-xl p-5">
                 {userProfile ? (
                   <form onSubmit={handleReviewSubmit} className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#24211f]">
+                      <span className="text-xs font-semibold text-[#23324f]">
                         새 리뷰 작성하기
                       </span>
-                      <span className="text-xs text-[#6f6861]">
+                      <span className="text-xs text-[#4a5a78]">
                         {userProfile.displayName}
                       </span>
                     </div>
@@ -721,19 +721,19 @@ export function BookDetailModal({
                             onMouseEnter={() => setHoverRating(starValue)}
                             onMouseLeave={() => setHoverRating(0)}
                             onClick={() => setRating(starValue)}
-                            className="p-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] rounded"
+                            className="p-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45] rounded"
                           >
                             <Star
                               className={`w-6 h-6 transition-colors ${
                                 active
-                                  ? 'text-[#c88a2b] fill-[#c88a2b]'
-                                  : 'text-[#d8d0c5]'
+                                  ? 'text-[#b87a28] fill-[#b87a28]'
+                                  : 'text-[#d3c4a7]'
                               }`}
                             />
                           </button>
                         );
                       })}
-                      <span className="ml-2 tabular-nums text-sm font-semibold text-[#24211f]">
+                      <span className="ml-2 tabular-nums text-sm font-semibold text-[#23324f]">
                         {rating}.0
                       </span>
                     </div>
@@ -749,12 +749,12 @@ export function BookDetailModal({
                         value={comment}
                         onChange={(e) => setComment(e.target.value)}
                         placeholder="이 책을 읽고 느낀 여운이나 추천 이유를 짧게 남겨주세요. (2~400자)"
-                        className="w-full p-3 rounded-lg bg-[#fcfbfa] border border-[#e0d9ce] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+                        className="w-full p-3 rounded-lg bg-[#f3ecdd] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
                       />
                     </div>
 
                     {reviewError && (
-                      <p className="text-xs text-[#9b2c2c]">{reviewError}</p>
+                      <p className="text-xs text-[#b84f27]">{reviewError}</p>
                     )}
 
                     <LoadingSuccessButton
@@ -769,16 +769,16 @@ export function BookDetailModal({
                   </form>
                 ) : (
                   <div className="py-4 text-center space-y-3">
-                    <p className="text-sm font-medium text-[#24211f]">
+                    <p className="text-sm font-medium text-[#23324f]">
                       이 책에 대한 별점과 리뷰를 남겨보세요
                     </p>
-                    <p className="text-xs text-[#5c5651]">
+                    <p className="text-xs text-[#4a5a78]">
                       로그인 후 1~5점 별점과 짧은 서평을 작성할 수 있습니다.
                     </p>
                     <button
                       type="button"
                       onClick={onRequestAuth}
-                      className="px-4 py-2.5 rounded-lg bg-[#b54949] hover:bg-[#993939] text-white text-xs font-semibold cursor-pointer"
+                      className="px-4 py-2.5 rounded-lg bg-[#d66f45] hover:bg-[#b84f27] text-[#fcf9f2] text-xs font-semibold cursor-pointer"
                     >
                       로그인하고 리뷰 쓰기
                     </button>
@@ -789,7 +789,7 @@ export function BookDetailModal({
               {/* Right: Recent Reviews List */}
               <div className="md:col-span-7 space-y-3">
                 {reviews.length === 0 ? (
-                  <div className="bg-white border border-[#e7e1d8] rounded-xl p-6 text-sm text-[#5c5651]">
+                  <div className="bg-[#fcf9f2] border border-[#c4b393] rounded-xl p-6 text-sm text-[#4a5a78]">
                     아직 등록된 독자 리뷰가 없습니다. 첫 번째 문장을 남겨주세요.
                   </div>
                 ) : (
@@ -821,28 +821,28 @@ export function BookDetailModal({
                             stiffness: 420,
                             damping: 30,
                           }}
-                          className={`bg-white border rounded-xl p-4 transition-colors ${
+                          className={`bg-[#fcf9f2] border rounded-xl p-4 transition-colors ${
                             isEditingThis
-                              ? 'border-[#b54949] shadow-[0_4px_14px_rgba(181,73,73,0.08)]'
+                              ? 'border-[#d66f45] shadow-[0_4px_14px_rgba(214,111,69,0.14)]'
                               : isMine
-                                ? 'border-[#dfd5c8]'
-                                : 'border-[#e7e1d8]'
+                                ? 'border-[#9aa9c7]'
+                                : 'border-[#c4b393]'
                           }`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="text-xs font-semibold text-[#24211f] truncate">
+                              <span className="text-xs font-semibold text-[#23324f] truncate">
                                 {rev.authorName}
                               </span>
                               {isMine && (
-                                <span className="px-1.5 py-0.5 rounded bg-[#f4efe9] text-[10px] font-semibold text-[#7c3535] shrink-0">
+                                <span className="px-1.5 py-0.5 rounded bg-[#435a86]/12 text-[10px] font-semibold text-[#435a86] shrink-0">
                                   내 리뷰
                                 </span>
                               )}
-                              <span aria-hidden="true" className="text-[#c5bdb3]">
+                              <span aria-hidden="true" className="text-[#c4b393]">
                                 ·
                               </span>
-                              <span className="tabular-nums text-xs text-[#6f6861] shrink-0">
+                              <span className="tabular-nums text-xs text-[#4a5a78] shrink-0">
                                 {rev.updatedAtLabel}
                               </span>
                             </div>
@@ -858,8 +858,8 @@ export function BookDetailModal({
                                       key={n}
                                       className={`w-3.5 h-3.5 ${
                                         n <= rev.rating
-                                          ? 'text-[#c88a2b] fill-[#c88a2b]'
-                                          : 'text-[#e2dbd0]'
+                                          ? 'text-[#b87a28] fill-[#b87a28]'
+                                          : 'text-[#d3c4a7]'
                                       }`}
                                     />
                                   ))}
@@ -884,8 +884,8 @@ export function BookDetailModal({
                                     title={isEditingThis ? '수정 취소' : '수정'}
                                     className={`w-7 h-7 inline-flex items-center justify-center rounded-md border transition-colors cursor-pointer disabled:opacity-40 ${
                                       isEditingThis
-                                        ? 'border-[#b54949] bg-[#b54949]/10 text-[#b54949]'
-                                        : 'border-[#e7e1d8] text-[#6f6861] hover:text-[#24211f] hover:border-[#c8bfb3] hover:bg-[#f4efe9]/70'
+                                        ? 'border-[#d66f45] bg-[#fae8df] text-[#b84f27]'
+                                        : 'border-[#c4b393] text-[#4a5a78] hover:text-[#23324f] hover:border-[#435a86] hover:bg-[#e2d5bb]/80'
                                     }`}
                                   >
                                     <Pencil className="w-3.5 h-3.5" />
@@ -898,7 +898,7 @@ export function BookDetailModal({
                                     }
                                     aria-label="내 리뷰 삭제"
                                     title="삭제"
-                                    className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-[#e7e1d8] text-[#6f6861] hover:text-[#b54949] hover:border-[#b54949]/60 hover:bg-[#fdf4f4] transition-colors cursor-pointer disabled:opacity-40"
+                                    className="w-7 h-7 inline-flex items-center justify-center rounded-md border border-[#c4b393] text-[#4a5a78] hover:text-[#b84f27] hover:border-[#d66f45]/70 hover:bg-[#fae8df] transition-colors cursor-pointer disabled:opacity-40"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
@@ -933,19 +933,19 @@ export function BookDetailModal({
                                       }
                                       onMouseLeave={() => setInlineHoverRating(0)}
                                       onClick={() => setInlineRating(starValue)}
-                                      className="p-0.5 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949]"
+                                      className="p-0.5 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45]"
                                     >
                                       <Star
                                         className={`w-5 h-5 transition-colors ${
                                           active
-                                            ? 'text-[#c88a2b] fill-[#c88a2b]'
-                                            : 'text-[#d8d0c5]'
+                                            ? 'text-[#b87a28] fill-[#b87a28]'
+                                            : 'text-[#d3c4a7]'
                                         }`}
                                       />
                                     </button>
                                   );
                                 })}
-                                <span className="ml-1.5 tabular-nums text-xs font-semibold text-[#24211f]">
+                                <span className="ml-1.5 tabular-nums text-xs font-semibold text-[#23324f]">
                                   {inlineRating}.0
                                 </span>
                               </div>
@@ -956,11 +956,11 @@ export function BookDetailModal({
                                 value={inlineComment}
                                 onChange={(e) => setInlineComment(e.target.value)}
                                 placeholder="리뷰 내용을 수정해 주세요. (2~400자)"
-                                className="w-full p-2.5 rounded-lg bg-[#fcfbfa] border border-[#e0d9ce] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+                                className="w-full p-2.5 rounded-lg bg-[#f3ecdd] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
                               />
 
                               {inlineError && (
-                                <p className="text-xs text-[#9b2c2c]">
+                                <p className="text-xs text-[#b84f27]">
                                   {inlineError}
                                 </p>
                               )}
@@ -973,21 +973,21 @@ export function BookDetailModal({
                                     setEditingReviewId(null);
                                     setInlineError(null);
                                   }}
-                                  className="px-3 py-1.5 rounded-lg border border-[#d8d0c5] text-xs font-medium text-[#5c5651] hover:text-[#24211f] cursor-pointer disabled:opacity-40"
+                                  className="px-3 py-1.5 rounded-lg border border-[#c4b393] text-xs font-medium text-[#4a5a78] hover:text-[#23324f] cursor-pointer disabled:opacity-40"
                                 >
                                   취소
                                 </button>
                                 <button
                                   type="submit"
                                   disabled={isSavingInline}
-                                  className="px-3.5 py-1.5 rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                                  className="px-3.5 py-1.5 rounded-lg bg-[#435a86] hover:bg-[#33476d] text-[#fcf9f2] text-xs font-semibold cursor-pointer disabled:opacity-50"
                                 >
                                   {isSavingInline ? '저장 중...' : '수정 저장'}
                                 </button>
                               </div>
                             </form>
                           ) : (
-                            <p className="text-sm text-[#3d3834] leading-relaxed">
+                            <p className="text-sm text-[#23324f] leading-relaxed">
                               {rev.comment}
                             </p>
                           )}

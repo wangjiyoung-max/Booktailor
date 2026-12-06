@@ -278,12 +278,12 @@ export function BottomBar({activeTab, onNavigate}: BottomBarProps) {
         role="tablist"
         aria-label="주요 메뉴"
         style={{transformOrigin: 'center center'}}
-        className="relative inline-flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-[#f3eee6] border border-[#e7e1d8] select-none"
+        className="relative inline-flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-[#435a86]/12 border border-[#9aa9c7] select-none"
       >
         <span
           ref={hlRef}
           aria-hidden="true"
-          className="absolute left-0 top-1 sm:top-1.5 h-9 sm:h-10 rounded-full bg-white shadow-[0_1px_3px_rgba(36,33,31,0.08)] pointer-events-none will-change-[transform,width]"
+          className="absolute left-0 top-1 sm:top-1.5 h-9 sm:h-10 rounded-full bg-[#d66f45] shadow-[0_2px_6px_rgba(214,111,69,0.28)] pointer-events-none will-change-[transform,width]"
         />
 
         {TAB_ITEMS.map((item, idx) => {
@@ -299,10 +299,10 @@ export function BottomBar({activeTab, onNavigate}: BottomBarProps) {
               aria-selected={isSelected}
               aria-label={item.label}
               onClick={() => onNavigate(item.id)}
-              className={`relative z-[1] flex items-center h-9 sm:h-10 px-2.5 sm:px-3 rounded-full bg-transparent border-0 cursor-pointer overflow-hidden transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
+              className={`relative z-[1] flex items-center h-9 sm:h-10 px-2.5 sm:px-3 rounded-full bg-transparent border-0 cursor-pointer overflow-hidden transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45] ${
                 isSelected
-                  ? 'text-[#b54949]'
-                  : 'text-[#6f6861] hover:text-[#24211f]'
+                  ? 'text-[#fcf9f2]'
+                  : 'text-[#23324f] hover:text-[#b84f27]'
               }`}
             >
               <span

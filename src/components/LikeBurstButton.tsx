@@ -9,14 +9,14 @@ interface SpringVal {
 }
 
 const DOT_COLORS = [
-  '#ff4d6d',
-  '#ff9f0a',
-  '#ffd23f',
-  '#34d17a',
-  '#3ec9ff',
-  '#c69bff',
-  '#ff6ad5',
-  '#ff4d6d',
+  '#d66f45',
+  '#435a86',
+  '#e2d5bb',
+  '#23324f',
+  '#6b82ad',
+  '#e38d68',
+  '#d66f45',
+  '#435a86',
 ];
 
 function createSpring(
@@ -157,9 +157,9 @@ export function LikeBurstButton({
       const f = clamp(state.F.x, 0, 1);
       pathEl.style.fill =
         f > 0.005
-          ? `rgba(255, 77, 109, ${f.toFixed(3)})`
+          ? `rgba(214, 111, 69, ${f.toFixed(3)})`
           : 'transparent';
-      pathEl.style.stroke = lerpRgb([92, 86, 81], [255, 77, 109], f);
+      pathEl.style.stroke = lerpRgb([74, 90, 120], [214, 111, 69], f);
 
       const k = clamp(state.bt / 0.55, 0, 1);
       const e = 1 - Math.pow(1 - k, 3);
@@ -237,10 +237,10 @@ export function LikeBurstButton({
       onClick={onToggle}
       aria-pressed={liked}
       aria-label={`${label} (${count}명 공감${liked ? ', 선택됨' : ''})`}
-      className={`inline-flex items-center gap-2 h-9 px-3.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer select-none whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
+      className={`inline-flex items-center gap-2 h-9 px-3.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer select-none whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45] ${
         liked
-          ? 'bg-[#fff2f4] border-[#f2c2cc] text-[#b42c47]'
-          : 'bg-[#f4efe9] border-[#e0d9ce] text-[#24211f] hover:border-[#d4a5ae]'
+          ? 'bg-[#fae8df] border-[#d66f45]/55 text-[#b84f27]'
+          : 'bg-[#dce3ef] border-[#9aa9c7] text-[#23324f] hover:border-[#d66f45]/60'
       } ${className}`}
     >
       <span className="relative w-5 h-5 shrink-0 flex items-center justify-center">
@@ -258,8 +258,8 @@ export function LikeBurstButton({
           <path
             ref={pathRef}
             d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.5 7.1 4.5c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3.1 4.3 6.4-1.6 4.8-9.2 9.4-9.2 9.4z"
-            fill={liked ? '#ff4d6d' : 'transparent'}
-            stroke={liked ? '#ff4d6d' : '#5c5651'}
+            fill={liked ? '#d66f45' : 'transparent'}
+            stroke={liked ? '#d66f45' : '#4a5a78'}
             strokeWidth={1.9}
             strokeLinejoin="round"
           />

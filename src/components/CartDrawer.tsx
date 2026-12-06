@@ -364,7 +364,7 @@ export function CartDrawer({
           animate={{opacity: 1}}
           exit={{opacity: 0}}
           transition={reduceMotion ? {duration: 0} : {duration: 0.2}}
-          className="fixed inset-0 z-50 flex justify-end bg-[#1a1715]/50 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex justify-end bg-[#23324f]/50 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-label="장바구니"
@@ -380,11 +380,11 @@ export function CartDrawer({
                 ? {duration: 0}
                 : {type: 'spring', stiffness: 340, damping: 32, mass: 0.9}
             }
-            className="w-full max-w-md bg-[#fcfbfa] h-[100dvh] flex flex-col border-l border-[#e7e1d8] shadow-2xl"
+            className="w-full max-w-md bg-[#f3ecdd] h-[100dvh] flex flex-col border-l border-[#c4b393] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="px-4 sm:px-6 py-4 sm:py-5 bg-white border-b border-[#e7e1d8] flex items-center justify-between shrink-0">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 bg-[#fcf9f2] border-b border-[#c4b393] flex items-center justify-between shrink-0">
               <div className="overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.h2
@@ -401,7 +401,7 @@ export function CartDrawer({
                         ? {duration: 0}
                         : {type: 'spring', stiffness: 360, damping: 28}
                     }
-                    className="font-serif-kr text-lg font-bold text-[#1e1b19]"
+                    className="font-serif-kr text-lg font-bold text-[#23324f]"
                   >
                     {step === 'bag' && '장바구니'}
                     {step === 'checkout' && '배송 정보 입력'}
@@ -414,7 +414,7 @@ export function CartDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="장바구니 닫기"
-                className="w-9 h-9 flex items-center justify-center rounded-lg text-[#5c5651] hover:bg-[#f4efe9] cursor-pointer"
+                className="w-9 h-9 flex items-center justify-center rounded-lg text-[#4a5a78] hover:bg-[#e2d5bb] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -441,35 +441,35 @@ export function CartDrawer({
                     <p className="text-xs font-semibold text-[#2c5e43] mb-1">
                       주문번호 #{confirmedOrder.orderNumber} 확정
                     </p>
-                    <h3 className="font-serif-kr text-xl font-bold text-[#1e1b19] mb-2">
+                    <h3 className="font-serif-kr text-xl font-bold text-[#23324f] mb-2">
                       정성껏 포장하여 보내드릴게요
                     </h3>
-                    <p className="text-sm text-[#5c5651] leading-relaxed mb-6">
+                    <p className="text-sm text-[#4a5a78] leading-relaxed mb-6">
                       {confirmedOrder.recipientName}님의 소중한 책들이 곧 배송 준비를 시작합니다. 주문하신 도서는 ‘내 서재’에서도 바로 확인하실 수 있습니다.
                     </p>
 
-                    <div className="text-left bg-white border border-[#e7e1d8] rounded-xl p-4 space-y-2.5 text-sm">
+                    <div className="text-left bg-[#fcf9f2] border border-[#c4b393] rounded-xl p-4 space-y-2.5 text-sm">
                       <div className="flex justify-between gap-3">
-                        <span className="text-[#6f6861] shrink-0">배송지</span>
-                        <span className="text-[#24211f] font-medium text-right">
+                        <span className="text-[#4a5a78] shrink-0">배송지</span>
+                        <span className="text-[#23324f] font-medium text-right">
                           {confirmedOrder.address}
                         </span>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <span className="text-[#6f6861] shrink-0">요청사항</span>
-                        <span className="text-[#24211f] text-right text-xs">
+                        <span className="text-[#4a5a78] shrink-0">요청사항</span>
+                        <span className="text-[#23324f] text-right text-xs">
                           {confirmedOrder.deliveryRequest}
                         </span>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <span className="text-[#6f6861] shrink-0">결제수단</span>
-                        <span className="text-[#24211f] font-medium">
+                        <span className="text-[#4a5a78] shrink-0">결제수단</span>
+                        <span className="text-[#23324f] font-medium">
                           {confirmedOrder.paymentMethod}
                         </span>
                       </div>
-                      <div className="pt-2 border-t border-[#f0ebe3] flex justify-between">
-                        <span className="text-[#6f6861]">최종 결제금액</span>
-                        <span className="tabular-nums font-bold text-[#1e1b19]">
+                      <div className="pt-2 border-t border-[#d3c4a7] flex justify-between">
+                        <span className="text-[#4a5a78]">최종 결제금액</span>
+                        <span className="tabular-nums font-bold text-[#23324f]">
                           {formatKRW(confirmedOrder.totalAmount)}
                         </span>
                       </div>
@@ -481,7 +481,7 @@ export function CartDrawer({
                         goToStep('bag', -1);
                         onClose();
                       }}
-                      className="mt-6 w-full h-11 rounded-lg bg-[#24211f] text-white text-sm font-semibold cursor-pointer"
+                      className="mt-6 w-full h-11 rounded-lg bg-[#435a86] hover:bg-[#33476d] text-[#fcf9f2] text-sm font-semibold transition-colors cursor-pointer"
                     >
                       계속 둘러보기
                     </button>
@@ -490,13 +490,13 @@ export function CartDrawer({
               ) : detailedItems.length === 0 ? (
                 <div className="py-16 text-center">
                   <ShoppingBag
-                    className="w-10 h-10 text-[#a89f96] mx-auto mb-3"
+                    className="w-10 h-10 text-[#667591] mx-auto mb-3"
                     strokeWidth={1.5}
                   />
-                  <p className="text-base font-medium text-[#24211f]">
+                  <p className="text-base font-medium text-[#23324f]">
                     장바구니가 비어 있습니다.
                   </p>
-                  <p className="mt-1.5 text-sm text-[#5c5651]">
+                  <p className="mt-1.5 text-sm text-[#4a5a78]">
                     오늘의 무드에 맞는 한 권을 담아보세요.
                   </p>
                 </div>
@@ -514,21 +514,21 @@ export function CartDrawer({
                       className="space-y-4"
                     >
                       {/* Free Shipping Progress Gauge */}
-                      <div className="p-4 rounded-xl bg-[#f4efe9] border border-[#e7e1d8] space-y-2.5">
+                      <div className="p-4 rounded-xl bg-[#dce3ef] border border-[#9aa9c7] space-y-2.5">
                         <div className="flex items-center justify-between gap-2 text-xs">
                           {remainingForFree === 0 ? (
                             <p className="font-semibold text-[#2c5e43]">
                               무료배송 조건을 충족했습니다!
                             </p>
                           ) : (
-                            <p className="text-[#433d38]">
-                              <span className="tabular-nums font-semibold text-[#b54949]">
+                            <p className="text-[#23324f]">
+                              <span className="tabular-nums font-semibold text-[#b84f27]">
                                 {formatKRW(remainingForFree)}
                               </span>{' '}
                               더 담으시면 무료 배송
                             </p>
                           )}
-                          <span className="tabular-nums text-[11px] font-semibold text-[#6f6861] shrink-0">
+                          <span className="tabular-nums text-[11px] font-semibold text-[#4a5a78] shrink-0">
                             {shippingProgressPct}%
                           </span>
                         </div>
@@ -542,7 +542,7 @@ export function CartDrawer({
                             subtotal,
                             FREE_SHIPPING_THRESHOLD,
                           )}
-                          className="h-2.5 w-full rounded-full bg-[#e4dcd0] overflow-hidden"
+                          className="h-2.5 w-full rounded-full bg-[#435a86]/20 overflow-hidden"
                         >
                           <motion.div
                             key={openCycle}
@@ -566,12 +566,12 @@ export function CartDrawer({
                             className={`h-full rounded-full ${
                               remainingForFree === 0
                                 ? 'bg-[#2c5e43]'
-                                : 'bg-[#b54949]'
+                                : 'bg-[#d66f45]'
                             }`}
                           />
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] text-[#7b736b] tabular-nums">
+                        <div className="flex items-center justify-between text-[11px] text-[#4a5a78] tabular-nums">
                           <span>현재 {formatKRW(subtotal)}</span>
                           <span>
                             무료 배송 기준 {formatKRW(FREE_SHIPPING_THRESHOLD)}
@@ -579,10 +579,10 @@ export function CartDrawer({
                         </div>
                       </div>
 
-                      <ul className="divide-y divide-[#efe9e0]">
+                      <ul className="divide-y divide-[#d3c4a7]">
                         {detailedItems.map(({book, quantity}) => (
                           <li key={book.id} className="py-4 flex gap-4">
-                            <div className="w-16 aspect-[3/4] rounded-md overflow-hidden bg-[#f1ede6] border border-[#e7e1d8] shrink-0">
+                            <div className="w-16 aspect-[3/4] rounded-md overflow-hidden bg-[#e2d5bb] border border-[#c4b393] shrink-0">
                               <BookImage
                                 src={book.coverImage}
                                 alt={book.title}
@@ -594,10 +594,10 @@ export function CartDrawer({
                             <div className="flex-1 min-w-0 flex flex-col justify-between">
                               <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
-                                  <h3 className="text-sm font-semibold text-[#24211f] truncate">
+                                  <h3 className="text-sm font-semibold text-[#23324f] truncate">
                                     {book.title}
                                   </h3>
-                                  <p className="text-xs text-[#6f6861]">
+                                  <p className="text-xs text-[#4a5a78]">
                                     {book.author}
                                   </p>
                                 </div>
@@ -605,36 +605,36 @@ export function CartDrawer({
                                   type="button"
                                   onClick={() => onRemoveItem(book.id)}
                                   aria-label={`${book.title} 삭제`}
-                                  className="text-[#8a8279] hover:text-[#b54949] p-1 cursor-pointer"
+                                  className="text-[#667591] hover:text-[#b84f27] p-1 cursor-pointer"
                                 >
                                   <Trash2 className="w-4 h-4" />
                                 </button>
                               </div>
 
                               <div className="mt-3 flex items-center justify-between">
-                                <div className="inline-flex items-center border border-[#d8d0c5] rounded-md bg-white h-8">
+                                <div className="inline-flex items-center border border-[#c4b393] rounded-md bg-[#fcf9f2] h-8">
                                   <button
                                     type="button"
                                     onClick={() => onUpdateQuantity(book.id, -1)}
                                     aria-label="수량 감소"
-                                    className="w-7 h-full flex items-center justify-center text-[#5c5651] cursor-pointer"
+                                    className="w-7 h-full flex items-center justify-center text-[#4a5a78] cursor-pointer"
                                   >
                                     <Minus className="w-3.5 h-3.5" />
                                   </button>
-                                  <span className="tabular-nums w-7 text-center text-xs font-semibold">
+                                  <span className="tabular-nums w-7 text-center text-xs font-semibold text-[#23324f]">
                                     {quantity}
                                   </span>
                                   <button
                                     type="button"
                                     onClick={() => onUpdateQuantity(book.id, 1)}
                                     aria-label="수량 증가"
-                                    className="w-7 h-full flex items-center justify-center text-[#5c5651] cursor-pointer"
+                                    className="w-7 h-full flex items-center justify-center text-[#4a5a78] cursor-pointer"
                                   >
                                     <Plus className="w-3.5 h-3.5" />
                                   </button>
                                 </div>
 
-                                <span className="tabular-nums text-sm font-bold text-[#1e1b19]">
+                                <span className="tabular-nums text-sm font-bold text-[#23324f]">
                                   {formatKRW(book.price * quantity)}
                                 </span>
                               </div>
@@ -661,7 +661,7 @@ export function CartDrawer({
                       <div>
                         <label
                           htmlFor="checkout-name"
-                          className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                          className="block text-xs font-medium text-[#4a5a78] mb-1.5"
                         >
                           받으실 분 성함
                         </label>
@@ -672,7 +672,7 @@ export function CartDrawer({
                           value={recipientName}
                           onChange={(e) => setRecipientName(e.target.value)}
                           placeholder="홍길동"
-                          className="w-full h-11 px-3.5 rounded-lg bg-white border border-[#d8d0c5] text-sm focus:outline-none focus:border-[#b54949]"
+                          className="w-full h-11 px-3.5 rounded-lg bg-[#fcf9f2] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
                         />
                       </div>
 
@@ -680,11 +680,11 @@ export function CartDrawer({
                         <div className="flex items-center justify-between mb-1.5">
                           <label
                             htmlFor="checkout-phone"
-                            className="block text-xs font-medium text-[#5c5651]"
+                            className="block text-xs font-medium text-[#4a5a78]"
                           >
                             연락처
                           </label>
-                          <span className="text-[11px] text-[#8a8279]">
+                          <span className="text-[11px] text-[#667591]">
                             숫자만 입력
                           </span>
                         </div>
@@ -700,7 +700,7 @@ export function CartDrawer({
                             setPhone(sanitizePhoneDigits(e.target.value))
                           }
                           placeholder="01012345678"
-                          className="tabular-nums w-full h-11 px-3.5 rounded-lg bg-white border border-[#d8d0c5] text-sm focus:outline-none focus:border-[#b54949]"
+                          className="tabular-nums w-full h-11 px-3.5 rounded-lg bg-[#fcf9f2] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
                         />
                       </div>
 
@@ -708,11 +708,11 @@ export function CartDrawer({
                         <div className="flex items-center justify-between mb-1.5">
                           <label
                             htmlFor="checkout-road-address"
-                            className="block text-xs font-medium text-[#5c5651]"
+                            className="block text-xs font-medium text-[#4a5a78]"
                           >
                             배송 주소 (도로명 · 지번)
                           </label>
-                          <span className="text-[11px] text-[#8a8279]">
+                          <span className="text-[11px] text-[#667591]">
                             지번은 숫자·‘-’만 입력
                           </span>
                         </div>
@@ -727,7 +727,7 @@ export function CartDrawer({
                             }
                             placeholder="서울시 마포구 연남로"
                             aria-label="도로명 또는 동 주소"
-                            className="col-span-7 h-11 px-3 rounded-lg bg-white border border-[#d8d0c5] text-sm focus:outline-none focus:border-[#b54949]"
+                            className="col-span-7 h-11 px-3 rounded-lg bg-[#fcf9f2] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
                           />
                           <input
                             id="checkout-lot-number"
@@ -741,7 +741,7 @@ export function CartDrawer({
                             }
                             placeholder="123-45"
                             aria-label="지번 번호"
-                            className="col-span-5 tabular-nums h-11 px-3 rounded-lg bg-white border border-[#d8d0c5] text-sm focus:outline-none focus:border-[#b54949]"
+                            className="col-span-5 tabular-nums h-11 px-3 rounded-lg bg-[#fcf9f2] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
                           />
                         </div>
                       </div>
@@ -749,14 +749,14 @@ export function CartDrawer({
                       {formError && (
                         <p
                           role="alert"
-                          className="text-xs font-medium text-[#b54949] bg-[#fdf3f2] border border-[#efd4d1] rounded-lg px-3 py-2"
+                          className="text-xs font-medium text-[#b84f27] bg-[#fae8df] border border-[#d66f45]/45 rounded-lg px-3 py-2"
                         >
                           {formError}
                         </p>
                       )}
 
-                      <div className="p-4 rounded-xl bg-[#f4efe9] border border-[#e7e1d8] text-xs text-[#4a443e] space-y-1">
-                        <p className="font-semibold text-[#24211f]">
+                      <div className="p-4 rounded-xl bg-[#e2d5bb] border border-[#c4b393] text-xs text-[#4a5a78] space-y-1">
+                        <p className="font-semibold text-[#23324f]">
                           담긴 도서 ({detailedItems.length}종)
                         </p>
                         {detailedItems.map(({book, quantity}) => (
@@ -789,26 +789,26 @@ export function CartDrawer({
                       {/* 1. Order Sheet (Ordered Books) */}
                       <section
                         aria-labelledby="payment-order-sheet-heading"
-                        className="bg-white border border-[#e7e1d8] rounded-xl p-4 space-y-3"
+                        className="bg-[#fcf9f2] border border-[#c4b393] rounded-xl p-4 space-y-3"
                       >
                         <div className="flex items-center justify-between">
                           <h3
                             id="payment-order-sheet-heading"
-                            className="text-xs font-semibold text-[#24211f]"
+                            className="text-xs font-semibold text-[#23324f]"
                           >
                             주문서
                           </h3>
-                          <span className="tabular-nums text-[11px] text-[#6f6861]">
+                          <span className="tabular-nums text-[11px] text-[#4a5a78]">
                             총 {detailedItems.reduce((s, d) => s + d.quantity, 0)}권
                           </span>
                         </div>
-                        <ul className="divide-y divide-[#f2ece3]">
+                        <ul className="divide-y divide-[#d3c4a7]">
                           {detailedItems.map(({book, quantity}) => (
                             <li
                               key={book.id}
                               className="py-2.5 first:pt-0 last:pb-0 flex items-center gap-3"
                             >
-                              <div className="w-10 aspect-[3/4] rounded overflow-hidden bg-[#f1ede6] border border-[#e7e1d8] shrink-0">
+                              <div className="w-10 aspect-[3/4] rounded overflow-hidden bg-[#e2d5bb] border border-[#c4b393] shrink-0">
                                 <BookImage
                                   src={book.coverImage}
                                   alt={book.title}
@@ -818,14 +818,14 @@ export function CartDrawer({
                                 />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <p className="text-xs font-semibold text-[#24211f] truncate">
+                                <p className="text-xs font-semibold text-[#23324f] truncate">
                                   {book.title}
                                 </p>
-                                <p className="text-[11px] text-[#6f6861] truncate">
+                                <p className="text-[11px] text-[#4a5a78] truncate">
                                   {book.author} · {quantity}권
                                 </p>
                               </div>
-                              <span className="tabular-nums text-xs font-bold text-[#1e1b19] shrink-0">
+                              <span className="tabular-nums text-xs font-bold text-[#23324f] shrink-0">
                                 {formatKRW(book.price * quantity)}
                               </span>
                             </li>
@@ -836,34 +836,34 @@ export function CartDrawer({
                       {/* 2. Read-only Shipping Information */}
                       <section
                         aria-labelledby="payment-shipping-info-heading"
-                        className="bg-[#f4efe9]/85 border border-[#e7e1d8] rounded-xl p-4 space-y-2.5"
+                        className="bg-[#e2d5bb]/85 border border-[#c4b393] rounded-xl p-4 space-y-2.5"
                       >
                         <h3
                           id="payment-shipping-info-heading"
-                          className="text-xs font-semibold text-[#24211f]"
+                          className="text-xs font-semibold text-[#23324f]"
                         >
                           배송 정보
                         </h3>
                         <dl className="space-y-1.5 text-xs">
                           <div className="flex justify-between gap-3">
-                            <dt className="text-[#6f6861] shrink-0">
+                            <dt className="text-[#4a5a78] shrink-0">
                               받으실 분
                             </dt>
-                            <dd className="text-[#24211f] font-medium text-right">
+                            <dd className="text-[#23324f] font-medium text-right">
                               {recipientName}
                             </dd>
                           </div>
                           <div className="flex justify-between gap-3">
-                            <dt className="text-[#6f6861] shrink-0">연락처</dt>
-                            <dd className="tabular-nums text-[#24211f] font-medium text-right">
+                            <dt className="text-[#4a5a78] shrink-0">연락처</dt>
+                            <dd className="tabular-nums text-[#23324f] font-medium text-right">
                               {phone}
                             </dd>
                           </div>
                           <div className="flex justify-between gap-3">
-                            <dt className="text-[#6f6861] shrink-0">
+                            <dt className="text-[#4a5a78] shrink-0">
                               배송 주소
                             </dt>
-                            <dd className="text-[#24211f] font-medium text-right">
+                            <dd className="text-[#23324f] font-medium text-right">
                               {roadAddress.trim()} {lotNumber.trim()}
                             </dd>
                           </div>
@@ -874,7 +874,7 @@ export function CartDrawer({
                       <section className="space-y-1.5">
                         <label
                           htmlFor="delivery-request-select"
-                          className="block text-xs font-semibold text-[#24211f]"
+                          className="block text-xs font-semibold text-[#23324f]"
                         >
                           배송요청사항
                         </label>
@@ -891,25 +891,25 @@ export function CartDrawer({
                       </section>
 
                       {/* 4. Final Payment Amount Summary */}
-                      <section className="bg-white border border-[#e7e1d8] rounded-xl p-4 space-y-2 text-xs">
-                        <h3 className="font-semibold text-[#24211f]">
+                      <section className="bg-[#fcf9f2] border border-[#c4b393] rounded-xl p-4 space-y-2 text-xs">
+                        <h3 className="font-semibold text-[#23324f]">
                           최종 결제금액
                         </h3>
-                        <div className="flex justify-between text-[#5c5651]">
+                        <div className="flex justify-between text-[#4a5a78]">
                           <span>도서 금액</span>
                           <span className="tabular-nums">
                             {formatKRW(subtotal)}
                           </span>
                         </div>
-                        <div className="flex justify-between text-[#5c5651]">
+                        <div className="flex justify-between text-[#4a5a78]">
                           <span>배송비</span>
                           <span className="tabular-nums">
                             {shipping === 0 ? '무료' : formatKRW(shipping)}
                           </span>
                         </div>
-                        <div className="pt-2 border-t border-[#f0ebe3] flex justify-between text-sm font-bold text-[#1e1b19]">
+                        <div className="pt-2 border-t border-[#d3c4a7] flex justify-between text-sm font-bold text-[#23324f]">
                           <span>총 결제 금액</span>
-                          <span className="tabular-nums text-[#b54949]">
+                          <span className="tabular-nums text-[#b84f27]">
                             {formatKRW(total)}
                           </span>
                         </div>
@@ -917,7 +917,7 @@ export function CartDrawer({
 
                       {/* 5. Payment Method */}
                       <section className="space-y-2">
-                        <h3 className="text-xs font-semibold text-[#24211f]">
+                        <h3 className="text-xs font-semibold text-[#23324f]">
                           결제수단
                         </h3>
                         <div
@@ -939,8 +939,8 @@ export function CartDrawer({
                                 }}
                                 className={`h-10 px-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                                   active
-                                    ? 'bg-[#fdf6f5] border-[#b54949] text-[#b54949] font-semibold'
-                                    : 'bg-white border-[#d8d0c5] text-[#433d38] hover:border-[#b54949]/60'
+                                    ? 'bg-[#fae8df] border-[#d66f45] text-[#b84f27] font-semibold'
+                                    : 'bg-[#fcf9f2] border-[#c4b393] text-[#23324f] hover:border-[#d66f45]/70'
                                 }`}
                               >
                                 {method}
@@ -948,7 +948,7 @@ export function CartDrawer({
                             );
                           })}
                         </div>
-                        <p className="text-[11px] text-[#7b736b]">
+                        <p className="text-[11px] text-[#4a5a78]">
                           {isEasyPayMethod(paymentMethod)
                             ? `${paymentMethod} 결제로 주문이 진행됩니다.`
                             : `${paymentMethod} 일반 결제로 주문이 확정됩니다.`}
@@ -956,11 +956,11 @@ export function CartDrawer({
                       </section>
 
                       {/* 6. Privacy Collection & Usage Agreement */}
-                      <section className="bg-white border border-[#e7e1d8] rounded-xl p-4 space-y-3">
-                        <h3 className="text-xs font-semibold text-[#24211f]">
+                      <section className="bg-[#fcf9f2] border border-[#c4b393] rounded-xl p-4 space-y-3">
+                        <h3 className="text-xs font-semibold text-[#23324f]">
                           개인정보 수집 및 이용 안내
                         </h3>
-                        <div className="text-[11px] leading-relaxed text-[#5c5651] bg-[#faf8f4] border border-[#eee8de] rounded-lg p-3 space-y-1">
+                        <div className="text-[11px] leading-relaxed text-[#4a5a78] bg-[#f3ecdd] border border-[#d3c4a7] rounded-lg p-3 space-y-1">
                           <p>
                             · 수집 항목: 수령인 성함, 연락처, 배송 주소, 결제 정보
                           </p>
@@ -983,11 +983,11 @@ export function CartDrawer({
                               setAgreedPrivacy(e.target.checked);
                               if (e.target.checked) setFormError(null);
                             }}
-                            className="w-4 h-4 accent-[#b54949] rounded cursor-pointer"
+                            className="w-4 h-4 accent-[#d66f45] rounded cursor-pointer"
                           />
-                          <span className="text-xs font-medium text-[#24211f]">
+                          <span className="text-xs font-medium text-[#23324f]">
                             개인정보 수집 및 이용 안내에 동의합니다{' '}
-                            <span className="text-[#b54949]">(필수)</span>
+                            <span className="text-[#b84f27]">(필수)</span>
                           </span>
                         </label>
                       </section>
@@ -995,7 +995,7 @@ export function CartDrawer({
                       {formError && (
                         <p
                           role="alert"
-                          className="text-xs font-medium text-[#b54949] bg-[#fdf3f2] border border-[#efd4d1] rounded-lg px-3 py-2"
+                          className="text-xs font-medium text-[#b84f27] bg-[#fae8df] border border-[#d66f45]/45 rounded-lg px-3 py-2"
                         >
                           {formError}
                         </p>
@@ -1008,19 +1008,19 @@ export function CartDrawer({
 
             {/* Footer Totals & Checkout CTA */}
             {detailedItems.length > 0 && step !== 'confirmed' && (
-              <div className="p-4 sm:p-6 bg-white border-t border-[#e7e1d8] space-y-3 sm:space-y-4 shrink-0">
+              <div className="p-4 sm:p-6 bg-[#fcf9f2] border-t border-[#c4b393] space-y-3 sm:space-y-4 shrink-0">
                 <div className="space-y-1.5 text-sm">
-                  <div className="flex justify-between text-[#5c5651]">
+                  <div className="flex justify-between text-[#4a5a78]">
                     <span>도서 금액</span>
                     <span className="tabular-nums">{formatKRW(subtotal)}</span>
                   </div>
-                  <div className="flex justify-between text-[#5c5651]">
+                  <div className="flex justify-between text-[#4a5a78]">
                     <span>배송비</span>
                     <span className="tabular-nums">
                       {shipping === 0 ? '무료' : formatKRW(shipping)}
                     </span>
                   </div>
-                  <div className="pt-2 border-t border-[#f0ebe3] flex justify-between text-base font-bold text-[#1e1b19]">
+                  <div className="pt-2 border-t border-[#d3c4a7] flex justify-between text-base font-bold text-[#23324f]">
                     <span>총 결제 금액</span>
                     <span className="tabular-nums">{formatKRW(total)}</span>
                   </div>
@@ -1066,7 +1066,7 @@ export function CartDrawer({
                           }
                           goToStep('checkout', 1);
                         }}
-                        className="w-full h-12 rounded-lg bg-[#b54949] hover:bg-[#993939] text-white text-[15px] font-semibold transition-colors cursor-pointer"
+                        className="w-full h-12 rounded-lg bg-[#d66f45] hover:bg-[#b84f27] text-[#fcf9f2] text-[15px] font-semibold transition-colors cursor-pointer"
                       >
                         주문하기
                       </button>
@@ -1091,14 +1091,14 @@ export function CartDrawer({
                       <button
                         type="button"
                         onClick={() => goToStep('bag', -1)}
-                        className="h-12 px-4 rounded-full border border-[#d8d0c5] text-sm font-medium text-[#4a443e] hover:border-[#24211f] transition-colors cursor-pointer"
+                        className="h-12 px-4 rounded-full border border-[#c4b393] text-sm font-medium text-[#4a5a78] hover:border-[#23324f] hover:text-[#23324f] transition-colors cursor-pointer"
                       >
                         이전
                       </button>
                       <button
                         type="submit"
                         form="checkout-form"
-                        className="flex-1 h-12 rounded-full bg-[#b54949] hover:bg-[#993939] text-white text-[15px] font-semibold transition-colors cursor-pointer"
+                        className="flex-1 h-12 rounded-full bg-[#d66f45] hover:bg-[#b84f27] text-[#fcf9f2] text-[15px] font-semibold transition-colors cursor-pointer"
                       >
                         주문서 확인 및 결제
                       </button>
@@ -1121,7 +1121,7 @@ export function CartDrawer({
                       className="space-y-2"
                     >
                       {!agreedPrivacy && (
-                        <p className="text-[11px] text-center text-[#8a8279]">
+                        <p className="text-[11px] text-center text-[#667591]">
                           개인정보 수집 및 이용 안내에 동의하면 결제를 진행할 수 있습니다.
                         </p>
                       )}
@@ -1130,7 +1130,7 @@ export function CartDrawer({
                           type="button"
                           disabled={checkoutMotion.phase !== 'idle'}
                           onClick={() => goToStep('checkout', -1)}
-                          className="h-12 px-4 rounded-full border border-[#d8d0c5] text-sm font-medium text-[#4a443e] hover:border-[#24211f] transition-colors cursor-pointer disabled:opacity-40"
+                          className="h-12 px-4 rounded-full border border-[#c4b393] text-sm font-medium text-[#4a5a78] hover:border-[#23324f] hover:text-[#23324f] transition-colors cursor-pointer disabled:opacity-40"
                         >
                           이전
                         </button>

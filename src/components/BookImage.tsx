@@ -13,7 +13,7 @@ export function BookImage({
   src,
   alt,
   title,
-  tone = '#6b655e',
+  tone = '#435a86',
   className = '',
 }: BookImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -23,7 +23,7 @@ export function BookImage({
       <div
         className={`flex flex-col items-center justify-center p-6 text-center select-none ${className}`}
         style={{
-          background: `linear-gradient(155deg, ${tone} 0%, #2c2724 100%)`,
+          background: `linear-gradient(155deg, ${tone} 0%, #23324f 100%)`,
         }}
         role="img"
         aria-label={alt}

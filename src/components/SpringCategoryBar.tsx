@@ -347,8 +347,8 @@ export function SpringCategoryBar<T extends string>({
       onPointerLeave={clearHover}
       className={`relative flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full w-fit select-none ${
         isMood
-          ? 'p-1.5 bg-[#f4efe9] border border-[#e7e1d8] rounded-full'
-          : 'p-1 bg-[#f1ede6] rounded-xl'
+          ? 'p-1.5 bg-[#435a86]/12 border border-[#9aa9c7] rounded-full'
+          : 'p-1 bg-[#e2d5bb] border border-[#c4b393] rounded-xl'
       } ${className}`}
     >
       {/* Directional stretchy hover pill */}
@@ -357,8 +357,8 @@ export function SpringCategoryBar<T extends string>({
         aria-hidden="true"
         className={`absolute left-0 pointer-events-none ${
           isMood
-            ? 'top-1.5 bottom-1.5 rounded-full bg-white/80'
-            : 'top-1 bottom-1 rounded-lg bg-white/55'
+            ? 'top-1.5 bottom-1.5 rounded-full bg-[#fcf9f2]/80'
+            : 'top-1 bottom-1 rounded-lg bg-[#fcf9f2]/75'
         }`}
         style={{opacity: 0, willChange: 'transform, width, opacity'}}
       />
@@ -369,8 +369,8 @@ export function SpringCategoryBar<T extends string>({
         aria-hidden="true"
         className={`absolute left-0 pointer-events-none ${
           isMood
-            ? 'top-1.5 bottom-1.5 rounded-full bg-[#b54949] shadow-[0_2px_8px_rgba(181,73,73,0.22)]'
-            : 'top-1 bottom-1 rounded-lg bg-white shadow-[0_1px_3px_rgba(36,33,31,0.08)]'
+            ? 'top-1.5 bottom-1.5 rounded-full bg-[#d66f45] shadow-[0_2px_8px_rgba(214,111,69,0.3)]'
+            : 'top-1 bottom-1 rounded-lg bg-[#d66f45] shadow-[0_2px_6px_rgba(214,111,69,0.26)]'
         }`}
         style={{willChange: 'transform, width'}}
       />
@@ -406,17 +406,17 @@ export function SpringCategoryBar<T extends string>({
               });
             }}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`relative z-10 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54949] ${
+            className={`relative z-10 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d66f45] ${
               isMood
                 ? `px-4 py-2 min-h-[38px] rounded-full text-sm font-medium ${
                     isActive
-                      ? 'text-white font-semibold'
-                      : 'text-[#3d3834] hover:text-[#24211f]'
+                      ? 'text-[#fcf9f2] font-semibold'
+                      : 'text-[#23324f] hover:text-[#b84f27]'
                   }`
                 : `px-3.5 py-1.5 rounded-lg text-xs font-medium ${
                     isActive
-                      ? 'text-[#24211f] font-semibold'
-                      : 'text-[#5c5651] hover:text-[#24211f]'
+                      ? 'text-[#fcf9f2] font-semibold'
+                      : 'text-[#23324f] hover:text-[#b84f27]'
                   }`
             }`}
           >

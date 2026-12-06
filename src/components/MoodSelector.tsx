@@ -23,7 +23,7 @@ export function MoodSelector({selectedMood, onSelectMood}: MoodSelectorProps) {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
         <h2
           id="mood-selector-heading"
-          className="font-serif-kr text-lg md:text-xl font-bold text-[#24211f]"
+          className="font-serif-kr text-lg md:text-xl font-bold text-[#23324f]"
         >
           오늘의 무드 셀렉터
         </h2>
@@ -35,7 +35,7 @@ export function MoodSelector({selectedMood, onSelectMood}: MoodSelectorProps) {
               animate={{opacity: 1, y: 0}}
               exit={{opacity: 0, y: -4}}
               transition={{type: 'spring', stiffness: 420, damping: 32}}
-              className="text-xs sm:text-sm text-[#5c5651]"
+              className="text-xs sm:text-sm text-[#4a5a78]"
             >
               {activeOption.description}
             </motion.p>

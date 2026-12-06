@@ -257,7 +257,7 @@ export function LibraryView({
 
   if (!authReady) {
     return (
-      <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-16 text-center text-sm text-[#5c5651]">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-10 py-16 text-center text-sm text-[#4a5a78]">
         서재 정보를 불러오는 중입니다...
       </div>
     );
@@ -271,16 +271,16 @@ export function LibraryView({
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 md:py-14 space-y-10 md:space-y-12">
       {/* User Profile & Account Section */}
       {!userProfile ? (
-        <section className="bg-white border border-[#e7e1d8] rounded-2xl p-5 sm:p-10 space-y-6">
+        <section className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-5 sm:p-10 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-xl">
-              <p className="text-xs font-medium text-[#7c3535] mb-1.5">
+              <p className="inline-block px-2 py-0.5 rounded bg-[#dce3ef] text-xs font-semibold text-[#435a86] mb-1.5">
                 Booktailor 마이페이지 · 내 서재
               </p>
-              <h1 className="font-serif-kr text-2xl sm:text-3xl font-bold text-[#1e1b19] text-balance">
+              <h1 className="font-serif-kr text-2xl sm:text-3xl font-bold text-[#23324f] text-balance">
                 로그인하고 나만의 프로필과 독서 취향을 관리하세요
               </h1>
-              <p className="mt-2 text-sm text-[#5c5651] leading-relaxed">
+              <p className="mt-2 text-sm text-[#4a5a78] leading-relaxed">
                 회원가입 및 로그인 후 개인 정보(닉네임, 한 줄 소개, 기본 배송지)와 독서 취향(선호 장르, 독서 무드, 독서 호흡, 월간 목표), 나만의 서재와 별점 리뷰를 안전하게 관리할 수 있습니다.
               </p>
             </div>
@@ -289,7 +289,7 @@ export function LibraryView({
               <button
                 type="button"
                 onClick={() => onOpenAuth('login')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-[#24211f] hover:bg-[#3a3531] text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-[#435a86] hover:bg-[#33476d] text-[#fcf9f2] text-sm font-semibold cursor-pointer whitespace-nowrap"
               >
                 <LogIn className="w-4 h-4" />
                 <span>로그인</span>
@@ -297,7 +297,7 @@ export function LibraryView({
               <button
                 type="button"
                 onClick={() => onOpenAuth('signup')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-[#b54949] hover:bg-[#993939] text-white text-sm font-semibold cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-[#d66f45] hover:bg-[#b84f27] text-[#fcf9f2] text-sm font-semibold cursor-pointer whitespace-nowrap"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>회원가입</span>
@@ -305,10 +305,10 @@ export function LibraryView({
             </div>
           </div>
 
-          <div className="pt-5 border-t border-[#efe9e0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="pt-5 border-t border-[#d3c4a7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-[#6f6861]">나의 독서 성향</p>
-              <p className="text-sm font-semibold text-[#24211f] mt-0.5">
+              <p className="text-xs font-medium text-[#4a5a78]">나의 독서 성향</p>
+              <p className="text-sm font-semibold text-[#23324f] mt-0.5">
                 {persona
                   ? `${persona.title} — ${persona.subtitle}`
                   : '아직 독서 성향 진단을 완료하지 않으셨습니다.'}
@@ -317,7 +317,7 @@ export function LibraryView({
             <button
               type="button"
               onClick={persona ? onRetakeTest : onStartTest}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-lg border border-[#d8d0c5] text-xs font-semibold text-[#24211f] hover:border-[#b54949] hover:text-[#b54949] cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-lg border border-[#c4b393] text-xs font-semibold text-[#23324f] hover:border-[#d66f45] hover:text-[#b84f27] cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>
@@ -327,128 +327,134 @@ export function LibraryView({
           </div>
         </section>
       ) : (
-        <section className="bg-white border border-[#e7e1d8] rounded-2xl p-5 sm:p-8 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#6f6861]">
-                <span className="font-semibold text-[#7c3535]">
-                  마이페이지 · 회원 프로필
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{userProfile.email}</span>
-                {persona && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>독서 성향: {persona.title}</span>
-                  </>
-                )}
-              </div>
-              <h1 className="font-serif-kr text-2xl sm:text-3xl font-bold text-[#1e1b19]">
-                {userProfile.displayName}님의 마이페이지
+        <section className="bg-[#fcf9f2] border border-[#c4b393] rounded-3xl p-5 sm:p-8 space-y-6">
+          {/* Top-right Logout Action */}
+          <div className="flex justify-end -mt-1 -mb-2">
+            <button
+              type="button"
+              onClick={() => void onSignOut()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium text-[#4a5a78] hover:text-[#b84f27] hover:bg-[#e2d5bb]/70 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <LogOut className="w-3.5 h-3.5 shrink-0" />
+              <span>로그아웃</span>
+            </button>
+          </div>
+
+          {/* Main Profile Header + 2+1 Action Cluster */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2.5 max-w-xl">
+              <h1 className="font-serif-kr text-2xl sm:text-3xl font-bold text-[#23324f] leading-snug">
+                {userProfile.displayName}님의
+                <br />
+                마이페이지
               </h1>
+
               {userProfile.bio ? (
-                <p className="text-sm text-[#4a443e] leading-relaxed">
+                <p className="text-sm text-[#4a5a78] leading-relaxed">
                   {userProfile.bio}
                 </p>
               ) : (
-                <p className="text-sm text-[#8a8279]">
-                  한 줄 소개를 등록해 나만의 독서 프로필을 완성해 보세요.
-                </p>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              {!isEditingProfile && (
                 <button
                   type="button"
                   onClick={handleOpenProfileEditor}
-                  className="px-4 py-2.5 min-h-[40px] rounded-lg border border-[#d8d0c5] text-xs font-semibold text-[#24211f] hover:border-[#b54949] hover:text-[#b54949] cursor-pointer whitespace-nowrap"
+                  className="block text-left text-sm text-[#667591] hover:text-[#b84f27] transition-colors cursor-pointer"
                 >
-                  개인 정보 · 취향 수정
+                  한 줄 소개를 등록해보세요.
                 </button>
               )}
-              {persona ? (
-                <>
+
+              <p className="text-sm text-[#4a5a78]">
+                <span>독서 성향 - </span>
+                <span className="font-semibold text-[#23324f]">
+                  {persona ? persona.title : '아직 진단 전'}
+                </span>
+              </p>
+            </div>
+
+            <div className="w-full md:w-auto flex flex-col gap-2.5 shrink-0">
+              <div className="flex items-center gap-2.5 w-full">
+                <button
+                  type="button"
+                  onClick={() =>
+                    isEditingProfile
+                      ? setIsEditingProfile(false)
+                      : handleOpenProfileEditor()
+                  }
+                  className={`flex-1 px-4 py-2.5 min-h-[42px] rounded-xl border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    isEditingProfile
+                      ? 'border-[#d66f45] bg-[#fae8df] text-[#b84f27]'
+                      : 'border-[#c4b393] bg-[#fcf9f2] text-[#23324f] hover:border-[#d66f45] hover:text-[#b84f27]'
+                  }`}
+                >
+                  {isEditingProfile ? '수정 닫기' : '개인정보 · 취향 수정'}
+                </button>
+
+                {persona && (
                   <button
                     type="button"
                     onClick={onStartTest}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-lg border border-[#d8d0c5] text-xs font-semibold text-[#24211f] hover:border-[#b54949] hover:text-[#b54949] cursor-pointer whitespace-nowrap"
+                    className="px-4 py-2.5 min-h-[42px] rounded-xl border border-[#c4b393] bg-[#fcf9f2] text-xs font-semibold text-[#23324f] hover:border-[#d66f45] hover:text-[#b84f27] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <span>성향 리포트</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    성향 리포트
                   </button>
-                  <button
-                    type="button"
-                    onClick={onRetakeTest}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-lg bg-[#b54949] hover:bg-[#993939] text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>성향 테스트 다시 진단하기</span>
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onStartTest}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-lg bg-[#b54949] hover:bg-[#993939] text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
-                >
-                  <span>성향 테스트 시작하기</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              )}
+                )}
+              </div>
+
               <button
                 type="button"
-                onClick={() => void onSignOut()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-lg text-xs font-medium text-[#5c5651] hover:text-[#b54949] hover:bg-[#f4efe9] cursor-pointer whitespace-nowrap"
+                onClick={persona ? onRetakeTest : onStartTest}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#d66f45] hover:bg-[#b84f27] text-[#fcf9f2] text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>로그아웃</span>
+                <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  {persona ? '성향 테스트 다시 진단하기' : '성향 테스트 시작하기'}
+                </span>
               </button>
             </div>
           </div>
 
           {!isEditingProfile ? (
-            <div className="pt-6 border-t border-[#efe9e0] grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="pt-6 border-t border-[#d3c4a7] grid grid-cols-1 md:grid-cols-2 gap-5">
               {/* Personal Information Summary */}
-              <div className="bg-[#fcfbfa] border border-[#ece6dc] rounded-xl p-5 space-y-3">
+              <div className="bg-[#f3ecdd] border border-[#c4b393] rounded-2xl p-5 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold text-[#7c3535] tracking-wide uppercase">
+                  <h2 className="text-xs font-semibold text-[#b84f27] tracking-wide uppercase">
                     개인 정보
                   </h2>
                   <button
                     type="button"
                     onClick={handleOpenProfileEditor}
-                    className="text-xs font-medium text-[#5c5651] hover:text-[#b54949] cursor-pointer"
+                    className="text-xs font-medium text-[#4a5a78] hover:text-[#b84f27] cursor-pointer"
                   >
                     수정
                   </button>
                 </div>
                 <dl className="space-y-2.5 text-sm">
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#6f6861] shrink-0">닉네임</dt>
-                    <dd className="text-[#24211f] font-medium text-right">
+                    <dt className="text-[#4a5a78] shrink-0">닉네임</dt>
+                    <dd className="text-[#23324f] font-medium text-right">
                       {userProfile.displayName}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#6f6861] shrink-0">이메일</dt>
-                    <dd className="text-[#24211f] text-right truncate">
+                    <dt className="text-[#4a5a78] shrink-0">이메일</dt>
+                    <dd className="text-[#23324f] text-right truncate">
                       {userProfile.email}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#6f6861] shrink-0">연락처</dt>
-                    <dd className="tabular-nums text-[#24211f] text-right">
+                    <dt className="text-[#4a5a78] shrink-0">연락처</dt>
+                    <dd className="tabular-nums text-[#23324f] text-right">
                       {userProfile.phone || (
-                        <span className="text-[#8a8279]">미등록</span>
+                        <span className="text-[#667591]">미등록</span>
                       )}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#6f6861] shrink-0">기본 배송지</dt>
-                    <dd className="text-[#24211f] text-right min-w-0 break-words">
+                    <dt className="text-[#4a5a78] shrink-0">기본 배송지</dt>
+                    <dd className="text-[#23324f] text-right min-w-0 break-words">
                       {userProfile.defaultAddress || (
-                        <span className="text-[#8a8279]">
+                        <span className="text-[#667591]">
                           미등록 (주문 시 자동 입력 가능)
                         </span>
                       )}
@@ -458,49 +464,49 @@ export function LibraryView({
               </div>
 
               {/* Reading Preferences Summary */}
-              <div className="bg-[#fcfbfa] border border-[#ece6dc] rounded-xl p-5 space-y-3">
+              <div className="bg-[#f3ecdd] border border-[#c4b393] rounded-2xl p-5 sm:p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold text-[#7c3535] tracking-wide uppercase">
+                  <h2 className="text-xs font-semibold text-[#b84f27] tracking-wide uppercase">
                     독서 취향 · 목표
                   </h2>
                   <button
                     type="button"
                     onClick={handleOpenProfileEditor}
-                    className="text-xs font-medium text-[#5c5651] hover:text-[#b54949] cursor-pointer"
+                    className="text-xs font-medium text-[#4a5a78] hover:text-[#b84f27] cursor-pointer"
                   >
                     설정
                   </button>
                 </div>
                 <dl className="space-y-2.5 text-sm">
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#6f6861] shrink-0">선호 장르</dt>
-                    <dd className="text-[#24211f] text-right min-w-0 break-words">
+                    <dt className="text-[#4a5a78] shrink-0">선호 장르</dt>
+                    <dd className="text-[#23324f] text-right min-w-0 break-words">
                       {userProfile.preferredGenres.length > 0 ? (
                         userProfile.preferredGenres.join(' · ')
                       ) : (
-                        <span className="text-[#8a8279]">미선택</span>
+                        <span className="text-[#667591]">미선택</span>
                       )}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#6f6861] shrink-0">독서 호흡</dt>
-                    <dd className="text-[#24211f] text-right">
+                    <dt className="text-[#4a5a78] shrink-0">독서 호흡</dt>
+                    <dd className="text-[#23324f] text-right">
                       {readingPaceOption.label}
                     </dd>
                   </div>
                   <div className="pt-1">
-                    <div className="flex justify-between text-xs text-[#6f6861] mb-1.5">
+                    <div className="flex justify-between text-xs text-[#4a5a78] mb-1.5">
                       <span>이달의 독서 목표</span>
-                      <span className="tabular-nums font-semibold text-[#24211f]">
+                      <span className="tabular-nums font-semibold text-[#23324f]">
                         {userProfile.monthlyGoal > 0
                           ? `완독 ${completedCount}권 / 목표 ${userProfile.monthlyGoal}권 (읽는 중 ${readingCount}권)`
                           : `목표 미설정 · 완독 ${completedCount}권`}
                       </span>
                     </div>
                     {userProfile.monthlyGoal > 0 && (
-                      <div className="h-1.5 w-full rounded-full bg-[#e8e1d7] overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-[#e2d5bb] overflow-hidden">
                         <div
-                          className="h-full bg-[#b54949] transition-all"
+                          className="h-full bg-[#d66f45] transition-all"
                           style={{
                             width: `${Math.min(
                               100,
@@ -519,19 +525,19 @@ export function LibraryView({
           ) : (
             <form
               onSubmit={handleSaveProfile}
-              className="pt-6 border-t border-[#efe9e0] space-y-6"
+              className="pt-6 border-t border-[#d3c4a7] space-y-6"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Personal Info Edit */}
                 <div className="lg:col-span-5 space-y-4">
-                  <h2 className="text-xs font-semibold text-[#7c3535] tracking-wide uppercase">
+                  <h2 className="text-xs font-semibold text-[#b84f27] tracking-wide uppercase">
                     개인 정보 관리
                   </h2>
 
                   <div>
                     <label
                       htmlFor="edit-profile-name"
-                      className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                      className="block text-xs font-medium text-[#4a5a78] mb-1.5"
                     >
                       닉네임
                     </label>
@@ -542,14 +548,14 @@ export function LibraryView({
                       maxLength={40}
                       value={nicknameInput}
                       onChange={(e) => setNicknameInput(e.target.value)}
-                      className="w-full h-10 px-3.5 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-sm text-[#24211f] focus:outline-none focus:border-[#b54949]"
+                      className="w-full h-10 px-3.5 rounded-lg bg-[#f3ecdd] border border-[#c4b393] text-sm text-[#23324f] focus:outline-none focus:border-[#d66f45]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="edit-profile-bio"
-                      className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                      className="block text-xs font-medium text-[#4a5a78] mb-1.5"
                     >
                       한 줄 소개
                     </label>
@@ -560,14 +566,14 @@ export function LibraryView({
                       value={bioInput}
                       onChange={(e) => setBioInput(e.target.value)}
                       placeholder="나만의 독서 취향이나 인사말을 남겨보세요"
-                      className="w-full h-10 px-3.5 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+                      className="w-full h-10 px-3.5 rounded-lg bg-[#f3ecdd] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="edit-profile-phone"
-                      className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                      className="block text-xs font-medium text-[#4a5a78] mb-1.5"
                     >
                       연락처 (주문 시 자동 입력)
                     </label>
@@ -578,14 +584,14 @@ export function LibraryView({
                       value={phoneInput}
                       onChange={(e) => setPhoneInput(e.target.value)}
                       placeholder="010-1234-5678"
-                      className="w-full h-10 px-3.5 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+                      className="w-full h-10 px-3.5 rounded-lg bg-[#f3ecdd] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="edit-profile-address"
-                      className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                      className="block text-xs font-medium text-[#4a5a78] mb-1.5"
                     >
                       기본 배송지
                     </label>
@@ -596,19 +602,19 @@ export function LibraryView({
                       value={addressInput}
                       onChange={(e) => setAddressInput(e.target.value)}
                       placeholder="서울시 마포구 연남동 123-45"
-                      className="w-full p-3 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+                      className="w-full p-3 rounded-lg bg-[#f3ecdd] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
                     />
                   </div>
                 </div>
 
                 {/* Reading Preferences Edit */}
                 <div className="lg:col-span-7 space-y-4">
-                  <h2 className="text-xs font-semibold text-[#7c3535] tracking-wide uppercase">
+                  <h2 className="text-xs font-semibold text-[#b84f27] tracking-wide uppercase">
                     독서 취향 설정
                   </h2>
 
                   <div>
-                    <p className="text-xs font-medium text-[#5c5651] mb-2">
+                    <p className="text-xs font-medium text-[#4a5a78] mb-2">
                       선호 장르 선택 (복수 선택 가능 · 홈 추천에 반영됩니다)
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -621,8 +627,8 @@ export function LibraryView({
                             onClick={() => toggleGenreDraft(genre)}
                             className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 border cursor-pointer transition-colors ${
                               active
-                                ? 'bg-[#b54949] border-[#b54949] text-white'
-                                : 'bg-white border-[#e0d9ce] text-[#3d3834] hover:border-[#b54949]'
+                                ? 'bg-[#d66f45] border-[#d66f45] text-[#fcf9f2]'
+                                : 'bg-[#fcf9f2] border-[#c4b393] text-[#23324f] hover:border-[#d66f45]'
                             }`}
                           >
                             {active && <Check className="w-3.5 h-3.5" />}
@@ -636,7 +642,7 @@ export function LibraryView({
                   <div className="max-w-xs">
                     <label
                       htmlFor="edit-profile-goal"
-                      className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                      className="block text-xs font-medium text-[#4a5a78] mb-1.5"
                     >
                       월간 독서 목표 (0~30권)
                     </label>
@@ -654,12 +660,12 @@ export function LibraryView({
                           ),
                         )
                       }
-                      className="tabular-nums w-full h-10 px-3.5 rounded-lg bg-[#fcfbfa] border border-[#d8d0c5] text-sm text-[#24211f] focus:outline-none focus:border-[#b54949]"
+                      className="tabular-nums w-full h-10 px-3.5 rounded-lg bg-[#f3ecdd] border border-[#c4b393] text-sm text-[#23324f] focus:outline-none focus:border-[#d66f45]"
                     />
                   </div>
 
                   <div>
-                    <p className="text-xs font-medium text-[#5c5651] mb-2">
+                    <p className="text-xs font-medium text-[#4a5a78] mb-2">
                       선호하는 독서 호흡
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -672,14 +678,14 @@ export function LibraryView({
                             onClick={() => setPaceDraft(opt.id)}
                             className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                               active
-                                ? 'bg-[#fdf7f7] border-[#b54949] text-[#24211f]'
-                                : 'bg-[#fcfbfa] border-[#e0d9ce] text-[#4a443e] hover:border-[#b54949]'
+                                ? 'bg-[#e2d5bb] border-[#d66f45] text-[#23324f]'
+                                : 'bg-[#f3ecdd] border-[#c4b393] text-[#4a5a78] hover:border-[#d66f45]'
                             }`}
                           >
-                            <p className="text-xs font-semibold text-[#24211f]">
+                            <p className="text-xs font-semibold text-[#23324f]">
                               {opt.label}
                             </p>
-                            <p className="mt-1 text-[11px] text-[#6f6861] leading-snug">
+                            <p className="mt-1 text-[11px] text-[#4a5a78] leading-snug">
                               {opt.description}
                             </p>
                           </button>
@@ -703,7 +709,7 @@ export function LibraryView({
                   type="button"
                   disabled={profileSaveMotion.phase !== 'idle'}
                   onClick={() => setIsEditingProfile(false)}
-                  className="px-4 h-10 rounded-full border border-[#d8d0c5] text-xs font-medium text-[#5c5651] cursor-pointer disabled:opacity-40"
+                  className="px-4 h-10 rounded-full border border-[#c4b393] text-xs font-medium text-[#4a5a78] cursor-pointer disabled:opacity-40"
                 >
                   취소
                 </button>
@@ -728,11 +734,11 @@ export function LibraryView({
           <div>
             <h2
               id="shelf-heading"
-              className="font-serif-kr text-xl font-bold text-[#1e1b19]"
+              className="font-serif-kr text-xl font-bold text-[#23324f]"
             >
               내 서재 및 독서 기록
             </h2>
-            <p className="text-xs text-[#6f6861] mt-1">
+            <p className="text-xs text-[#4a5a78] mt-1">
               읽고 싶은 책, 읽는 중인 책, 완독한 책의 독서 이력을 관리하세요.
             </p>
           </div>
@@ -766,12 +772,12 @@ export function LibraryView({
         {userProfile && shelfTab !== 'orders' && (
           <form
             onSubmit={handleQuickAddHistory}
-            className="bg-[#f7f4ef] border border-[#e7e1d8] rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
+            className="bg-[#dce3ef] border border-[#9aa9c7] rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
           >
             <div className="md:col-span-3">
               <label
                 htmlFor="history-book-select"
-                className="block text-xs font-medium text-[#5c5651] mb-1"
+                className="block text-xs font-medium text-[#4a5a78] mb-1"
               >
                 도서 선택
               </label>
@@ -791,7 +797,7 @@ export function LibraryView({
             <div className="md:col-span-2">
               <label
                 htmlFor="history-status-select"
-                className="block text-xs font-medium text-[#5c5651] mb-1"
+                className="block text-xs font-medium text-[#4a5a78] mb-1"
               >
                 독서 상태
               </label>
@@ -811,7 +817,7 @@ export function LibraryView({
               <div className="md:col-span-2">
                 <label
                   htmlFor="history-finished-date"
-                  className="block text-xs font-medium text-[#5c5651] mb-1"
+                  className="block text-xs font-medium text-[#4a5a78] mb-1"
                 >
                   완독일
                 </label>
@@ -820,7 +826,7 @@ export function LibraryView({
                   type="date"
                   value={addFinishedAt}
                   onChange={(e) => setAddFinishedAt(e.target.value)}
-                  className="tabular-nums w-full h-10 px-2.5 rounded-lg bg-white border border-[#d8d0c5] text-xs text-[#24211f] focus:outline-none focus:border-[#b54949]"
+                  className="tabular-nums w-full h-10 px-2.5 rounded-lg bg-[#fcf9f2] border border-[#c4b393] text-xs text-[#23324f] focus:outline-none focus:border-[#d66f45]"
                 />
               </div>
             )}
@@ -832,7 +838,7 @@ export function LibraryView({
             >
               <label
                 htmlFor="history-note-input"
-                className="block text-xs font-medium text-[#5c5651] mb-1"
+                className="block text-xs font-medium text-[#4a5a78] mb-1"
               >
                 한 줄 독서 기록 (선택)
               </label>
@@ -843,7 +849,7 @@ export function LibraryView({
                 value={addProgressNote}
                 onChange={(e) => setAddProgressNote(e.target.value)}
                 placeholder="예: 3장까지 읽음 · 문장이 참 따뜻하다"
-                className="w-full h-10 px-3 rounded-lg bg-white border border-[#d8d0c5] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+                className="w-full h-10 px-3 rounded-lg bg-[#fcf9f2] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
               />
             </div>
 
@@ -864,17 +870,17 @@ export function LibraryView({
         {/* Shelf List */}
         {shelfTab !== 'orders' ? (
           filteredShelfEntries.length === 0 ? (
-            <div className="bg-white border border-[#e7e1d8] rounded-2xl p-10 text-center">
+            <div className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-10 text-center">
               <Bookmark
-                className="w-7 h-7 text-[#9c9288] mx-auto mb-3"
+                className="w-7 h-7 text-[#667591] mx-auto mb-3"
                 strokeWidth={1.5}
               />
-              <p className="text-base font-medium text-[#24211f]">
+              <p className="text-base font-medium text-[#23324f]">
                 {userProfile
                   ? '해당 상태의 도서가 아직 서재에 없습니다.'
                   : '로그인하시면 나만의 서재가 이곳에 표시됩니다.'}
               </p>
-              <p className="mt-1 text-sm text-[#5c5651]">
+              <p className="mt-1 text-sm text-[#4a5a78]">
                 도서 상세 페이지나 위 기록 추가 양식을 통해 읽은 책과 관심 도서를 담아보세요.
               </p>
               <button
@@ -882,7 +888,7 @@ export function LibraryView({
                 onClick={
                   userProfile ? onBrowseCuration : () => onOpenAuth('login')
                 }
-                className="mt-5 px-5 py-2.5 rounded-lg border border-[#b54949] text-[#b54949] hover:bg-[#b54949] hover:text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="mt-5 px-5 py-2.5 rounded-lg border border-[#d66f45] text-[#b84f27] hover:bg-[#d66f45] hover:text-[#fcf9f2] text-sm font-semibold transition-colors cursor-pointer"
               >
                 {userProfile ? '큐레이션 도서 둘러보기' : '로그인하기'}
               </button>
@@ -895,12 +901,12 @@ export function LibraryView({
                 return (
                   <article
                     key={entry.bookId}
-                    className="bg-white border border-[#e7e1d8] rounded-xl p-4 sm:p-5 flex gap-4 items-start"
+                    className="bg-[#fcf9f2] border border-[#c4b393] rounded-xl p-4 sm:p-5 flex gap-4 items-start"
                   >
                     <button
                       type="button"
                       onClick={() => onSelectBook(book)}
-                      className="w-20 aspect-[3/4] rounded-lg overflow-hidden bg-[#f1ede6] border border-[#e7e1d8] shrink-0 cursor-pointer"
+                      className="w-20 aspect-[3/4] rounded-lg overflow-hidden bg-[#e2d5bb] border border-[#c4b393] shrink-0 cursor-pointer"
                     >
                       <BookImage
                         src={book.coverImage}
@@ -914,7 +920,7 @@ export function LibraryView({
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-xs text-[#6f6861]">
+                          <p className="text-xs text-[#4a5a78]">
                             {book.category} · {STATUS_BADGE_TEXT[entry.status]}
                             {entry.finishedAt ? ` · ${entry.finishedAt}` : ''}
                           </p>
@@ -923,25 +929,25 @@ export function LibraryView({
                             onClick={() => onSelectBook(book)}
                             className="text-left cursor-pointer"
                           >
-                            <h3 className="text-base font-semibold text-[#24211f] hover:text-[#b54949] truncate">
+                            <h3 className="text-base font-semibold text-[#23324f] hover:text-[#b84f27] truncate">
                               {book.title}
                             </h3>
                           </button>
-                          <p className="text-xs text-[#5c5651]">{book.author}</p>
+                          <p className="text-xs text-[#4a5a78]">{book.author}</p>
                         </div>
 
                         <button
                           type="button"
                           onClick={() => void onRemoveBookshelf(book.id)}
                           aria-label={`${book.title} 서재에서 삭제`}
-                          className="p-1.5 text-[#8a8279] hover:text-[#b54949] cursor-pointer"
+                          className="p-1.5 text-[#667591] hover:text-[#b84f27] cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
 
                       {entry.progressNote && (
-                        <p className="mt-2.5 text-xs text-[#4a443e] bg-[#f8f5f0] px-3 py-2 rounded-lg">
+                        <p className="mt-2.5 text-xs text-[#23324f] bg-[#e2d5bb] px-3 py-2 rounded-lg">
                           {entry.progressNote}
                         </p>
                       )}
@@ -989,7 +995,7 @@ export function LibraryView({
                                 );
                               }
                             }}
-                            className="tabular-nums h-[34px] px-2.5 rounded-xl bg-[#fcfbfa] border border-[#e0d9ce] text-xs text-[#4a443e] focus:outline-none focus:border-[#b54949]"
+                            className="tabular-nums h-[34px] px-2.5 rounded-xl bg-[#f3ecdd] border border-[#c4b393] text-xs text-[#23324f] focus:outline-none focus:border-[#d66f45]"
                           />
                         )}
                       </div>
@@ -1000,33 +1006,33 @@ export function LibraryView({
             </div>
           )
         ) : purchasedBooks.length === 0 ? (
-          <div className="bg-white border border-[#e7e1d8] rounded-2xl p-10 text-center">
-            <p className="text-base font-medium text-[#24211f]">
+          <div className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-10 text-center">
+            <p className="text-base font-medium text-[#23324f]">
               아직 주문 내역이 없습니다.
             </p>
-            <p className="mt-1 text-sm text-[#5c5651]">
+            <p className="mt-1 text-sm text-[#4a5a78]">
               장바구니에서 주문을 완료하면 소장 도서가 이곳에 자동으로 등록됩니다.
             </p>
           </div>
         ) : (
-          <div className="bg-white border border-[#e7e1d8] rounded-xl p-5">
-            <h3 className="text-sm font-semibold text-[#24211f] mb-3">
+          <div className="bg-[#fcf9f2] border border-[#c4b393] rounded-xl p-5">
+            <h3 className="text-sm font-semibold text-[#23324f] mb-3">
               주문 기록 ({orders.length})
             </h3>
-            <ul className="divide-y divide-[#f0ebe3] text-sm">
+            <ul className="divide-y divide-[#d3c4a7] text-sm">
               {orders.map((ord) => (
                 <li
                   key={ord.orderNumber}
                   className="py-3 flex flex-wrap items-center justify-between gap-2"
                 >
                   <div>
-                    <span className="tabular-nums font-semibold text-[#24211f]">
+                    <span className="tabular-nums font-semibold text-[#23324f]">
                       #{ord.orderNumber}
                     </span>
-                    <span className="mx-2 text-[#a89f96]">·</span>
-                    <span className="text-[#5c5651]">{ord.recipientName}</span>
+                    <span className="mx-2 text-[#667591]">·</span>
+                    <span className="text-[#4a5a78]">{ord.recipientName}</span>
                   </div>
-                  <div className="tabular-nums text-[#5c5651]">
+                  <div className="tabular-nums text-[#4a5a78]">
                     {ord.orderedAt} · {ord.totalAmount.toLocaleString('ko-KR')}원
                   </div>
                 </li>
@@ -1044,13 +1050,13 @@ export function LibraryView({
         <div className="lg:col-span-5">
           <form
             onSubmit={handleNoteSubmit}
-            className="bg-white border border-[#e7e1d8] rounded-2xl p-6 space-y-4"
+            className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-6 space-y-4"
           >
             <div className="flex items-center gap-2">
-              <PenLine className="w-4 h-4 text-[#b54949]" />
+              <PenLine className="w-4 h-4 text-[#d66f45]" />
               <h2
                 id="reading-journal-heading"
-                className="font-serif-kr text-lg font-bold text-[#1e1b19]"
+                className="font-serif-kr text-lg font-bold text-[#23324f]"
               >
                 나의 독서 노트 남기기
               </h2>
@@ -1059,7 +1065,7 @@ export function LibraryView({
             <div>
               <label
                 htmlFor="note-book-select"
-                className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                className="block text-xs font-medium text-[#4a5a78] mb-1.5"
               >
                 도서 선택
               </label>
@@ -1079,7 +1085,7 @@ export function LibraryView({
             <div>
               <label
                 htmlFor="note-quote-input"
-                className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                className="block text-xs font-medium text-[#4a5a78] mb-1.5"
               >
                 기억하고 싶은 문장
               </label>
@@ -1090,14 +1096,14 @@ export function LibraryView({
                 value={quote}
                 onChange={(e) => setQuote(e.target.value)}
                 placeholder="책 속에서 밑줄 긋고 싶은 문장을 적어보세요."
-                className="w-full p-3 rounded-lg bg-[#fcfbfa] border border-[#e0d9ce] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+                className="w-full p-3 rounded-lg bg-[#f3ecdd] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="note-thought-input"
-                className="block text-xs font-medium text-[#5c5651] mb-1.5"
+                className="block text-xs font-medium text-[#4a5a78] mb-1.5"
               >
                 오늘의 감상
               </label>
@@ -1108,7 +1114,7 @@ export function LibraryView({
                 value={thought}
                 onChange={(e) => setThought(e.target.value)}
                 placeholder="읽고 난 뒤 떠오른 생각이나 여운을 기록해 두세요."
-                className="w-full p-3 rounded-lg bg-[#fcfbfa] border border-[#e0d9ce] text-sm text-[#24211f] placeholder:text-[#9c9288] focus:outline-none focus:border-[#b54949]"
+                className="w-full p-3 rounded-lg bg-[#f3ecdd] border border-[#c4b393] text-sm text-[#23324f] placeholder:text-[#667591]/80 focus:outline-none focus:border-[#d66f45]"
               />
             </div>
 
@@ -1126,12 +1132,12 @@ export function LibraryView({
         </div>
 
         <div className="lg:col-span-7 space-y-4">
-          <h3 className="font-serif-kr text-lg font-bold text-[#1e1b19]">
+          <h3 className="font-serif-kr text-lg font-bold text-[#23324f]">
             기록된 문장들 ({readingNotes.length})
           </h3>
 
           {readingNotes.length === 0 ? (
-            <div className="bg-white border border-[#e7e1d8] rounded-2xl p-8 text-sm text-[#5c5651]">
+            <div className="bg-[#fcf9f2] border border-[#c4b393] rounded-2xl p-8 text-sm text-[#4a5a78]">
               아직 작성한 독서 노트가 없습니다. 왼쪽 양식에서 첫 문장을 기록해 보세요.
             </div>
           ) : (
@@ -1140,11 +1146,11 @@ export function LibraryView({
               return (
                 <article
                   key={note.id}
-                  className="bg-white border border-[#e7e1d8] rounded-xl p-5"
+                  className="bg-[#fcf9f2] border border-[#c4b393] rounded-xl p-5"
                 >
                   <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <div className="text-xs text-[#6f6861]">
-                      <span className="font-semibold text-[#7c3535]">
+                    <div className="text-xs text-[#4a5a78]">
+                      <span className="font-semibold text-[#b84f27]">
                         {targetBook?.title ?? '도서'}
                       </span>
                       <span aria-hidden="true" className="mx-1.5">
@@ -1156,19 +1162,19 @@ export function LibraryView({
                       type="button"
                       onClick={() => void onDeleteNote(note.id)}
                       aria-label="노트 삭제"
-                      className="w-8 h-8 flex items-center justify-center rounded-md text-[#8a8279] hover:text-[#b54949] hover:bg-[#f4efe9] transition-colors cursor-pointer"
+                      className="w-8 h-8 flex items-center justify-center rounded-md text-[#667591] hover:text-[#b84f27] hover:bg-[#e2d5bb] transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
 
                   {note.quote && (
-                    <blockquote className="font-serif-kr italic text-[15px] text-[#24211f] mb-2">
+                    <blockquote className="font-serif-kr italic text-[15px] text-[#23324f] mb-2">
                       “{note.quote}”
                     </blockquote>
                   )}
                   {note.thought && (
-                    <p className="text-sm text-[#4a443e] leading-relaxed">
+                    <p className="text-sm text-[#4a5a78] leading-relaxed">
                       {note.thought}
                     </p>
                   )}
