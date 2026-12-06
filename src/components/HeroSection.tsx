@@ -83,13 +83,23 @@ export function HeroSection({
           {/* Right Editorial Photography */}
           <div className="lg:col-span-5 relative min-h-[210px] sm:min-h-[260px] lg:min-h-[380px] bg-gradient-to-br from-[#e2d5bb] to-[#435a86]/25">
             {!heroImgError ? (
-              <img
-                src={HERO_BOOKSTORE_IMAGE}
-                alt="따뜻한 햇살이 드는 북테이어 독립 서점 테이블과 큐레이션 도서"
-                referrerPolicy="no-referrer"
-                onError={() => setHeroImgError(true)}
-                className="w-full h-full object-cover aspect-[16/10] sm:aspect-[4/3] lg:aspect-auto"
-              />
+              <>
+                <img
+                  src={HERO_BOOKSTORE_IMAGE}
+                  alt="따뜻한 햇살이 드는 북테이어 독립 서점 테이블과 큐레이션 도서"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroImgError(true)}
+                  className="w-full h-full object-cover aspect-[16/10] sm:aspect-[4/3] lg:aspect-auto"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute inset-x-0 bottom-0 pt-5 pb-1.5 px-2.5 bg-gradient-to-t from-black/60 via-black/25 to-transparent text-right"
+                >
+                  <span className="block font-sans text-[6pt] leading-[1.2] tracking-tight text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.65)]">
+                    이 이미지는 Google AI Studio에서 제작된 이미지입니다.
+                  </span>
+                </div>
+              </>
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-[#23324f]/80">
                 <BookOpen className="w-10 h-10 mb-3 opacity-60" strokeWidth={1.5} />

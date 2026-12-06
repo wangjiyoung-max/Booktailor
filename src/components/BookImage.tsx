@@ -37,12 +37,22 @@ export function BookImage({
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <div className="relative w-full h-full overflow-hidden @container">
+      <img
+        src={src}
+        alt={alt}
+        referrerPolicy="no-referrer"
+        onError={() => setHasError(true)}
+        className={className}
+      />
+      <div
+        aria-hidden="true"
+        className="hidden @min-[76px]:block pointer-events-none select-none absolute inset-x-0 bottom-0 pt-3 pb-1 px-1.5 bg-gradient-to-t from-black/60 via-black/25 to-transparent text-right"
+      >
+        <span className="block font-sans text-[6pt] leading-[1.2] tracking-tight text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.65)]">
+          이 이미지는 Google AI Studio에서 제작된 이미지입니다.
+        </span>
+      </div>
+    </div>
   );
 }
